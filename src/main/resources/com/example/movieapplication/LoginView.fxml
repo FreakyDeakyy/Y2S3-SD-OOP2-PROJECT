@@ -6,7 +6,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane fx:controller="com.example.movieapplication.LoginViewController" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="432.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="432.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.LoginViewController">
 
    <children>
       <Text fill="WHITE" layoutX="187.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Login">
@@ -25,7 +25,7 @@
             <Font size="17.0" />
          </font>
       </Button>
-      <Button layoutX="292.0" layoutY="344.0" mnemonicParsing="false" onAction="#OnSignInButtonClick" prefHeight="26.0" prefWidth="86.0" styleClass="red-control" text="Sign In">
+      <Button layoutX="292.0" layoutY="344.0" mnemonicParsing="false" onAction="#onSignInButtonClick" prefHeight="26.0" prefWidth="86.0" styleClass="red-control" text="Sign In">
          <font>
             <Font size="17.0" />
          </font>

@@ -26,7 +26,7 @@ public class LoginViewController {
     private Customer testCustomer;
 
     @FXML
-    public void OnSignInButtonClick(ActionEvent actionEvent) throws IOException {
+    public void onSignInButtonClick(ActionEvent actionEvent) throws IOException {
         String emailString = emailTextField.getText();
         String passwordString = passwordTextField.getText();
         if (emailString.equals(testManager.getEmail()) && passwordString.equals(testManager.getPassword())) {
