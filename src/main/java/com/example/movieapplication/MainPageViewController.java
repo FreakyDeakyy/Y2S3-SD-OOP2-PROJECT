@@ -22,7 +22,12 @@ public class MainPageViewController {
 
     @FXML
     private void onRightMovieArrowButtonClick(ActionEvent event) {
-        
+
+    }
+    
+    @FXML 
+    private void onLeftMovieArrowButtonClick(ActionEvent event) {
+
     }
 
     @FXML
@@ -37,7 +42,6 @@ public class MainPageViewController {
             Parent root = loader.load();
 
             LoginViewController loginViewController = loader.getController();
-            loginViewController.initData("Hello from Window 1");
 
             Stage stage = new Stage();
             stage.setTitle("Login!");
