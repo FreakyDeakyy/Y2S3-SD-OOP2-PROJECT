@@ -11,33 +11,33 @@ import java.time.LocalTime;
 public class Screening {
 
     /**
-    * The total number of screenings created
+     * The total number of screenings created
      */
     private static int totalScreenings = 0;
     /**
-    * The unique ID of the screening
+     * The unique ID of the screening
      */
     private int aScreeningID;
     /**
-    * The ID of the movie associated with this screening
+     * The ID of the movie associated with this screening
      */
     private int aMovieID;
     /**
-    * The date of the screening
+     * The date of the screening
      */
     private LocalDate aDate;
     /**
-    * The time of the screening
+     * The time of the screening
      */
     private LocalTime aTime;
     /**
-    * The price of the screening
+     * The price of the screening
      */
     private long aPrice;
 
     /**
      * Constructs a new Screening instance with the specified movie ID, date,
-    * time, and price
+     * time, and price
      *
      * @param pMovieID the ID of the movie
      * @param pDate the date of the screening
@@ -54,7 +54,7 @@ public class Screening {
     }
 
     /**
-    * Sets the ID for this screening
+     * Sets the ID for this screening
      */
     private void setScreeningID() {
 
@@ -62,7 +62,7 @@ public class Screening {
     }
 
     /**
-    * gets the movie ID for this screening
+     * gets the movie ID for this screening
      * 
      * @return int
      */
@@ -71,7 +71,7 @@ public class Screening {
     }
 
     /**
-    * sets the movie ID for this screening
+     * sets the movie ID for this screening
      * 
      * @param pMovieID
      */
@@ -83,7 +83,7 @@ public class Screening {
     }
 
     /**
-    * gets the movie ID for this screening
+     * gets the movie ID for this screening
      * 
      * @return int
      */
@@ -92,7 +92,7 @@ public class Screening {
     }
 
     /**
-    * sets the date for this screening
+     * sets the date for this screening
      * 
      * @param pDate
      */
@@ -104,7 +104,7 @@ public class Screening {
     }
 
     /**
-    * gets the date for this screening
+     * gets the date for this screening
      * 
      * @return LocalDate
      */
@@ -113,7 +113,7 @@ public class Screening {
     }
 
     /**
-    * sets the time for this screening
+     * sets the time for this screening
      * 
      * @param pTime
      */
@@ -125,7 +125,7 @@ public class Screening {
     }
 
     /**
-    * gets the time for this screening
+     * gets the time for this screening
      * 
      * @return LocalTime
      */
@@ -134,7 +134,7 @@ public class Screening {
     }
 
     /**
-    * sets the price for this screening
+     * sets the price for this screening
      * 
      * @param pPrice
      */
@@ -146,7 +146,7 @@ public class Screening {
     }
 
     /**
-    * gets the price for this screening
+     * gets the price for this screening
      * 
      * @return long
      */
@@ -155,7 +155,7 @@ public class Screening {
     }
 
     /**
-    * gets the total number of screenings created
+     * gets the total number of screenings created
      * 
      * @return int
      */

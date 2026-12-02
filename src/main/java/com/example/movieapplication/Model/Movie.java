@@ -1,5 +1,8 @@
 package com.example.movieapplication.Model;
 
+import java.util.LinkedList;
+import java.util.List;
+
 /**
  * Represents a movie in the movie application
  * 
@@ -27,6 +30,16 @@ public class Movie {
      * The duration of the movie in minutes
      */
     private float aDuration;
+
+    /**
+     * A list of all movies created
+     */
+    private static List<Movie> movieList = new LinkedList<>();
+
+    /**
+     * The path to the movie's picture
+     */
+    private String aMoviePicturePath;
 
     /**
      * Constructs a new Movie instance with the specified title, genre, and
