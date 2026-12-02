@@ -14,7 +14,7 @@ public class MovieApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("MainPageView.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
-        scene.getStylesheets().add(HelloApplication.class.getResource("application.css").toExternalForm());
+        scene.getStylesheets().add(MovieApplication.class.getResource("application.css").toExternalForm());
         stage.setTitle("Main Page");
         stage.setScene(scene);
         stage.show();
