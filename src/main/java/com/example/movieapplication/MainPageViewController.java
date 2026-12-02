@@ -24,8 +24,8 @@ public class MainPageViewController {
     private void onRightMovieArrowButtonClick(ActionEvent event) {
 
     }
-    
-    @FXML 
+
+    @FXML
     private void onLeftMovieArrowButtonClick(ActionEvent event) {
 
     }
@@ -33,10 +33,11 @@ public class MainPageViewController {
     @FXML
     public void loginSignupButtonClick() {
         System.out.println("Login/Signup button clicked!");
+        openLoginWindow();
     }
 
     @FXML
-    private void openLoginWindow(ActionEvent event) {
+    private void openLoginWindow() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("LoginView.fxml"));
             Parent root = loader.load();
