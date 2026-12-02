@@ -23,6 +23,10 @@ public class Movie {
      */
     private String aTitle;
     /**
+     * The movie's subtitles
+     */
+    private String aSubtitle;
+    /**
      * The genre of the movie
      */
     private String aGenre;
@@ -49,7 +53,7 @@ public class Movie {
      * @param pGenre the genre of the movie
      * @param pDuration the duration of the movie in minutes
      */
-    public Movie(String pTitle, String pGenre, float pDuration) {
+    public Movie(String pTitle, String pSubtitle, String pGenre, float pDuration) {
         this.setTitle(pTitle);
         this.setGenre(pGenre);
         this.setDuration(pDuration);
@@ -69,12 +73,29 @@ public class Movie {
     }
 
     /**
+     * Sets the subtitles of the movie
+     */
+    private void setSubtitle(String pSubtitle) {
+        if (pSubtitle == null || pSubtitle.isBlank()) {
+            throw new IllegalArgumentException("Subtitles cannot be null or empty");
+        }
+        this.aSubtitle = pSubtitle;
+    }
+    /**
      * Gets the Title of The Movie
      * 
      * @return String
      */
     public String getTitle() {
         return this.aTitle;
+    }
+
+    /**
+     * Gets the Subtitles of The Movie
+     * @return String
+     */
+    public String getSubtitle() {
+        return this.aSubtitle;
     }
 
     /**
@@ -120,7 +141,7 @@ public class Movie {
     }
 
     /**
-     * Sets the Id for this movie
+     * Sets the ID for this movie
      */
     private void setMovieID() {
 

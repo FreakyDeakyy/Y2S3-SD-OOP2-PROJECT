@@ -16,7 +16,7 @@ public class TestingHelper {
      * alert dialog.
      */
     public static void testMovieCreation() {
-        Movie testMovie = new Movie("Test Title", "Test Genre", 120.0f);
+        Movie testMovie = new Movie("Test Title", "Test Subtitles", "Test Genre", 120.0f);
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setContentText("movie: " + testMovie.toString());
         alert.showAndWait();
