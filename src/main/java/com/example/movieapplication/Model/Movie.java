@@ -53,7 +53,7 @@ public class Movie {
      * @param pGenre the genre of the movie
      * @param pDuration the duration of the movie in minutes
      */
-    public Movie(String pTitle, String pSubtitle, String pGenre, float pDuration) {
+    public Movie(String pTitle, String pGenre, float pDuration) {
         this.setTitle(pTitle);
         this.setGenre(pGenre);
         this.setDuration(pDuration);
@@ -81,6 +81,7 @@ public class Movie {
         }
         this.aSubtitle = pSubtitle;
     }
+
     /**
      * Gets the Title of The Movie
      * 
@@ -92,6 +93,7 @@ public class Movie {
 
     /**
      * Gets the Subtitles of The Movie
+     * 
      * @return String
      */
     public String getSubtitle() {
