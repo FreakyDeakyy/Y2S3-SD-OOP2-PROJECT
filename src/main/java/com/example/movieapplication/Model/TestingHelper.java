@@ -34,5 +34,5 @@ public class TestingHelper {
      */
     public static void testAll() {
         movieCreationTest();
-    }
+}
 }
