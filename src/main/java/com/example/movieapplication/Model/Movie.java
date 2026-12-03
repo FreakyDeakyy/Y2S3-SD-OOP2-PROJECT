@@ -144,4 +144,21 @@ public class Movie {
     public int getTotalMovies() {
         return totalMovies;
     }
+
+    public static void addMovieToList(Movie pMovie) {
+        movieList.add(pMovie);
+    }
+
+    public String setMoviePicturePath(String pMoviePicturePath) {
+        this.aMoviePicturePath = pMoviePicturePath;
+        return this.aMoviePicturePath;
+    }
+
+    public String getMoviePicturePath() {
+        return this.aMoviePicturePath;
+    }
+
+    public static List<Movie> getMovieList() {
+        return movieList;
+    }
 }
