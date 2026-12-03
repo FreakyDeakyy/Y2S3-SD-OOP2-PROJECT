@@ -17,12 +17,12 @@
       <TextField layoutX="77.0" layoutY="198.0" prefHeight="29.0" prefWidth="278.0" promptText="Insert Email" styleClass="red-text-field" />
       <Text fill="WHITE" layoutX="80.0" layoutY="271.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password" />
       <TextField layoutX="77.0" layoutY="285.0" prefHeight="29.0" prefWidth="278.0" promptText="Insert Password" styleClass="red-text-field" />
-      <Button layoutX="54.0" layoutY="359.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="86.0" styleClass="red-control" text="Back">
+      <Button fx:id="backButton" layoutX="54.0" layoutY="359.0" mnemonicParsing="false" onAction="#backButtonClickOn" prefHeight="26.0" prefWidth="86.0" styleClass="red-control" text="Back">
          <font>
             <Font size="17.0" />
          </font>
       </Button>
-      <Button layoutX="293.0" layoutY="359.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="86.0" styleClass="red-control" text="Sign In">
+      <Button fx:id="createAccountButton" layoutX="259.0" layoutY="358.0" mnemonicParsing="false" onAction="#onCreateAccountButtonClick" prefHeight="41.0" prefWidth="140.0" styleClass="red-control" text="Create Account">
          <font>
             <Font size="17.0" />
          </font>
