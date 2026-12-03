@@ -26,7 +26,7 @@ public class LoginViewController {
     private Customer testCustomer;
 
     @FXML
-    public void onSignInButtonClick(ActionEvent actionEvent) throws IOException {
+    public void onSignInButtonClick() throws IOException {
         String emailString = emailTextField.getText();
         String passwordString = passwordTextField.getText();
         if (emailString.equals(testManager.getEmail()) && passwordString.equals(testManager.getPassword())) {
@@ -60,7 +60,8 @@ public class LoginViewController {
         }
     }
 
-    public void onSignUpButtonClick(ActionEvent actionEvent) throws IOException {
+    @FXML
+    public void onSignUpButtonClick() throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("SignUpView.fxml"));
         Parent root = fxmlLoader.load();
         Stage stage = (Stage) emailTextField.getScene().getWindow();
@@ -69,6 +70,7 @@ public class LoginViewController {
         stage.show();
     }
 
+    @FXML
     public void onBackButtonClick(ActionEvent actionEvent) {
         Node source = (Node) actionEvent.getSource();
         Stage stage = (Stage) source.getScene().getWindow();

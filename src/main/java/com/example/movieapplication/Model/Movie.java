@@ -65,7 +65,7 @@ public class Movie {
      * 
      * @param pTitle the title to set
      */
-    private void setTitle(String pTitle) {
+    public void setTitle(String pTitle) {
         if (pTitle == null || pTitle.isBlank()) {
             throw new IllegalArgumentException("Title cannot be null or empty");
         }
@@ -75,7 +75,7 @@ public class Movie {
     /**
      * Sets the subtitles of the movie
      */
-    private void setSubtitle(String pSubtitle) {
+    public void setSubtitle(String pSubtitle) {
         if (pSubtitle == null || pSubtitle.isBlank()) {
             throw new IllegalArgumentException("Subtitles cannot be null or empty");
         }
