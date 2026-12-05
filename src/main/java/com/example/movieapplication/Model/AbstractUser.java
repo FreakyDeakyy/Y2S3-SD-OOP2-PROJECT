@@ -1,8 +1,8 @@
-package com.example.movieapplication.Model;
+package com.example.movieapplication.model;
 
 /**
- * Represents an abstract user in the movie application.
- * Provides shared fields, validation, and default implementations for user attributes.
+ * Represents an abstract user in the movie application. Provides shared fields,
+ * validation, and default implementations for user attributes.
  */
 public abstract class AbstractUser implements User {
 
@@ -16,13 +16,15 @@ public abstract class AbstractUser implements User {
     private String aPassword;
 
     /**
-     * Constructs a new AbstractUser with a unique auto-incremented ID and validated details.
+     * Constructs a new AbstractUser with a unique auto-incremented ID and
+     * validated details.
      *
-     * @param pEmail     the user's email address
+     * @param pEmail the user's email address
      * @param pFirstName the user's first name
-     * @param pLastName  the user's last name
-     * @param pPassword  the user's account password
-     * @throws IllegalArgumentException if any of the string parameters are null or empty
+     * @param pLastName the user's last name
+     * @param pPassword the user's account password
+     * @throws IllegalArgumentException if any of the string parameters are null
+     * or empty
      */
     public AbstractUser(String pEmail, String pFirstName, String pLastName, String pPassword) {
         this.setUserID();
@@ -139,7 +141,8 @@ public abstract class AbstractUser implements User {
     /**
      * Returns a string representation of the user
      *
-     * @return a formatted string containing the user's ID, email, first name, last name and password
+     * @return a formatted string containing the user's ID, email, first name,
+     * last name and password
      */
     @Override
     public String toString() {

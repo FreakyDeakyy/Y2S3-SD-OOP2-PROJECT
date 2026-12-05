@@ -1,7 +1,9 @@
-package com.example.movieapplication.Model;
+package com.example.movieapplication.model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.LinkedList;
+import java.util.List;
 
 /**
  * Represents a screening in the movie application
@@ -35,6 +37,8 @@ public class Screening {
      */
     private long aPrice;
 
+    private static final List<Screening> screeningList = new LinkedList<>();
+
     /**
      * Constructs a new Screening instance with the specified movie ID, date,
      * time, and price
@@ -51,6 +55,7 @@ public class Screening {
         this.setTime(pTime);
         this.setPrice(pPrice);
         this.setScreeningID();
+        screeningList.add(this);
     }
 
     /**
@@ -161,5 +166,17 @@ public class Screening {
      */
     public int getTotalScreenings() {
         return totalScreenings;
+    }
+
+    public static List<Screening> getScreeningsForMovie(int pMovieID) {
+        List<Screening> screenings = new LinkedList<>();
+
+        for (Screening screening : screeningList) {
+            if (screening.getMovieID() == pMovieID) {
+                screenings.add(screening);
+            }
+        }
+
+        return screenings;
     }
 }

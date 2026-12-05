@@ -10,7 +10,9 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="390.0" prefWidth="600.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="390.0" prefWidth="600.0" styleClass="app-background" stylesheets="@css/application.css"
+   xmlns="http://javafx.com/javafx/26"
+   xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <ImageView fitHeight="68.0" fitWidth="95.0" layoutX="14.0" layoutY="17.0" opacity="0.35" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -23,23 +25,23 @@
             <String fx:value="red-control" />
          </styleClass>
       </Button>
-      <HBox layoutX="67.0" layoutY="134.0" prefHeight="225.0" prefWidth="483.0" styleClass="app-background">
+      <HBox alignment="CENTER" layoutX="25.0" layoutY="134.0" prefHeight="225.0" prefWidth="550.0" styleClass="app-background">
          <children>
-            <VBox alignment="CENTER_LEFT" prefHeight="225.0" prefWidth="35.0">
+            <VBox alignment="CENTER" prefHeight="225.0" prefWidth="55.0">
                <children>
-                  <Button disable="true" mnemonicParsing="false" styleClass="red-control" text="◀ " />
+                  <Button disable="true" mnemonicParsing="false" prefWidth="50.0" styleClass="red-control" text="◀ " />
                </children>
             </VBox>
-            <VBox prefHeight="200.0" prefWidth="100.0" styleClass="slate-panel">
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
                <children>
-                  <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="105.0">
+                  <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
                      <children>
                         <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" />
                      </children>
                   </HBox>
-                  <HBox prefHeight="100.0" prefWidth="134.0" styleClass="black-border">
+                  <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0" prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
                      <children>
-                        <ImageView fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="false">
                            <image>
                               <Image url="@../../images/PlaceHolderMovieImage.jpg" />
                            </image>
@@ -52,7 +54,7 @@
                         <Insets left="10.0" right="10.0" />
                      </VBox.margin>
                   </HBox>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
                      <children>
                         <Label alignment="CENTER" prefHeight="17.0" prefWidth="111.0" text="Label" />
                         <Label text="Label" />
@@ -60,16 +62,16 @@
                   </VBox>
                </children>
             </VBox>
-            <VBox layoutX="35.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" styleClass="slate-panel">
+            <VBox alignment="CENTER" layoutX="35.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
                <children>
-                  <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="105.0">
+                  <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
                      <children>
                         <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" />
                      </children>
                   </HBox>
-                  <HBox prefHeight="100.0" prefWidth="134.0" styleClass="black-border">
+                  <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0" prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
                      <children>
-                        <ImageView fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="false">
                            <image>
                               <Image url="@../../images/PlaceHolderMovieImage.jpg" />
                            </image>
@@ -82,7 +84,7 @@
                         <Insets left="10.0" right="10.0" />
                      </VBox.margin>
                   </HBox>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
                      <children>
                         <Label alignment="CENTER" prefHeight="17.0" prefWidth="111.0" text="Label" />
                         <Label text="Label" />
@@ -90,16 +92,16 @@
                   </VBox>
                </children>
             </VBox>
-            <VBox layoutX="193.0" layoutY="10.0" prefHeight="200.0" prefWidth="100.0" styleClass="slate-panel">
+            <VBox alignment="CENTER" layoutX="193.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
                <children>
-                  <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="105.0">
+                  <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
                      <children>
                         <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" />
                      </children>
                   </HBox>
-                  <HBox prefHeight="100.0" prefWidth="134.0" styleClass="black-border">
+                  <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0" prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
                      <children>
-                        <ImageView fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="false">
                            <image>
                               <Image url="@../../images/PlaceHolderMovieImage.jpg" />
                            </image>
@@ -112,7 +114,7 @@
                         <Insets left="10.0" right="10.0" />
                      </VBox.margin>
                   </HBox>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0">
+                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
                      <children>
                         <Label alignment="CENTER" prefHeight="17.0" prefWidth="111.0" text="Label" />
                         <Label text="Label" />
@@ -120,9 +122,9 @@
                   </VBox>
                </children>
             </VBox>
-            <VBox alignment="CENTER_RIGHT" prefHeight="225.0" prefWidth="33.0">
+            <VBox alignment="CENTER" prefHeight="225.0" prefWidth="55.0">
                <children>
-                  <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="45.0" styleClass="red-control" text="▶ " />
+                  <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="50.0" styleClass="red-control" text="▶ " />
                </children>
             </VBox>
          </children>

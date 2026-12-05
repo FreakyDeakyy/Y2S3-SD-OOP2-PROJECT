@@ -1,4 +1,4 @@
-package com.example.movieapplication.Model;
+package com.example.movieapplication.model;
 
 /**
  * A helper class for testing the creation of various objects in the movie
@@ -24,6 +24,13 @@ public class TestingHelper {
         Movie.addMovieToList(movie2);
         Movie.addMovieToList(movie3);
         Movie.addMovieToList(movie4);
+
+        new Screening(movie1.getMovieID(), "2026-12-04", "19:00", 1500);
+        new Screening(movie1.getMovieID(), "2026-12-04", "21:30", 1500);
+        new Screening(movie2.getMovieID(), "2026-12-04", "20:00", 1700);
+        new Screening(movie3.getMovieID(), "2026-12-04", "18:30", 1600);
+        new Screening(movie4.getMovieID(), "2026-12-04", "22:00", 1400);
+
         System.out.println("Movies created successfully.");
 
     }
