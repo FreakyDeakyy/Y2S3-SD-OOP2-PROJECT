@@ -1,11 +1,17 @@
 package com.example.movieapplication.model;
 
+import java.util.LinkedList;
+import java.util.List;
+
 /**
  * Represents a customer in the movie application
  * 
  * @author Owen Huxter
  */
 public class Customer extends AbstractUser {
+    private static int totalCustomers = 0;
+    private static List<Customer> customerList = new LinkedList<>();
+
     /***
      * Constructor of Customer, just used to call a super constructor
      * 
@@ -20,6 +26,16 @@ public class Customer extends AbstractUser {
      */
     public Customer(String pEmail, String pFirstName, String pLastName, String pPassword) {
         super(pEmail, pFirstName, pLastName, pPassword);
+    }
+
+    public static List<Customer> getCustomerList() {
+        return customerList;
+    }
+
+    public static void addCustomer(Customer customer) {
+        customerList.add(customer);
+        totalCustomers++;
+        System.out.println("Customer added. Total customers: " + totalCustomers);
     }
 
 }
