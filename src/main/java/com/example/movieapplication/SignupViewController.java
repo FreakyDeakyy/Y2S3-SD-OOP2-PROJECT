@@ -13,7 +13,6 @@ public class SignupViewController {
 
     private void switchToLoginView(ActionEvent event) throws IOException {
         // 1. Load the new FXML view
-        Parent oldRoot = FXMLLoader.load(getClass().getResource("SignupView.fxml"));
         Parent newRoot = FXMLLoader.load(getClass().getResource("LoginView.fxml"));
 
         // 2. Get the current Scene from the event source and swap its root
@@ -25,5 +24,10 @@ public class SignupViewController {
     private void onBackButtonClick(ActionEvent event) throws IOException {
         switchToLoginView(event);
 
+    }
+
+    @FXML
+    private void onCreateAccountButtonClick(ActionEvent event) throws IOException {
+        switchToLoginView(event);
     }
 }

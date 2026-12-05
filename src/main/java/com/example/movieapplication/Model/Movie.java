@@ -1,4 +1,4 @@
-package com.example.movieapplication.Model;
+package com.example.movieapplication.model;
 
 import java.util.LinkedList;
 import java.util.List;
@@ -183,5 +183,15 @@ public class Movie {
 
     public static List<Movie> getMovieList() {
         return movieList;
+    }
+
+    private List<Screening> getScreenings() {
+        return Screening.getScreeningsForMovie(this.aMovieID);
+    }
+
+    public String getMostRecentScreening() {
+        List<Screening> screenings = this.getScreenings();
+
+        return screenings.get(0).getTime().toString();
     }
 }

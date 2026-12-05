@@ -1,4 +1,4 @@
-package com.example.movieapplication.Model;
+package com.example.movieapplication.model;
 
 import java.util.Random;
 

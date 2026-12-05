@@ -3,8 +3,8 @@ package com.example.movieapplication;
 import java.io.IOException;
 import java.util.List;
 
-import com.example.movieapplication.Model.Movie;
-import com.example.movieapplication.Model.TestingHelper;
+import com.example.movieapplication.model.Movie;
+import com.example.movieapplication.model.TestingHelper;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -49,6 +49,17 @@ public class MainPageViewController {
     @FXML
     private Label rightMovieShowtimeLabel;
 
+    @FXML
+    private Button leftMovieArrowButton;
+    @FXML
+    private Button rightMovieArrowButton;
+    @FXML
+    private Button leftMovieEditButton;
+    @FXML
+    private Button middleMovieEditButton;
+    @FXML
+    private Button rightMovieEditButton;
+
     private List<Movie> movieList = Movie.getMovieList();
 
     private int currentMovieIndex = 0;
@@ -59,7 +70,22 @@ public class MainPageViewController {
         displayMovieList();
     }
 
+    private void changeArrowButtonVisibility() {
+        if (currentMovieIndex == 0) {
+            leftMovieArrowButton.setDisable(true);
+        } else {
+            leftMovieArrowButton.setDisable(false);
+        }
+
+        if (currentMovieIndex + 3 >= movieList.size()) {
+            rightMovieArrowButton.setDisable(true);
+        } else {
+            rightMovieArrowButton.setDisable(false);
+        }
+    }
+
     private void displayMovieList() {
+        changeArrowButtonVisibility();
         leftMovieImageView.setImage(new Image(
                 getClass().getResource(movieList.get(currentMovieIndex).getMoviePicturePath()).toExternalForm()));
         middleMovieImageView.setImage(new Image(
@@ -71,20 +97,61 @@ public class MainPageViewController {
         middleMovieTitleLabel.setText(movieList.get(currentMovieIndex + 1).getTitle());
         rightMovieTitleLabel.setText(movieList.get(currentMovieIndex + 2).getTitle());
 
-        leftMovieShowtimeLabel.setText("7:00 PM");
-        middleMovieShowtimeLabel.setText("8:30 PM");
-        rightMovieShowtimeLabel.setText("9:00 PM");
+        leftMovieShowtimeLabel.setText(movieList.get(currentMovieIndex).getMostRecentScreening());
+        middleMovieShowtimeLabel.setText(movieList.get(currentMovieIndex + 1).getMostRecentScreening());
+        rightMovieShowtimeLabel.setText(movieList.get(currentMovieIndex + 2).getMostRecentScreening());
 
     }
 
     @FXML
     private void onRightMovieArrowButtonClick(ActionEvent event) {
+        currentMovieIndex += 1;
+        displayMovieList();
+    }
 
+    @FXML
+    private void onMovieEditButtonClick(ActionEvent event) {
+        Button clickedButton = (Button) event.getSource();
+        int movieIndexToEdit = -1;
+
+        if (clickedButton == leftMovieEditButton) {
+            movieIndexToEdit = currentMovieIndex;
+        } else if (clickedButton == middleMovieEditButton) {
+            movieIndexToEdit = currentMovieIndex + 1;
+        } else if (clickedButton == rightMovieEditButton) {
+            movieIndexToEdit = currentMovieIndex + 2;
+        }
+
+        if (movieIndexToEdit != -1 && movieIndexToEdit < movieList.size()) {
+            Movie selectedMovie = movieList.get(movieIndexToEdit);
+            openEditMovieWindow(selectedMovie);
+        }
+    }
+
+    private void openEditMovieWindow(Movie movie) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("EditView.fxml"));
+            Parent root = loader.load();
+
+            EditViewController editViewController = loader.getController();
+            // editViewController.setMovie(movie);
+
+            Stage stage = new Stage();
+            stage.setTitle("Edit Movie");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
     private void onLeftMovieArrowButtonClick(ActionEvent event) {
-
+        if (currentMovieIndex == 0) {
+            return;
+        }
+        currentMovieIndex -= 1;
+        displayMovieList();
     }
 
     @FXML
