@@ -8,7 +8,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -21,7 +20,6 @@ import javafx.stage.Window;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.List;
 
 public class EditViewController {
     @FXML

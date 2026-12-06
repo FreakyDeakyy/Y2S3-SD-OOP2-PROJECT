@@ -3,7 +3,7 @@ package com.example.movieapplication;
 import java.io.IOException;
 import java.util.regex.Pattern;
 
-import com.example.movieapplication.model.Customer;
+import com.example.movieapplication.Model.Customer;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

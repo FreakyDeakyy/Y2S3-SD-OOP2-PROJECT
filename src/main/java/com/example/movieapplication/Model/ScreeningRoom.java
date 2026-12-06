@@ -1,4 +1,4 @@
-package com.example.movieapplication.model;
+package com.example.movieapplication.Model;
 
 /**
  * Represents a screening room in the movie application

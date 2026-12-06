@@ -1,4 +1,4 @@
-package com.example.movieapplication.model;
+package com.example.movieapplication.Model;
 
 /**
  * Defines the contract for a user in the movie application. Classes

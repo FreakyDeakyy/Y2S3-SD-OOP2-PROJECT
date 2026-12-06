@@ -1,5 +1,4 @@
-package com.example.movieapplication.model;
-
+package com.example.movieapplication.Model;
 import java.util.LinkedList;
 import java.util.List;
 

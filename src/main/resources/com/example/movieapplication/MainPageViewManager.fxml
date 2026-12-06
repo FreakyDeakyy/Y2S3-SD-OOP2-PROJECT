@@ -9,121 +9,98 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="390.0" prefWidth="600.0" styleClass="app-background" stylesheets="@css/application.css"
-   xmlns="http://javafx.com/javafx/26"
-   xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.MainPageViewController">
-   <children>
-      <ImageView fitHeight="68.0" fitWidth="95.0" layoutX="14.0" layoutY="17.0" opacity="0.35" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../../images/image.png" />
-         </image>
-      </ImageView>
-      <Button layoutX="445.0" layoutY="30.0" mnemonicParsing="false" styleClass="red-control" text="New Movie Creation" />
-      <HBox alignment="CENTER" layoutX="25.0" layoutY="134.0" prefHeight="225.0" prefWidth="550.0" styleClass="app-background">
-         <children>
-            <VBox alignment="CENTER" prefHeight="225.0" prefWidth="55.0">
-               <children>
-                  <Button disable="true" mnemonicParsing="false" prefWidth="50.0" styleClass="red-control" text="◀ " />
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
-               <children>
-                  <HBox fx:id="leftMovieVBox" alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
-                     <children>
-                        <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" />
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0" prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
-                     <children>
-                        <ImageView fx:id="leftMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="false">
-                           <image>
-                              <Image url="@../../images/PlaceHolderMovieImage.jpg" />
-                           </image>
-                        </ImageView>
-                     </children>
-                     <padding>
-                        <Insets top="10.0" />
-                     </padding>
-                     <VBox.margin>
-                        <Insets left="10.0" right="10.0" />
-                     </VBox.margin>
-                  </HBox>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
-                     <children>
-                        <Label fx:id="leftMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0" text="Label" />
-                        <Label fx:id="leftMovieShowtimeLabel" text="Label" />
-                     </children>
-                  </VBox>
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" layoutX="35.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
-               <children>
-                  <HBox fx:id="middleMovieVBox" alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
-                     <children>
-                        <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" />
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0" prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
-                     <children>
-                        <ImageView fx:id="middleMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="false">
-                           <image>
-                              <Image url="@../../images/PlaceHolderMovieImage.jpg" />
-                           </image>
-                        </ImageView>
-                     </children>
-                     <padding>
-                        <Insets top="10.0" />
-                     </padding>
-                     <VBox.margin>
-                        <Insets left="10.0" right="10.0" />
-                     </VBox.margin>
-                  </HBox>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
-                     <children>
-                        <Label fx:id="middleMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0" text="Label" />
-                        <Label fx:id="middleMovieShowtimeLabel" text="Label" />
-                     </children>
-                  </VBox>
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" layoutX="193.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
-               <children>
-                  <HBox fx:id="rightMovieVBox" alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
-                     <children>
-                        <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" />
-                     </children>
-                  </HBox>
-                  <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0" prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
-                     <children>
-                        <ImageView fx:id="rightMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="false">
-                           <image>
-                              <Image url="@../../images/PlaceHolderMovieImage.jpg" />
-                           </image>
-                        </ImageView>
-                     </children>
-                     <padding>
-                        <Insets top="10.0" />
-                     </padding>
-                     <VBox.margin>
-                        <Insets left="10.0" right="10.0" />
-                     </VBox.margin>
-                  </HBox>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
-                     <children>
-                        <Label fx:id="rightMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0" text="Label" />
-                        <Label fx:id="rightMovieShowtimeLabel" text="Label" />
-                     </children>
-                  </VBox>
-               </children>
-            </VBox>
-            <VBox alignment="CENTER" prefHeight="225.0" prefWidth="55.0">
-               <children>
-                  <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="50.0" styleClass="red-control" text="▶ " />
-               </children>
-            </VBox>
-         </children>
-      </HBox>
-      <Label layoutX="95.0" layoutY="102.0" styleClass="section-title" text="New and Upcoming Movies" />
-      <Label layoutX="109.0" layoutY="19.0" styleClass="page-title" text="GrandView Movie Theatre" />
-   </children>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="390.0"
+            prefWidth="600.0" styleClass="app-background" stylesheets="@css/application.css"
+            xmlns="http://javafx.com/javafx/26"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.MainPageViewController">
+   <ImageView fitHeight="68.0" fitWidth="95.0" layoutX="14.0" layoutY="17.0" opacity="0.35" pickOnBounds="true"
+              preserveRatio="true">
+      <Image url="@../../images/image.png"/>
+   </ImageView>
+   <Button layoutX="445.0" layoutY="30.0" mnemonicParsing="false" styleClass="red-control" text="New Movie Creation"/>
+   <HBox alignment="CENTER" layoutX="25.0" layoutY="134.0" prefHeight="225.0" prefWidth="550.0"
+         styleClass="app-background">
+      <VBox alignment="CENTER" prefHeight="225.0" prefWidth="55.0">
+         <Button disable="true" mnemonicParsing="false" prefWidth="50.0" styleClass="red-control" text="◀ "/>
+      </VBox>
+      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
+         <HBox fx:id="leftMovieVBox" alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
+            <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0"
+                    styleClass="transparent-icon,menu-icon" text="⋮"/>
+         </HBox>
+         <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0"
+               prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
+            <padding>
+               <Insets top="10.0"/>
+            </padding>
+            <VBox.margin>
+               <Insets left="10.0" right="10.0"/>
+            </VBox.margin>
+            <ImageView fx:id="leftMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true"
+                       preserveRatio="false">
+               <Image url="@../../images/PlaceHolderMovieImage.jpg"/>
+            </ImageView>
+         </HBox>
+         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
+            <Label fx:id="leftMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0"
+                   text="Label"/>
+            <Label fx:id="leftMovieShowtimeLabel" text="Label"/>
+         </VBox>
+      </VBox>
+      <VBox alignment="CENTER" layoutX="35.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0"
+            styleClass="slate-panel">
+         <HBox fx:id="middleMovieVBox" alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
+            <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0"
+                    styleClass="transparent-icon,menu-icon" text="⋮"/>
+         </HBox>
+         <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0"
+               prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
+            <padding>
+               <Insets top="10.0"/>
+            </padding>
+            <VBox.margin>
+               <Insets left="10.0" right="10.0"/>
+            </VBox.margin>
+            <ImageView fx:id="middleMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true"
+                       preserveRatio="false">
+               <Image url="@../../images/PlaceHolderMovieImage.jpg"/>
+            </ImageView>
+         </HBox>
+         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
+            <Label fx:id="middleMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0"
+                   text="Label"/>
+            <Label fx:id="middleMovieShowtimeLabel" text="Label"/>
+         </VBox>
+      </VBox>
+      <VBox alignment="CENTER" layoutX="193.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0"
+            styleClass="slate-panel">
+         <HBox fx:id="rightMovieVBox" alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
+            <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0"
+                    styleClass="transparent-icon,menu-icon" text="⋮"/>
+         </HBox>
+         <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0"
+               prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
+            <padding>
+               <Insets top="10.0"/>
+            </padding>
+            <VBox.margin>
+               <Insets left="10.0" right="10.0"/>
+            </VBox.margin>
+            <ImageView fx:id="rightMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true"
+                       preserveRatio="false">
+               <Image url="@../../images/PlaceHolderMovieImage.jpg"/>
+            </ImageView>
+         </HBox>
+         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
+            <Label fx:id="rightMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0"
+                   text="Label"/>
+            <Label fx:id="rightMovieShowtimeLabel" text="Label"/>
+         </VBox>
+      </VBox>
+      <VBox alignment="CENTER" prefHeight="225.0" prefWidth="55.0">
+         <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="50.0" styleClass="red-control" text="▶ "/>
+      </VBox>
+   </HBox>
+   <Label layoutX="95.0" layoutY="102.0" styleClass="section-title" text="New and Upcoming Movies"/>
+   <Label layoutX="109.0" layoutY="19.0" styleClass="page-title" text="GrandView Movie Theatre"/>
 </AnchorPane>
