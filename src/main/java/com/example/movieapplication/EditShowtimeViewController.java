@@ -1,7 +1,10 @@
 package com.example.movieapplication;
 
+import java.time.LocalTime;
+
 import com.example.movieapplication.Model.Screening;
 import com.example.movieapplication.Model.ScreeningRoom;
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
@@ -11,8 +14,6 @@ import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
-import java.time.LocalTime;
 
 public class EditShowtimeViewController {
     @FXML
@@ -49,7 +50,8 @@ public class EditShowtimeViewController {
                 showTimeDatePicker.setValue(currentScreening.getDate());
             }
 
-            // Pre-fill selected room (if getScreeningRoom() is added to Screening)
+            // Pre-fill selected room (if getScreeningRoom() is added to
+            // Screening)
             if (currentScreening.getScreeningRoom() != null) {
                 this.selectedRoom = currentScreening.getScreeningRoom();
                 showRoomMenuButton.setText(selectedRoom.getScreeningRoomName());
@@ -63,7 +65,9 @@ public class EditShowtimeViewController {
 
         for (int i = 1; i <= 10; i++) {
             String roomName = String.format("Room %02d", i);
-            ScreeningRoom room = new ScreeningRoom(roomName, 100); // Default capacity 100
+            ScreeningRoom room = new ScreeningRoom(roomName, 100); // Default
+                                                                   // capacity
+                                                                   // 100
             MenuItem item = new MenuItem(roomName);
 
             item.setOnAction(_ -> {
@@ -80,8 +84,8 @@ public class EditShowtimeViewController {
         String hourString = hourTextField.getText();
         String minuteString = minuteTextField.getText();
 
-        if (hourString == null || !hourString.matches("([01]\\d|2[0-3])")
-                || minuteString == null || !minuteString.matches("[0-5]\\d")) {
+        if (hourString == null || !hourString.matches("([01]\\d|2[0-3])") || minuteString == null
+                || !minuteString.matches("[0-5]\\d")) {
             showErrorAlert("Invalid Time", "Please enter a valid time slot (HH: 00-23, MM: 00-59).");
             return;
         }

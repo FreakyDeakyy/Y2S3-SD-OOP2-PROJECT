@@ -15,6 +15,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class MainPageViewController {
@@ -76,21 +78,69 @@ public class MainPageViewController {
     @FXML
     private Button rightEditMovieButton;
 
+    @FXML
+    private VBox leftMovieVBox;
+
+    @FXML
+    private VBox middleMovieVBox;
+
+    @FXML
+    private VBox rightMovieVBox;
+
     private List<Movie> movieList = Movie.getMovieList();
 
     private int currentMovieIndex = 0;
 
-    private boolean isManagerLoggedIn = false; // Track if a manager is logged
-                                               // in
+    private static boolean isManagerLoggedIn = false; // Track if a manager is
+                                                      // logged
+    // in
 
-    private boolean isCustomerLoggedIn = false; // Track if a customer is logged
-                                                // in
+    private static boolean isCustomerLoggedIn = false; // Track if a customer is
+                                                       // logged
+    // in
 
     @FXML
     public void initialize() {
         TestingHelper.testAll();
         showAppropriateButtons();
         displayMovieList();
+    }
+
+    @FXML
+    void onMovieCardClick(MouseEvent event) {
+        VBox clickedMovieCard = (VBox) event.getSource();
+
+        int clickedIndex = -1;
+        if (clickedMovieCard == leftMovieVBox) {
+            clickedIndex = currentMovieIndex;
+        } else if (clickedMovieCard == middleMovieVBox) {
+            clickedIndex = currentMovieIndex + 1;
+        } else if (clickedMovieCard == rightMovieVBox) {
+            clickedIndex = currentMovieIndex + 2;
+        }
+
+        if (clickedIndex != -1 && clickedIndex < movieList.size()) {
+            Movie selectedMovie = movieList.get(clickedIndex);
+            openBuyTicketMenu(movieList.get(selectedMovie.getMovieID() - 1));
+        }
+    }
+
+    private void openBuyTicketMenu(Movie movie) {
+        try {
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("TicketBuyView.fxml"));
+            Parent root = loader.load();
+
+            TicketBuyController TicketBuyController = loader.getController();
+            TicketBuyController.setMovie(movie);
+
+            Stage stage = new Stage();
+            stage.setTitle("Buy Ticket");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private void showAppropriateButtons() {
@@ -236,6 +286,24 @@ public class MainPageViewController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public static int getCustomerTypeStatus() {
+        if (getIsManagerLoggedIn()) {
+            return 1; // Manager
+        } else if (getIsCustomerLoggedIn()) {
+            return 2; // Customer
+        } else {
+            return 0; // Not logged in
+        }
+    }
+
+    private static boolean getIsManagerLoggedIn() {
+        return isManagerLoggedIn;
+    }
+
+    private static boolean getIsCustomerLoggedIn() {
+        return isCustomerLoggedIn;
     }
 
 }
