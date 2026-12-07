@@ -167,6 +167,7 @@ public class MainPageViewController {
             Parent root = loader.load();
 
             LoginViewController loginViewController = loader.getController();
+            loginViewController.setMainStage((Stage) loginSignupButton.getScene().getWindow());
 
             Stage stage = new Stage();
             stage.setTitle("Login!");

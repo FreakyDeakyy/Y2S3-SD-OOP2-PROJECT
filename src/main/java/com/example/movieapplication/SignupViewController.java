@@ -79,7 +79,6 @@ public class SignupViewController {
             alert.setContentText(
                     "Password must be at least 8 characters long and include at least one uppercase letter, one lowercase letter, one number, and one special character.");
             alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
-
             alert.showAndWait();
             return false;
         }

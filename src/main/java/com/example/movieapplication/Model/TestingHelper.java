@@ -1,5 +1,7 @@
 package com.example.movieapplication.Model;
 
+import java.math.BigDecimal;
+
 /**
  * A helper class for testing the creation of various objects in the movie
  * application. This class provides static methods to create and display
@@ -25,11 +27,11 @@ public class TestingHelper {
         Movie.addMovieToList(movie3);
         Movie.addMovieToList(movie4);
 
-        new Screening(movie1.getMovieID(), "2026-12-04", "19:00", 1500);
-        new Screening(movie1.getMovieID(), "2026-12-04", "21:30", 1500);
-        new Screening(movie2.getMovieID(), "2026-12-04", "20:00", 1700);
-        new Screening(movie3.getMovieID(), "2026-12-04", "18:30", 1600);
-        new Screening(movie4.getMovieID(), "2026-12-04", "22:00", 1400);
+        Screening newScreening1 = new Screening(movie1.getMovieID(), "2026-12-04", "19:00", BigDecimal.valueOf(15.00));
+        Screening newScreening2 = new Screening(movie1.getMovieID(), "2026-12-04", "21:30", BigDecimal.valueOf(15.00));
+        Screening newScreening3 = new Screening(movie2.getMovieID(), "2026-12-04", "20:00", BigDecimal.valueOf(17.00));
+        Screening newScreening4 = new Screening(movie3.getMovieID(), "2026-12-04", "18:30", BigDecimal.valueOf(16.00));
+        Screening newScreening5 = new Screening(movie4.getMovieID(), "2026-12-04", "22:00", BigDecimal.valueOf(14.00));
 
         System.out.println("Movies created successfully.");
 

@@ -37,5 +37,4 @@ public class Customer extends AbstractUser {
         totalCustomers++;
         System.out.println("Customer added. Total customers: " + totalCustomers);
     }
-
 }
