@@ -185,7 +185,7 @@ public class Movie {
         return movieList;
     }
 
-    public List<Screening> getScreenings() {
+    private List<Screening> getScreenings() {
         return Screening.getScreeningsForMovie(this.aMovieID);
     }
 

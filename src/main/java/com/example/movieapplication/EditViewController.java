@@ -1,7 +1,10 @@
 package com.example.movieapplication;
 
+import java.io.File;
+import java.io.IOException;
+
 import com.example.movieapplication.Model.Movie;
-import com.example.movieapplication.Model.Screening;
+
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -19,9 +22,6 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
-import java.io.File;
-import java.io.IOException;
-
 public class EditViewController {
     @FXML
     private TextArea subtitleTextArea;
@@ -30,35 +30,17 @@ public class EditViewController {
     private TextField titleTextField;
 
     @FXML
-    private ListView<Screening> showTimeListView;
+    private ListView showTimeListView;
 
     ObservableList showTimeList = showTimeListView.getItems();
 
     @FXML
     private ImageView posterImageView;
 
-    private ObservableList<Screening> showTimeList;
-    private Movie currentMovie;
-
-    public void setMovie(Movie pMovie) {
-        this.currentMovie = pMovie;
-
-        if (currentMovie != null) {
-            titleTextField.setText(currentMovie.getTitle());
-
-            if (currentMovie.getSubtitle() != null) {
-                subtitleTextArea.setText(currentMovie.getSubtitle());
-            }
-
-            // Populate showtime
-            showTimeList.setAll(currentMovie.getScreenings());
-        }
-    }
+    private Movie testMovie;
 
     @FXML
     public void initialize() {
-        showTimeList = showTimeListView.getItems();
-
         showTimeListView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2 && event.getButton() == MouseButton.PRIMARY) {
                 Object item = showTimeListView.getSelectionModel().getSelectedItem();
@@ -66,20 +48,7 @@ public class EditViewController {
                     FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("EditShowtimeView.fxml"));
                     Parent root = null;
                     try {
-                        FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("EditShowtimeView.fxml"));
-                        Parent root = fxmlLoader.load();
-
-                        // Pass the selected Screening to EditShowtimeViewController
-                        EditShowtimeViewController controller = fxmlLoader.getController();
-                        controller.setScreening(selectedScreening);
-
-                        Stage newStage = new Stage();
-                        newStage.setScene(new Scene(root));
-
-                        // Wait for EditShowtimeView to close, then refresh the ListView
-                        newStage.showAndWait();
-                        showTimeListView.refresh();
-
+                        root = fxmlLoader.load();
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
@@ -94,7 +63,7 @@ public class EditViewController {
     }
 
     @FXML
-    public void onAddShowTimeButtonClick() throws IOException {
+    public void onAddShowTimeButtonClick(ActionEvent actionEvent) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("AddView.fxml"));
         Parent root = fxmlLoader.load();
         Stage newStage = new Stage();
@@ -118,8 +87,8 @@ public class EditViewController {
         String titleString = titleTextField.getText();
 
         if (titleString != null && !titleString.trim().isEmpty()) {
-            currentMovie.setTitle(titleString);
-            currentMovie.setSubtitle(subtitleString);
+            // testMovie.setTitle(titleString);
+            // testMovie.setSubtitle(subtitleString);
         }
     }
 
