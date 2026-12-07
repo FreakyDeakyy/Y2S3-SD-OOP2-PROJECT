@@ -32,8 +32,6 @@ public class EditViewController {
     @FXML
     private ListView<Screening> showTimeListView;
 
-    ObservableList showTimeList = showTimeListView.getItems();
-
     @FXML
     private ImageView posterImageView;
 
@@ -61,10 +59,8 @@ public class EditViewController {
 
         showTimeListView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2 && event.getButton() == MouseButton.PRIMARY) {
-                Object item = showTimeListView.getSelectionModel().getSelectedItem();
-                if (item != null) {
-                    FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("EditShowtimeView.fxml"));
-                    Parent root = null;
+                Screening selectedScreening = showTimeListView.getSelectionModel().getSelectedItem();
+                if (selectedScreening != null) {
                     try {
                         FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("EditShowtimeView.fxml"));
                         Parent root = fxmlLoader.load();
@@ -83,15 +79,11 @@ public class EditViewController {
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
-                    Stage newStage = new Stage();
-                    newStage.setScene(new Scene(root));
-                    newStage.show();
-                    Stage currentStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-                    currentStage.close();
                 }
             }
         });
     }
+
 
     @FXML
     public void onAddShowTimeButtonClick() throws IOException {
@@ -100,8 +92,6 @@ public class EditViewController {
         Stage newStage = new Stage();
         newStage.setScene(new Scene(root));
         newStage.show();
-        Stage currentStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
-        currentStage.close();
     }
 
     @FXML
