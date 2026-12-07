@@ -122,7 +122,7 @@ public class Screening {
      * 
      * @param pTime
      */
-    private void setTime(String pTime) {
+    public void setTime(String pTime) {
         if (pTime == null || pTime.isBlank()) {
             throw new IllegalArgumentException("Time cannot be null or empty");
         }

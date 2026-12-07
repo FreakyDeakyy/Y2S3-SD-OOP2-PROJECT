@@ -33,20 +33,44 @@ public class LoginViewController {
 
     @FXML
     public void onSignInButtonClick() throws IOException {
-        String emailString = emailTextField.getText();
+        String emailString = emailTextField.getText().trim();
         String passwordString = passwordTextField.getText();
 
-        if (emailString.equals(testManager.getEmail()) && passwordString.equals(testManager.getPassword())) {
+        if (emailString.isEmpty() || passwordString.isEmpty()) {
+            showErrorAlert("Empty Fields", "Please enter both email and password.");
+            return;
+        }
+
+        // Check Manager
+        if (emailString.equalsIgnoreCase(testManager.getEmail()) && passwordString.equals(testManager.getPassword())) {
             switchMainStage("MainPageViewManager.fxml");
-        } else if (emailString.equals(testCustomer.getEmail()) && passwordString.equals(testCustomer.getPassword())) {
+            return;
+        }
+
+        // Check hardcoded testCustomer OR any newly registered Customer
+        Customer loggedInCustomer = findMatchingCustomer(emailString, passwordString);
+
+        if (loggedInCustomer != null) {
             switchMainStage("MainPageViewCustomer.fxml");
         } else {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Invalid Credentials");
-            alert.setHeaderText(null);
-            alert.setContentText("Please enter valid credentials.");
-            alert.showAndWait();
+            showErrorAlert("Invalid Credentials", "Please enter valid credentials.");
         }
+    }
+
+    private Customer findMatchingCustomer(String email, String password) {
+        // Check default test customer
+        if (email.equalsIgnoreCase(testCustomer.getEmail()) && password.equals(testCustomer.getPassword())) {
+            return testCustomer;
+        }
+
+        // Check all customers added via SignupViewController
+        for (Customer customer : Customer.getCustomerList()) {
+            if (customer.getEmail().equalsIgnoreCase(email) && customer.getPassword().equals(password)) {
+                return customer;
+            }
+        }
+
+        return null;
     }
 
     private void switchMainStage(String fxmlFile) throws IOException {
@@ -83,5 +107,13 @@ public class LoginViewController {
         Node source = (Node) actionEvent.getSource();
         Stage stage = (Stage) source.getScene().getWindow();
         stage.close();
+    }
+
+    private void showErrorAlert(String title, String content) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(content);
+        alert.showAndWait();
     }
 }
