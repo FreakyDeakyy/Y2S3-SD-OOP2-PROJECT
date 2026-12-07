@@ -181,7 +181,7 @@ public class MainPageViewController {
             Parent root = loader.load();
 
             EditViewController editViewController = loader.getController();
-            // editViewController.setMovie(movie);
+            editViewController.setMovie(movie);
 
             Stage stage = new Stage();
             stage.setTitle("Edit Movie");

@@ -1,7 +1,11 @@
 package com.example.movieapplication;
 
+import java.io.File;
+import java.io.IOException;
+
 import com.example.movieapplication.Model.Movie;
 import com.example.movieapplication.Model.Screening;
+
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,9 +22,6 @@ import javafx.scene.input.MouseButton;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
-
-import java.io.File;
-import java.io.IOException;
 
 public class EditViewController {
     @FXML
@@ -62,17 +63,20 @@ public class EditViewController {
                 Screening selectedScreening = showTimeListView.getSelectionModel().getSelectedItem();
                 if (selectedScreening != null) {
                     try {
-                        FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("EditShowtimeView.fxml"));
+                        FXMLLoader fxmlLoader = new FXMLLoader(
+                                MovieApplication.class.getResource("EditShowtimeView.fxml"));
                         Parent root = fxmlLoader.load();
 
-                        // Pass the selected Screening to EditShowtimeViewController
+                        // Pass the selected Screening to
+                        // EditShowtimeViewController
                         EditShowtimeViewController controller = fxmlLoader.getController();
                         controller.setScreening(selectedScreening);
 
                         Stage newStage = new Stage();
                         newStage.setScene(new Scene(root));
 
-                        // Wait for EditShowtimeView to close, then refresh the ListView
+                        // Wait for EditShowtimeView to close, then refresh the
+                        // ListView
                         newStage.showAndWait();
                         showTimeListView.refresh();
 
@@ -83,7 +87,6 @@ public class EditViewController {
             }
         });
     }
-
 
     @FXML
     public void onAddShowTimeButtonClick() throws IOException {
@@ -111,6 +114,15 @@ public class EditViewController {
             currentMovie.setTitle(titleString);
             currentMovie.setSubtitle(subtitleString);
         }
+
+        // TODO: Change which type of customer is logged in to determine which
+        // page gets shown. I need it to return a value to my
+        // MainPageViewController when it closes, it should just be calling
+        // MainPageViewController's method to refresh the list of movies, i
+        // think it will look like
+        // "MainPageViewController.setCustomerType(boolean isManager, boolean
+        // isCustomer)" and then it will refresh the list of movies based on
+        // that value.
     }
 
     @FXML
@@ -126,9 +138,8 @@ public class EditViewController {
         fileChooser.setTitle("Choose an Image");
 
         // Restrict file selection to image formats only
-        FileChooser.ExtensionFilter imageFilter = new FileChooser.ExtensionFilter(
-                "Image Files", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.bmp"
-        );
+        FileChooser.ExtensionFilter imageFilter = new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg",
+                "*.jpeg", "*.gif", "*.bmp");
         fileChooser.getExtensionFilters().add(imageFilter);
 
         // Grab the current window directly from the button that was clicked
