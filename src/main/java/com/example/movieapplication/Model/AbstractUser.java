@@ -1,4 +1,4 @@
-package com.example.movieapplication.model;
+package com.example.movieapplication.Model;
 
 /**
  * Represents an abstract user in the movie application. Provides shared fields,

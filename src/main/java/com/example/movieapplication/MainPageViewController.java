@@ -3,8 +3,8 @@ package com.example.movieapplication;
 import java.io.IOException;
 import java.util.List;
 
-import com.example.movieapplication.model.Movie;
-import com.example.movieapplication.model.TestingHelper;
+import com.example.movieapplication.Model.Movie;
+import com.example.movieapplication.Model.TestingHelper;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

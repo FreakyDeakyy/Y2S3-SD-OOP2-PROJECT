@@ -1,4 +1,4 @@
-package com.example.movieapplication.model;
+package com.example.movieapplication.Model;
 
 /**
  * A helper class for testing the creation of various objects in the movie

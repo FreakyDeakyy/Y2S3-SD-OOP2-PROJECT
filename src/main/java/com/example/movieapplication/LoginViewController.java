@@ -2,8 +2,8 @@ package com.example.movieapplication;
 
 import java.io.IOException;
 
-import com.example.movieapplication.model.Customer;
-import com.example.movieapplication.model.Manager;
+import com.example.movieapplication.Model.Customer;
+import com.example.movieapplication.Model.Manager;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;

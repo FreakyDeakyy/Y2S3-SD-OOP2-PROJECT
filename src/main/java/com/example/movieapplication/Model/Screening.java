@@ -1,4 +1,4 @@
-package com.example.movieapplication.model;
+package com.example.movieapplication.Model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -37,7 +37,7 @@ public class Screening {
      */
     private long aPrice;
 
-    private static final List<Screening> screeningList = new LinkedList<>();
+    private static List<Screening> screeningList = new LinkedList<>();
 
     /**
      * Constructs a new Screening instance with the specified movie ID, date,
