@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
@@ -9,98 +11,87 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="390.0"
-            prefWidth="600.0" styleClass="app-background" stylesheets="@css/application.css"
-            xmlns="http://javafx.com/javafx/26"
-            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.MainPageViewController">
-   <ImageView fitHeight="68.0" fitWidth="95.0" layoutX="14.0" layoutY="17.0" opacity="0.35" pickOnBounds="true"
-              preserveRatio="true">
-      <Image url="@../../images/image.png"/>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="390.0" prefWidth="600.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.MainPageManagerViewController">
+   <ImageView fitHeight="68.0" fitWidth="95.0" layoutX="14.0" layoutY="17.0" opacity="0.35" pickOnBounds="true" preserveRatio="true">
+      <Image url="@../../images/image.png" />
    </ImageView>
-   <Button layoutX="445.0" layoutY="30.0" mnemonicParsing="false" styleClass="red-control" text="New Movie Creation"/>
-   <HBox alignment="CENTER" layoutX="25.0" layoutY="134.0" prefHeight="225.0" prefWidth="550.0"
-         styleClass="app-background">
+   <Button fx:id="createNewMovieButton" layoutX="419.0" layoutY="14.0" mnemonicParsing="false" onAction="#onCreateNewMovieButtonClick" prefHeight="41.0" prefWidth="175.0" text="Create New Movie">
+      <styleClass>
+         <String fx:value="login-button" />
+         <String fx:value="red-control" />
+      </styleClass>
+      <cursor>
+         <Cursor fx:constant="HAND" />
+      </cursor>
+   </Button>
+   <HBox alignment="CENTER" layoutX="25.0" layoutY="134.0" prefHeight="225.0" prefWidth="550.0" styleClass="app-background">
       <VBox alignment="CENTER" prefHeight="225.0" prefWidth="55.0">
-         <Button disable="true" mnemonicParsing="false" prefWidth="50.0" styleClass="red-control" text="◀ "/>
+         <Button fx:id="leftMovieArrowButton" disable="true" mnemonicParsing="false" onAction="#onLeftMovieArrowButtonClick" prefWidth="50.0" styleClass="red-control" text="◀ " />
       </VBox>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
-         <HBox fx:id="leftMovieVBox" alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
-            <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0"
-                    styleClass="transparent-icon,menu-icon" text="⋮"/>
+      <VBox fx:id="leftMovieVBox" alignment="CENTER" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
+         <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
+            <Button fx:id="leftMovieEditButton" alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" onAction="#onMovieEditButtonClick" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" />
          </HBox>
-         <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0"
-               prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
+         <HBox alignment="CENTER" maxHeight="170.0" maxWidth="134.0" minHeight="170.0" minWidth="134.0" prefHeight="170.0" prefWidth="134.0" styleClass="black-border">
             <padding>
-               <Insets top="10.0"/>
+               <Insets top="10.0" />
             </padding>
             <VBox.margin>
-               <Insets left="10.0" right="10.0"/>
+               <Insets left="10.0" right="10.0" />
             </VBox.margin>
-            <ImageView fx:id="leftMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true"
-                       preserveRatio="false">
-               <Image url="@../../images/PlaceHolderMovieImage.jpg"/>
+            <ImageView fx:id="leftMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="false">
+               <Image url="@../../images/PlaceHolderMovieImage.jpg" />
             </ImageView>
          </HBox>
          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
-            <Label fx:id="leftMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0"
-                   text="Label"/>
-            <Label fx:id="leftMovieShowtimeLabel" text="Label"/>
+            <Label fx:id="leftMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0" text="Label" />
+            <Label fx:id="leftMovieShowtimeLabel" text="Label" />
          </VBox>
       </VBox>
-      <VBox alignment="CENTER" layoutX="35.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0"
-            styleClass="slate-panel">
-         <HBox fx:id="middleMovieVBox" alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
-            <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0"
-                    styleClass="transparent-icon,menu-icon" text="⋮"/>
+      <VBox fx:id="middleMovieVBox" alignment="CENTER" layoutX="35.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
+         <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
+            <Button fx:id="middleMovieEditButton" alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" onAction="#onMovieEditButtonClick" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" />
          </HBox>
-         <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0"
-               prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
+         <HBox alignment="CENTER" maxHeight="170.0" maxWidth="134.0" minHeight="170.0" minWidth="134.0" prefHeight="170.0" prefWidth="134.0" styleClass="black-border">
             <padding>
-               <Insets top="10.0"/>
+               <Insets top="10.0" />
             </padding>
             <VBox.margin>
-               <Insets left="10.0" right="10.0"/>
+               <Insets left="10.0" right="10.0" />
             </VBox.margin>
-            <ImageView fx:id="middleMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true"
-                       preserveRatio="false">
-               <Image url="@../../images/PlaceHolderMovieImage.jpg"/>
+            <ImageView fx:id="middleMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="false">
+               <Image url="@../../images/PlaceHolderMovieImage.jpg" />
             </ImageView>
          </HBox>
          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
-            <Label fx:id="middleMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0"
-                   text="Label"/>
-            <Label fx:id="middleMovieShowtimeLabel" text="Label"/>
+            <Label fx:id="middleMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0" text="Label" />
+            <Label fx:id="middleMovieShowtimeLabel" text="Label" />
          </VBox>
       </VBox>
-      <VBox alignment="CENTER" layoutX="193.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0"
-            styleClass="slate-panel">
-         <HBox fx:id="rightMovieVBox" alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
-            <Button alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" prefWidth="46.0"
-                    styleClass="transparent-icon,menu-icon" text="⋮"/>
+      <VBox fx:id="rightMovieVBox" alignment="CENTER" layoutX="193.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
+         <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
+            <Button fx:id="rightMovieEditButton" alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" onAction="#onMovieEditButtonClick" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" />
          </HBox>
-         <HBox alignment="CENTER" minHeight="170.0" prefHeight="170.0" maxHeight="170.0" minWidth="134.0"
-               prefWidth="134.0" maxWidth="134.0" styleClass="black-border">
+         <HBox alignment="CENTER" maxHeight="170.0" maxWidth="134.0" minHeight="170.0" minWidth="134.0" prefHeight="170.0" prefWidth="134.0" styleClass="black-border">
             <padding>
-               <Insets top="10.0"/>
+               <Insets top="10.0" />
             </padding>
             <VBox.margin>
-               <Insets left="10.0" right="10.0"/>
+               <Insets left="10.0" right="10.0" />
             </VBox.margin>
-            <ImageView fx:id="rightMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true"
-                       preserveRatio="false">
-               <Image url="@../../images/PlaceHolderMovieImage.jpg"/>
+            <ImageView fx:id="rightMovieImageView" fitHeight="150.0" fitWidth="105.0" pickOnBounds="true" preserveRatio="false">
+               <Image url="@../../images/PlaceHolderMovieImage.jpg" />
             </ImageView>
          </HBox>
          <VBox alignment="CENTER" prefHeight="200.0" prefWidth="134.0">
-            <Label fx:id="rightMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0"
-                   text="Label"/>
-            <Label fx:id="rightMovieShowtimeLabel" text="Label"/>
+            <Label fx:id="rightMovieTitleLabel" alignment="CENTER" prefHeight="17.0" prefWidth="111.0" text="Label" />
+            <Label fx:id="rightMovieShowtimeLabel" text="Label" />
          </VBox>
       </VBox>
       <VBox alignment="CENTER" prefHeight="225.0" prefWidth="55.0">
-         <Button mnemonicParsing="false" prefHeight="32.0" prefWidth="50.0" styleClass="red-control" text="▶ "/>
+         <Button fx:id="rightMovieArrowButton" mnemonicParsing="false" onAction="#onRightMovieArrowButtonClick" prefHeight="32.0" prefWidth="50.0" styleClass="red-control" text="▶ " />
       </VBox>
    </HBox>
-   <Label layoutX="95.0" layoutY="102.0" styleClass="section-title" text="New and Upcoming Movies"/>
-   <Label layoutX="109.0" layoutY="19.0" styleClass="page-title" text="GrandView Movie Theatre"/>
+   <Label layoutX="95.0" layoutY="102.0" styleClass="section-title" text="New and Upcoming Movies" />
+   <Label layoutX="109.0" layoutY="19.0" styleClass="page-title" text="GrandView Movie Theatre" />
 </AnchorPane>

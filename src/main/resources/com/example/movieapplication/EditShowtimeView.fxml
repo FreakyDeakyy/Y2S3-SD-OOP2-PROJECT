@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.MenuButton?>
 <?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TextField?>
@@ -8,18 +9,18 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="392.0" prefWidth="360.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.EditShowtimeViewController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="432.0" prefWidth="360.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.EditShowtimeViewController">
    <Text fill="WHITE" layoutX="103.0" layoutY="48.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Edit Showtime">
       <font>
          <Font size="24.0" />
       </font>
    </Text>
-   <TextField fx:id="hourTextField" layoutX="61.0" layoutY="122.0" prefHeight="26.0" prefWidth="84.0" styleClass="red-text-field" />
-   <TextField fx:id="minuteTextField" layoutX="216.0" layoutY="122.0" prefHeight="26.0" prefWidth="84.0" styleClass="red-text-field" />
-   <Text fill="WHITE" layoutX="90.0" layoutY="108.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Hour" />
-   <Text fill="WHITE" layoutX="239.0" layoutY="108.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Minute" />
-   <Text fill="WHITE" layoutX="149.0" layoutY="206.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Show Room" />
-   <MenuButton fx:id="showRoomMenuButton" layoutX="99.0" layoutY="218.0" mnemonicParsing="false" styleClass="red-control" text="MenuButton">
+   <TextField fx:id="hourTextField" layoutX="61.0" layoutY="168.0" prefHeight="26.0" prefWidth="84.0" styleClass="red-text-field" />
+   <TextField fx:id="minuteTextField" layoutX="216.0" layoutY="168.0" prefHeight="26.0" prefWidth="84.0" styleClass="red-text-field" />
+   <Text fill="WHITE" layoutX="90.0" layoutY="154.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Hour" />
+   <Text fill="WHITE" layoutX="239.0" layoutY="154.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Minute" />
+   <Text fill="WHITE" layoutX="149.0" layoutY="252.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Show Room" />
+   <MenuButton fx:id="showRoomMenuButton" layoutX="99.0" layoutY="264.0" mnemonicParsing="false" styleClass="red-control" text="MenuButton">
       <items>
          <MenuItem mnemonicParsing="false" text="Action 1" />
          <MenuItem mnemonicParsing="false" text="Action 2" />
@@ -28,14 +29,15 @@
          <Font size="17.0" />
       </font>
    </MenuButton>
-   <Button layoutX="82.0" layoutY="308.0" mnemonicParsing="false" onAction="#onCancelButtonClick" styleClass="red-control" text="Cancel">
+   <Button layoutX="82.0" layoutY="354.0" mnemonicParsing="false" onAction="#onCancelButtonClick" styleClass="red-control" text="Cancel">
       <font>
          <Font size="17.0" />
       </font>
    </Button>
-   <Button layoutX="203.0" layoutY="308.0" mnemonicParsing="false" onAction="#onSubmitButtonClick" styleClass="red-control" text="Submit">
+   <Button layoutX="203.0" layoutY="354.0" mnemonicParsing="false" onAction="#onSubmitButtonClick" styleClass="red-control" text="Submit">
       <font>
          <Font size="17.0" />
       </font>
    </Button>
+   <DatePicker layoutX="81.0" layoutY="85.0" styleClass="red-control" />
 </AnchorPane>

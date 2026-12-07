@@ -1,5 +1,6 @@
 package com.example.movieapplication.Model;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.LinkedList;
@@ -35,7 +36,7 @@ public class Screening {
     /**
      * The price of the screening
      */
-    private long aPrice;
+    private BigDecimal aPrice;
 
     private static final List<Screening> screeningList = new LinkedList<>();
 
@@ -48,7 +49,7 @@ public class Screening {
      * @param pTime the time of the screening
      * @param pPrice the price of the screening
      */
-    public Screening(int pMovieID, String pDate, String pTime, long pPrice) {
+    public Screening(int pMovieID, String pDate, String pTime, BigDecimal pPrice) {
 
         this.setMovieID(pMovieID);
         this.setDate(pDate);
@@ -122,7 +123,7 @@ public class Screening {
      * 
      * @param pTime
      */
-    public void setTime(String pTime) {
+    private void setTime(String pTime) {
         if (pTime == null || pTime.isBlank()) {
             throw new IllegalArgumentException("Time cannot be null or empty");
         }
@@ -143,8 +144,11 @@ public class Screening {
      * 
      * @param pPrice
      */
-    private void setPrice(long pPrice) {
-        if (pPrice < 0) {
+    private void setPrice(BigDecimal pPrice) {
+        if (pPrice == null) {
+            throw new IllegalArgumentException("Price cannot be null");
+        }
+        if (pPrice.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Price cannot be negative");
         }
         this.aPrice = pPrice;
@@ -155,7 +159,7 @@ public class Screening {
      * 
      * @return long
      */
-    public long getPrice() {
+    public BigDecimal getPrice() {
         return this.aPrice;
     }
 
