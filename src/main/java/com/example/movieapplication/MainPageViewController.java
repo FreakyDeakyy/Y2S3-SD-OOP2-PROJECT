@@ -60,14 +60,43 @@ public class MainPageViewController {
     @FXML
     private Button rightMovieEditButton;
 
+    @FXML
+    private Button signOutButton;
+
+    @FXML
+    private Button createNewMovieButton;
+
     private List<Movie> movieList = Movie.getMovieList();
 
     private int currentMovieIndex = 0;
 
+    private boolean isManagerLoggedIn = false; // Track if a manager is logged
+                                               // in
+
+    private boolean isCustomerLoggedIn = false; // Track if a customer is logged
+                                                // in
+
     @FXML
     public void initialize() {
         TestingHelper.testAll();
+        showAppropriateButtons();
         displayMovieList();
+    }
+
+    private void showAppropriateButtons() {
+        if (isManagerLoggedIn) {
+            loginSignupButton.setVisible(false);
+            signOutButton.setVisible(true);
+            createNewMovieButton.setVisible(true);
+        } else if (isCustomerLoggedIn) {
+            loginSignupButton.setVisible(false);
+            signOutButton.setVisible(true);
+            createNewMovieButton.setVisible(false);
+        } else {
+            loginSignupButton.setVisible(true);
+            signOutButton.setVisible(false);
+            createNewMovieButton.setVisible(false);
+        }
     }
 
     private void changeArrowButtonVisibility() {
@@ -82,6 +111,24 @@ public class MainPageViewController {
         } else {
             rightMovieArrowButton.setDisable(false);
         }
+    }
+
+    public void setCustomerType(boolean isManager, boolean isCustomer) {
+        this.isManagerLoggedIn = isManager;
+        this.isCustomerLoggedIn = isCustomer;
+        showAppropriateButtons();
+    }
+
+    @FXML
+    private void onSignOutButtonClick(ActionEvent event) {
+        isManagerLoggedIn = false;
+        isCustomerLoggedIn = false;
+        showAppropriateButtons();
+    }
+
+    @FXML
+    private void onCreateNewMovieButtonClick(ActionEvent event) {
+
     }
 
     private void displayMovieList() {
