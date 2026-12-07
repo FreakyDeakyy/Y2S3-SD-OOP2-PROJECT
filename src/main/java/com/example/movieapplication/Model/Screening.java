@@ -58,23 +58,6 @@ public class Screening {
         this.setScreeningID();
         screeningList.add(this);
     }
-    // Add field + getter/setter in Screening.java
-    private ScreeningRoom aScreeningRoom;
-
-    public void setScreeningRoom(ScreeningRoom pScreeningRoom) {
-        this.aScreeningRoom = pScreeningRoom;
-    }
-
-    public ScreeningRoom getScreeningRoom() {
-        return this.aScreeningRoom;
-    }
-
-    // Add toString() so ListView<Screening> renders readable text
-    @Override
-    public String toString() {
-        String roomInfo = (aScreeningRoom != null) ? " | " + aScreeningRoom.getScreeningRoomName() : "";
-        return aDate + " at " + aTime + roomInfo;
-    }
 
     /**
      * Sets the ID for this screening
@@ -119,7 +102,7 @@ public class Screening {
      * 
      * @param pDate
      */
-    public void setDate(String pDate) {
+    private void setDate(String pDate) {
         if (pDate == null || pDate.isBlank()) {
             throw new IllegalArgumentException("Date cannot be null or empty");
         }
@@ -140,7 +123,7 @@ public class Screening {
      * 
      * @param pTime
      */
-    public void setTime(String pTime) {
+    private void setTime(String pTime) {
         if (pTime == null || pTime.isBlank()) {
             throw new IllegalArgumentException("Time cannot be null or empty");
         }
