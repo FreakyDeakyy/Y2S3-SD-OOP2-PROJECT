@@ -52,7 +52,7 @@ public class EditShowtimeViewController {
 
         if (hourString != null && hourString.matches("([01]\\d|2[0-3])") && minuteString != null
                 && minuteString.matches("[0-5]\\d")) {
-            currentScreening = new Screening(aMovie.getMovieID, FROM DATEPICKER, hourString + ":" + minuteString, 1000);
+            //currentScreening = new Screening(aMovie.getMovieID, FROM DATEPICKER, hourString + ":" + minuteString, 1000);
 
         } else {
             Alert alert = new Alert(Alert.AlertType.ERROR);

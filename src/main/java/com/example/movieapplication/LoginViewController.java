@@ -47,7 +47,7 @@ public class LoginViewController {
 
         // Check Manager
         if (emailString.equalsIgnoreCase(testManager.getEmail()) && passwordString.equals(testManager.getPassword())) {
-            switchMainStage("MainPageViewManager.fxml");
+            switchMainStage("MainPageView.fxml");
             return;
         }
 
@@ -55,7 +55,7 @@ public class LoginViewController {
         Customer loggedInCustomer = findMatchingCustomer(emailString, passwordString);
 
         if (loggedInCustomer != null) {
-            switchMainStage("MainPageViewCustomer.fxml");
+            switchMainStage("MainPageView.fxml");
         } else {
             showErrorAlert("Invalid Credentials", "Please enter valid credentials.");
         }

@@ -1,6 +1,10 @@
 package com.example.movieapplication;
 
+import java.io.File;
+import java.io.IOException;
+
 import com.example.movieapplication.Model.Movie;
+
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -17,9 +21,6 @@ import javafx.scene.input.MouseButton;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
-
-import java.io.File;
-import java.io.IOException;
 
 public class EditViewController {
     @FXML
@@ -86,8 +87,8 @@ public class EditViewController {
         String titleString = titleTextField.getText();
 
         if (titleString != null && !titleString.trim().isEmpty()) {
-            testMovie.setTitle(titleString);
-            testMovie.setSubtitle(subtitleString);
+            // testMovie.setTitle(titleString);
+            // testMovie.setSubtitle(subtitleString);
         }
     }
 
