@@ -19,7 +19,7 @@
       <VBox alignment="CENTER" prefHeight="225.0" prefWidth="55.0">
          <Button fx:id="leftMovieArrowButton" disable="true" mnemonicParsing="false" onAction="#onLeftMovieArrowButtonClick" prefWidth="50.0" styleClass="red-control" text="◀ " />
       </VBox>
-      <VBox fx:id="leftMovieVBox" alignment="CENTER" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
+      <VBox fx:id="leftMovieVBox" alignment="CENTER" onMouseClicked="#onMovieCardClick" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
          <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
             <Button fx:id="leftMovieEditButton" alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" onAction="#onMovieEditButtonClick" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" visible="false" />
          </HBox>
@@ -39,7 +39,7 @@
             <Label fx:id="leftMovieShowtimeLabel" text="Label" />
          </VBox>
       </VBox>
-      <VBox fx:id="middleMovieVBox" alignment="CENTER" layoutX="35.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
+      <VBox fx:id="middleMovieVBox" alignment="CENTER" layoutX="35.0" layoutY="10.0" onMouseClicked="#onMovieCardClick" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
          <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
             <Button fx:id="middleMovieEditButton" alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" onAction="#onMovieEditButtonClick" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" visible="false" />
          </HBox>
@@ -59,7 +59,7 @@
             <Label fx:id="middleMovieShowtimeLabel" text="Label" />
          </VBox>
       </VBox>
-      <VBox fx:id="rightMovieVBox" alignment="CENTER" layoutX="193.0" layoutY="10.0" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
+      <VBox fx:id="rightMovieVBox" alignment="CENTER" layoutX="193.0" layoutY="10.0" onMouseClicked="#onMovieCardClick" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
          <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
             <Button fx:id="rightMovieEditButton" alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" onAction="#onMovieEditButtonClick" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" visible="false" />
          </HBox>

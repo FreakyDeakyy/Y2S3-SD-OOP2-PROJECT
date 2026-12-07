@@ -1,6 +1,6 @@
 module com.example.movieapplication {
-    requires javafx.controls;
-    requires javafx.fxml;
+    requires transitive javafx.controls;
+    requires transitive javafx.fxml;
 
     opens com.example.movieapplication to javafx.fxml;
     opens com.example.movieapplication.Model to javafx.fxml;
