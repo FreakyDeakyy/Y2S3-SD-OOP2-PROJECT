@@ -66,6 +66,16 @@ public class MainPageViewController {
     @FXML
     private Button createNewMovieButton;
 
+    @FXML
+    private Button leftEditMovieButton;
+
+    @FXML
+
+    private Button middleEditMovieButton;
+
+    @FXML
+    private Button rightEditMovieButton;
+
     private List<Movie> movieList = Movie.getMovieList();
 
     private int currentMovieIndex = 0;
@@ -88,6 +98,9 @@ public class MainPageViewController {
             loginSignupButton.setVisible(false);
             signOutButton.setVisible(true);
             createNewMovieButton.setVisible(true);
+            leftEditMovieButton.setVisible(true);
+            middleEditMovieButton.setVisible(true);
+            rightEditMovieButton.setVisible(true);
         } else if (isCustomerLoggedIn) {
             loginSignupButton.setVisible(false);
             signOutButton.setVisible(true);
