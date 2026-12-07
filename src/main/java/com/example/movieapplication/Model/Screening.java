@@ -102,7 +102,7 @@ public class Screening {
      * 
      * @param pDate
      */
-    private void setDate(String pDate) {
+    public void setDate(String pDate) {
         if (pDate == null || pDate.isBlank()) {
             throw new IllegalArgumentException("Date cannot be null or empty");
         }
@@ -123,7 +123,7 @@ public class Screening {
      * 
      * @param pTime
      */
-    private void setTime(String pTime) {
+    public void setTime(String pTime) {
         if (pTime == null || pTime.isBlank()) {
             throw new IllegalArgumentException("Time cannot be null or empty");
         }
@@ -183,4 +183,23 @@ public class Screening {
 
         return screenings;
     }
+
+    // 1. Add field + getter/setter in Screening.java
+    private ScreeningRoom aScreeningRoom;
+
+    public void setScreeningRoom(ScreeningRoom pScreeningRoom) {
+        this.aScreeningRoom = pScreeningRoom;
+    }
+
+    public ScreeningRoom getScreeningRoom() {
+        return this.aScreeningRoom;
+    }
+
+    // 2. Add toString() so ListView<Screening> renders readable text
+    @Override
+    public String toString() {
+        String roomInfo = (aScreeningRoom != null) ? " | " + aScreeningRoom.getScreeningRoomName() : "";
+        return aDate + " at " + aTime + roomInfo;
+    }
+
 }
