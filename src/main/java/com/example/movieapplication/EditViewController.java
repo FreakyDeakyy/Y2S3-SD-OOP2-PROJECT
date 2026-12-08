@@ -2,12 +2,10 @@ package com.example.movieapplication;
 
 import java.io.File;
 import java.io.IOException;
-
 import com.example.movieapplication.Model.Movie;
 import com.example.movieapplication.Model.MovieRepository;
 import com.example.movieapplication.Model.Screening;
 import com.example.movieapplication.Model.ScreeningRepository;
-
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -26,35 +24,74 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
+/**
+ * Controller for the Edit Movie view in the movie application.
+ * Handles creating new movies, editing existing movie details (title, subtitle, poster),
+ * and managing associated showtimes.
+ *
+ * @author Nathan Cliche
+ */
 public class EditViewController {
+
+    /** Text area for entering or editing the movie's subtitle or description. */
     @FXML
     private TextArea subtitleTextArea;
 
+    /** Text field for entering or editing the movie's title. */
     @FXML
     private TextField titleTextField;
 
+    /** Header text element displaying the current action (e.g., "Add Movie" or "Edit Movie"). */
     @FXML
     private Text editMovieText;
 
+    /** List view displaying the scheduled screenings associated with the movie. */
     @FXML
     private ListView<Screening> showTimeListView;
 
+    /** Image view displaying the preview of the selected movie poster. */
     @FXML
     private ImageView posterImageView;
 
+    /** Observable list backing {@link #showTimeListView} for dynamic UI updates. */
     private ObservableList<Screening> showTimeList;
+
+    /** The {@link Movie} instance currently being created or modified. */
     private Movie currentMovie;
+
+    /** URI string pointing to the newly selected poster image file, if changed. */
     private String selectedPosterPath;
+
+    /** Flag indicating whether the controller is creating a new movie rather than editing an existing one. */
     private boolean isNewMovie = false;
 
+    /** Reference to the main page controller used to refresh the movie catalog upon saving. */
     private MainPageViewController mainController;
+
+    /** Flag indicating whether the active user has manager permissions. */
     private boolean isManager;
+
+    /** Flag indicating whether the active user has customer permissions. */
     private boolean isCustomer;
 
+    /**
+     * Sets the header text displayed at the top of the edit view.
+     *
+     * @param text The title or header text to display (e.g., "Add Movie" or "Edit Movie").
+     */
     public void setCustomText(String text) {
         editMovieText.setText(text);
     }
 
+    /**
+     * Populates the controller with movie data and user context.
+     * If {@code pMovie} is {@code null}, the controller initializes in "new movie" mode.
+     *
+     * @param pMovie         The {@link Movie} to edit, or {@code null} if creating a new movie.
+     * @param mainController Reference to the {@link MainPageViewController} to refresh the UI upon saving.
+     * @param isManager      {@code true} if the current user has manager privileges.
+     * @param isCustomer     {@code true} if the current user is a customer.
+     */
     public void setMovie(Movie pMovie, MainPageViewController mainController, boolean isManager, boolean isCustomer) {
         this.currentMovie = pMovie;
         this.mainController = mainController;
@@ -71,10 +108,16 @@ public class EditViewController {
         }
     }
 
+    /**
+     * Initializes the controller class after its root element has been completely processed.
+     * Binds the observable list to the showtime {@link ListView} and sets up a double-click
+     * listener to edit existing {@link Screening} entries.
+     *
+     * @throws RuntimeException If the {@code EditShowtimeView.fxml} file cannot be loaded.
+     */
     @FXML
     public void initialize() {
         showTimeList = showTimeListView.getItems();
-
         showTimeListView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2 && event.getButton() == MouseButton.PRIMARY) {
                 Screening selectedScreening = showTimeListView.getSelectionModel().getSelectedItem();
@@ -83,7 +126,6 @@ public class EditViewController {
                         FXMLLoader fxmlLoader = new FXMLLoader(
                                 MovieApplication.class.getResource("EditShowtimeView.fxml"));
                         Parent root = fxmlLoader.load();
-
                         EditShowtimeViewController controller = fxmlLoader.getController();
                         controller.setCustomText("Edit Showtime");
                         controller.setScreening(selectedScreening, currentMovie);
@@ -92,7 +134,6 @@ public class EditViewController {
                         newStage.setScene(new Scene(root));
                         newStage.showAndWait();
                         showTimeListView.refresh();
-
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
@@ -101,6 +142,13 @@ public class EditViewController {
         });
     }
 
+    /**
+     * Opens the Add Showtime modal window to attach a new {@link Screening} to the current movie.
+     * If no movie exists yet, a draft {@link Movie} is created and registered in {@link MovieRepository}
+     * to generate a valid movie ID.
+     *
+     * @throws IOException If the {@code EditShowtimeView.fxml} file cannot be loaded.
+     */
     @FXML
     public void onAddShowTimeButtonClick() throws IOException {
         // Create a draft movie early so it gets a valid MovieID from MovieRepository
@@ -108,14 +156,12 @@ public class EditViewController {
             String title = (titleTextField.getText() == null || titleTextField.getText().isBlank())
                     ? "Untitled"
                     : titleTextField.getText().trim();
-
             currentMovie = new Movie(title, "Drama", 120.0f);
             MovieRepository.getInstance().addMovieToList(currentMovie);
         }
 
         FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("EditShowtimeView.fxml"));
         Parent root = fxmlLoader.load();
-
         EditShowtimeViewController controller = fxmlLoader.getController();
         controller.setCustomText("Add Showtime");
         controller.setScreening(null, currentMovie);
@@ -128,6 +174,10 @@ public class EditViewController {
         showTimeList.setAll(ScreeningRepository.getInstance().getScreeningsForMovie(currentMovie.getMovieID()));
     }
 
+    /**
+     * Removes the currently selected {@link Screening} from the showtime list view.
+     * Does nothing if no item is selected.
+     */
     @FXML
     public void onRemoveShowTimeButtonClick() {
         Screening screening = showTimeListView.getSelectionModel().getSelectedItem();
@@ -136,6 +186,13 @@ public class EditViewController {
         }
     }
 
+    /**
+     * Validates and saves changes to the {@link Movie} and its associated screenings,
+     * refreshes the main page view, and closes the current window.
+     * Assigns a default fallback poster image if none was selected.
+     *
+     * @param actionEvent The event triggered by clicking the Save button.
+     */
     @FXML
     public void onSaveButtonClick(ActionEvent actionEvent) {
         String subtitleString = subtitleTextArea.getText();
@@ -174,6 +231,12 @@ public class EditViewController {
         stage.close();
     }
 
+    /**
+     * Discards unsaved changes and closes the edit window.
+     * If a draft movie was created during a "new movie" session, it is removed from {@link MovieRepository}.
+     *
+     * @param actionEvent The event triggered by clicking the Cancel button.
+     */
     @FXML
     public void onCancelButtonClick(ActionEvent actionEvent) {
         // Remove the draft movie if the user added showtimes and then clicked Cancel
@@ -186,6 +249,12 @@ public class EditViewController {
         stage.close();
     }
 
+    /**
+     * Opens a native {@link FileChooser} dialog allowing the user to select an image file
+     * for the movie poster, and previews the chosen image in {@code posterImageView}.
+     *
+     * @param actionEvent The event triggered by clicking the Edit Poster button.
+     */
     @FXML
     public void onEditPosterButtonClick(ActionEvent actionEvent) {
         FileChooser fileChooser = new FileChooser();
