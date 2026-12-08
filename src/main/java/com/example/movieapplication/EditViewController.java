@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.IOException;
 
 import com.example.movieapplication.Model.Movie;
+import com.example.movieapplication.Model.MovieRepository;
 import com.example.movieapplication.Model.Screening;
 import com.example.movieapplication.Model.ScreeningRepository;
 
@@ -43,6 +44,8 @@ public class EditViewController {
 
     private ObservableList<Screening> showTimeList;
     private Movie currentMovie;
+    private String selectedPosterPath;
+    private boolean isNewMovie = false;
 
     private MainPageViewController mainController;
     private boolean isManager;
@@ -57,6 +60,7 @@ public class EditViewController {
         this.mainController = mainController;
         this.isManager = isManager;
         this.isCustomer = isCustomer;
+        this.isNewMovie = (pMovie == null);
 
         if (currentMovie != null) {
             titleTextField.setText(currentMovie.getTitle());
@@ -80,17 +84,12 @@ public class EditViewController {
                                 MovieApplication.class.getResource("EditShowtimeView.fxml"));
                         Parent root = fxmlLoader.load();
 
-                        // Pass the selected Screening and Movie to
-                        // EditShowtimeViewController
                         EditShowtimeViewController controller = fxmlLoader.getController();
                         controller.setCustomText("Edit Showtime");
                         controller.setScreening(selectedScreening, currentMovie);
 
                         Stage newStage = new Stage();
                         newStage.setScene(new Scene(root));
-
-                        // Wait for EditShowtimeView to close, then refresh the
-                        // ListView
                         newStage.showAndWait();
                         showTimeListView.refresh();
 
@@ -104,6 +103,16 @@ public class EditViewController {
 
     @FXML
     public void onAddShowTimeButtonClick() throws IOException {
+        // Create a draft movie early so it gets a valid MovieID from MovieRepository
+        if (currentMovie == null) {
+            String title = (titleTextField.getText() == null || titleTextField.getText().isBlank())
+                    ? "Untitled"
+                    : titleTextField.getText().trim();
+
+            currentMovie = new Movie(title, "Drama", 120.0f);
+            MovieRepository.getInstance().addMovieToList(currentMovie);
+        }
+
         FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("EditShowtimeView.fxml"));
         Parent root = fxmlLoader.load();
 
@@ -116,11 +125,7 @@ public class EditViewController {
         newStage.setScene(new Scene(root));
         newStage.showAndWait();
 
-        // Refresh the ListView from Screening's static list (or
-        // currentMovie.getScreenings())
-        if (currentMovie != null) {
-            showTimeList.setAll(ScreeningRepository.getInstance().getScreeningsForMovie(currentMovie.getMovieID()));
-        }
+        showTimeList.setAll(ScreeningRepository.getInstance().getScreeningsForMovie(currentMovie.getMovieID()));
     }
 
     @FXML
@@ -136,24 +141,46 @@ public class EditViewController {
         String subtitleString = subtitleTextArea.getText();
         String titleString = titleTextField.getText();
 
-        if (titleString != null && !titleString.trim().isEmpty()) {
-            currentMovie.setUpdatedTitle(titleString);
-            currentMovie.setSubtitle(subtitleString);
+        if (titleString != null && !titleString.isBlank()) {
+            if (currentMovie == null) {
+                // Create new movie and add to repository
+                currentMovie = new Movie(titleString.trim(), "Drama", 120.0f);
+                MovieRepository.getInstance().addMovieToList(currentMovie);
+            } else {
+                currentMovie.setUpdatedTitle(titleString.trim());
+            }
+
+            // Only set subtitle if non-blank to avoid IllegalArgumentException
+            if (subtitleString != null && !subtitleString.isBlank()) {
+                currentMovie.setSubtitle(subtitleString.trim());
+            }
+
+            // Set poster path (uses a fallback path if none selected so MainPageView doesn't crash)
+            if (selectedPosterPath != null) {
+                currentMovie.setMoviePicturePath(selectedPosterPath);
+            } else if (currentMovie.getMoviePicturePath() == null) {
+                currentMovie.setMoviePicturePath("/com/example/movieapplication/images/interstellar.png");
+            }
+
             ScreeningRepository.getInstance().replaceScreeningsForMovie(currentMovie.getMovieID(), showTimeList);
         }
 
-        // Notify the MainPageViewController instance and refresh its UI
         if (mainController != null) {
             mainController.setCustomerType(isManager, isCustomer);
+            mainController.refreshMovieList();
         }
 
-        // Close the Edit window
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         stage.close();
     }
 
     @FXML
     public void onCancelButtonClick(ActionEvent actionEvent) {
+        // Remove the draft movie if the user added showtimes and then clicked Cancel
+        if (isNewMovie && currentMovie != null) {
+            MovieRepository.getInstance().removeMovie(currentMovie);
+        }
+
         Node source = (Node) actionEvent.getSource();
         Stage stage = (Stage) source.getScene().getWindow();
         stage.close();
@@ -164,22 +191,17 @@ public class EditViewController {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Choose an Image");
 
-        // Restrict file selection to image formats only
         FileChooser.ExtensionFilter imageFilter = new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg",
                 "*.jpeg", "*.gif", "*.bmp");
         fileChooser.getExtensionFilters().add(imageFilter);
 
-        // Grab the current window directly from the button that was clicked
         Window ownerWindow = ((Node) actionEvent.getSource()).getScene().getWindow();
-
-        // Open the file explorer dialog
         File selectedFile = fileChooser.showOpenDialog(ownerWindow);
 
-        // Load and display the image if the user didn't cancel
         if (selectedFile != null) {
-            Image image = new Image(selectedFile.toURI().toString());
+            selectedPosterPath = selectedFile.toURI().toString();
+            Image image = new Image(selectedPosterPath);
             posterImageView.setImage(image);
         }
-
     }
 }
