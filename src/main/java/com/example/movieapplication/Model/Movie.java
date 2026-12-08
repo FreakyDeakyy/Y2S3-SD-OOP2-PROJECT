@@ -78,9 +78,6 @@ public class Movie {
      * @param pSubtitle the subtitles to set
      */
     public void setSubtitle(String pSubtitle) {
-        if (pSubtitle == null || pSubtitle.isBlank()) {
-            throw new IllegalArgumentException("Subtitles cannot be null or empty");
-        }
         this.aSubtitle = pSubtitle;
     }
 

@@ -437,7 +437,7 @@ public class MainPageViewController {
             Stage stage = new Stage();
             stage.setTitle("Login");
             stage.setScene(new Scene(root));
-            stage.show();
+            stage.showAndWait();
         } catch (IOException e) {
             System.err.println("Error loading LoginView.fxml: " + e.getMessage());
         }
