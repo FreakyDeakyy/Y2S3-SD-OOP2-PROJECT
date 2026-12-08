@@ -1,7 +1,9 @@
 package com.example.movieapplication;
 
+import java.math.BigDecimal;
 import java.time.LocalTime;
 
+import com.example.movieapplication.Model.Movie;
 import com.example.movieapplication.Model.Screening;
 import com.example.movieapplication.Model.ScreeningRoom;
 
@@ -13,6 +15,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 public class EditShowtimeViewController {
@@ -23,35 +26,40 @@ public class EditShowtimeViewController {
     private TextField minuteTextField;
 
     @FXML
+    private Text editShowtimeText;
+
+    @FXML
     private MenuButton showRoomMenuButton;
 
     @FXML
     private DatePicker showTimeDatePicker;
 
+    private Movie currentMovie;
     private Screening currentScreening;
     private ScreeningRoom selectedRoom;
+
+    public void setCustomText(String text) {
+        editShowtimeText.setText(text);
+    }
 
     /**
      * Call this method from EditViewController right after fxmlLoader.load()
      */
-    public void setScreening(Screening pScreening) {
+    public void setScreening(Screening pScreening, Movie pMovie) {
         this.currentScreening = pScreening;
+        this.currentMovie = pMovie;
 
         if (currentScreening != null) {
-            // Pre-fill hour and minute
             LocalTime time = currentScreening.getTime();
             if (time != null) {
                 hourTextField.setText(String.format("%02d", time.getHour()));
                 minuteTextField.setText(String.format("%02d", time.getMinute()));
             }
 
-            // Pre-fill DatePicker
             if (showTimeDatePicker != null && currentScreening.getDate() != null) {
                 showTimeDatePicker.setValue(currentScreening.getDate());
             }
 
-            // Pre-fill selected room (if getScreeningRoom() is added to
-            // Screening)
             if (currentScreening.getScreeningRoom() != null) {
                 this.selectedRoom = currentScreening.getScreeningRoom();
                 showRoomMenuButton.setText(selectedRoom.getScreeningRoomName());
@@ -95,21 +103,34 @@ public class EditShowtimeViewController {
             return;
         }
 
-        if (currentScreening != null) {
-            // Update existing Screening instance
-            currentScreening.setUpdatedTime(hourString + ":" + minuteString);
-
-            if (showTimeDatePicker != null && showTimeDatePicker.getValue() != null) {
-                // Screening.setDate expects a String in "YYYY-MM-DD" format
-                currentScreening.setUpdatedDate(showTimeDatePicker.getValue().toString());
-            }
-
-            if (selectedRoom != null) {
-                currentScreening.setScreeningRoom(selectedRoom);
-            }
+        if (selectedRoom == null) {
+            showErrorAlert("Invalid Room", "Please select a screening room.");
+            return;
         }
 
-        // Close window after saving
+        String formattedTime = hourString + ":" + minuteString;
+        String formattedDate = showTimeDatePicker.getValue().toString(); // "YYYY-MM-DD"
+
+        if (currentScreening != null) {
+            // EDIT MODE: Update existing Screening instance
+            currentScreening.setUpdatedTime(formattedTime);
+            currentScreening.setUpdatedDate(formattedDate);
+            currentScreening.setScreeningRoom(selectedRoom);
+        } else if (currentMovie != null) {
+            // ADD MODE: Screening constructor automatically adds itself to Screening.screeningList
+            // Adjust BigDecimal.valueOf(12.50) if you have a price input field
+            Screening newScreening = new Screening(
+                    currentMovie.getMovieID(),
+                    formattedDate,
+                    formattedTime,
+                    BigDecimal.valueOf(12.50)
+            );
+            newScreening.setScreeningRoom(selectedRoom);
+        } else {
+            showErrorAlert("No Movie Selected", "Please save the movie before adding showtimes.");
+            return;
+        }
+
         Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
         stage.close();
     }

@@ -13,7 +13,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -79,16 +78,15 @@ public class EditViewController {
                                 MovieApplication.class.getResource("EditShowtimeView.fxml"));
                         Parent root = fxmlLoader.load();
 
-                        // Pass the selected Screening to
-                        // EditShowtimeViewController
+                        // Pass the selected Screening and Movie to EditShowtimeViewController
                         EditShowtimeViewController controller = fxmlLoader.getController();
-                        controller.setScreening(selectedScreening);
+                        controller.setCustomText("Edit Showtime");
+                        controller.setScreening(selectedScreening, currentMovie);
 
                         Stage newStage = new Stage();
                         newStage.setScene(new Scene(root));
 
-                        // Wait for EditShowtimeView to close, then refresh the
-                        // ListView
+                        // Wait for EditShowtimeView to close, then refresh the ListView
                         newStage.showAndWait();
                         showTimeListView.refresh();
 
@@ -102,15 +100,25 @@ public class EditViewController {
 
     @FXML
     public void onAddShowTimeButtonClick() throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("AddView.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("EditShowtimeView.fxml"));
         Parent root = fxmlLoader.load();
+
+        EditShowtimeViewController controller = fxmlLoader.getController();
+        controller.setCustomText("Add Showtime");
+        controller.setScreening(null, currentMovie);
+
         Stage newStage = new Stage();
+        newStage.setTitle("Add Showtime");
         newStage.setScene(new Scene(root));
         newStage.showAndWait();
 
-        // Refresh the ListView from Screening.screeningList
-        showTimeList.setAll(currentMovie.getScreenings());
+        // Refresh the ListView from Screening's static list (or currentMovie.getScreenings())
+        if (currentMovie != null) {
+            showTimeList.setAll(Screening.getScreeningsForMovie(currentMovie.getMovieID()));
+        }
     }
+
+
 
 
     @FXML

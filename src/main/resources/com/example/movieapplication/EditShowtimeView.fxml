@@ -10,7 +10,7 @@
 <?import javafx.scene.text.Text?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="432.0" prefWidth="360.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.EditShowtimeViewController">
-   <Text fill="WHITE" layoutX="103.0" layoutY="48.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Edit Showtime">
+   <Text fx:id="editShowtimeText" fill="WHITE" layoutX="103.0" layoutY="48.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Edit Showtime">
       <font>
          <Font size="24.0" />
       </font>
