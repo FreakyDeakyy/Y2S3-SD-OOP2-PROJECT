@@ -41,6 +41,10 @@ public class EditViewController {
     @FXML
     private TextField titleTextField;
 
+    /** Text field for entering or editing the movie's genre. */
+    @FXML
+    private TextField genreTextField;
+
     /** Header text element displaying the current action (e.g., "Add Movie" or "Edit Movie"). */
     @FXML
     private Text editMovieText;
@@ -101,8 +105,8 @@ public class EditViewController {
 
         if (currentMovie != null) {
             titleTextField.setText(currentMovie.getTitle());
-            if (currentMovie.getSubtitle() != null) {
-                subtitleTextArea.setText(currentMovie.getSubtitle());
+            if (currentMovie.getGenre() != null) {
+                genreTextField.setText(currentMovie.getGenre());
             }
             showTimeList.setAll(currentMovie.getScreenings());
         }
@@ -156,7 +160,10 @@ public class EditViewController {
             String title = (titleTextField.getText() == null || titleTextField.getText().isBlank())
                     ? "Untitled"
                     : titleTextField.getText().trim();
-            currentMovie = new Movie(title, "Drama", 120.0f);
+            String genre = (genreTextField.getText() == null || genreTextField.getText().isBlank())
+                    ? "Untitled"
+                    : genreTextField.getText().trim();
+            currentMovie = new Movie(title, genre, 120.0f);
             MovieRepository.getInstance().addMovieToList(currentMovie);
         }
 
@@ -197,11 +204,12 @@ public class EditViewController {
     public void onSaveButtonClick(ActionEvent actionEvent) {
         String subtitleString = subtitleTextArea.getText();
         String titleString = titleTextField.getText();
+        String genreString = genreTextField.getText();
 
         if (titleString != null && !titleString.isBlank()) {
             if (currentMovie == null) {
                 // Create new movie and add to repository
-                currentMovie = new Movie(titleString.trim(), "Drama", 120.0f);
+                currentMovie = new Movie(titleString.trim(), genreString.trim(), 120.0f);
                 MovieRepository.getInstance().addMovieToList(currentMovie);
             } else {
                 currentMovie.setUpdatedTitle(titleString.trim());
@@ -213,10 +221,9 @@ public class EditViewController {
             }
 
             // Set poster path (uses a fallback path if none selected so MainPageView doesn't crash)
-            if (selectedPosterPath != null) {
-                currentMovie.setMoviePicturePath(selectedPosterPath);
-            } else if (currentMovie.getMoviePicturePath() == null) {
-                currentMovie.setMoviePicturePath("/com/example/movieapplication/images/interstellar.png");
+            if (selectedPosterPath != null) { currentMovie.setMoviePicturePath(selectedPosterPath); }
+            else if (currentMovie.getMoviePicturePath() == null) {
+                currentMovie.setMoviePicturePath("/com/images/default.png");
             }
 
             ScreeningRepository.getInstance().replaceScreeningsForMovie(currentMovie.getMovieID(), showTimeList);
