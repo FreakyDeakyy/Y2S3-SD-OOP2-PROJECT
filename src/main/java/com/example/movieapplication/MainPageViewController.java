@@ -96,12 +96,23 @@ public class MainPageViewController {
     @FXML
     private Button deleteMovieButton;
 
+    @FXML
+    private Button cancelButton;
+
+    @FXML
+    private Label rightGenereLabel;
+
+    @FXML
+    private Label middleGenereLabel;
+
+    @FXML
+    private Label leftGenereLabel;
     private final List<Movie> movieList = new LinkedList<>();
 
     private int currentMovieIndex = 0;
 
-    private boolean isManagerLoggedIn = false; // Track if a manager is
-                                               // logged
+    private boolean isManagerLoggedIn = true; // Track if a manager is
+                                              // logged
     // in
 
     private boolean isCustomerLoggedIn = false; // Track if a customer is
@@ -138,6 +149,9 @@ public class MainPageViewController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("DeleteMovieView.fxml"));
             Parent root = loader.load();
+
+            DeleteMovieController deleteMovieController = loader.getController();
+            deleteMovieController.setMainPageController(this);
 
             Stage stage = new Stage();
             stage.setTitle("Delete Movie");
@@ -276,11 +290,43 @@ public class MainPageViewController {
 
     }
 
+    public void refreshMovieList() {
+        loadMoviesByEarliestScreening();
+        displayMovieList();
+    }
+
+    private boolean listEmpty() {
+        if (movieList.isEmpty()) {
+            leftMovieImageView.setImage(null);
+            middleMovieImageView.setImage(null);
+            rightMovieImageView.setImage(null);
+
+            leftMovieTitleLabel.setText("");
+            middleMovieTitleLabel.setText("");
+            rightMovieTitleLabel.setText("");
+
+            leftMovieShowtimeLabel.setText("");
+            middleMovieShowtimeLabel.setText("");
+            rightMovieShowtimeLabel.setText("");
+
+            leftGenreLabel.setText("");
+            middleGenreLabel.setText("");
+            rightGenreLabel.setText("");
+
+            return true;
+        }
+        return false;
+    }
+
     private void displayMovieList() {
         changeArrowButtonVisibility();
+        if (listEmpty()) {
+            return;
+        }
         if (movieList.size() >= 3) {
             movieListMoreThanTwo();
         } else if (movieList.size() == 2) {
+            rightGenereLabel.setText("");
             leftMovieImageView.setImage(new Image(
                     getClass().getResource(movieList.get(currentMovieIndex).getMoviePicturePath()).toExternalForm()));
             middleMovieImageView.setImage(new Image(getClass()
@@ -296,6 +342,9 @@ public class MainPageViewController {
             rightMovieShowtimeLabel.setText("");
 
         } else if (movieList.size() == 1) {
+
+            rightGenereLabel.setText("");
+            middleGenereLabel.setText("");
             leftMovieImageView.setImage(new Image(
                     getClass().getResource(movieList.get(currentMovieIndex).getMoviePicturePath()).toExternalForm()));
             middleMovieImageView.setImage(null);

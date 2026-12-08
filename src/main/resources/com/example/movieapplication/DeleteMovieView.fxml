@@ -13,12 +13,12 @@
       </font>
    </Text>
    <Text fill="WHITE" layoutX="149.0" layoutY="73.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Movie List" />
-   <Button fx:id="cancelButton" layoutX="74.0" layoutY="298.0" mnemonicParsing="false" onAction="#onCancelButtonClick" styleClass="red-control" text="Cancel">
+   <Button fx:id="backButton" layoutX="74.0" layoutY="298.0" mnemonicParsing="false" onAction="#onBackButtonClick" styleClass="red-control" text="Back">
       <font>
          <Font size="17.0" />
       </font>
    </Button>
-   <Button fx:id="confirmButton" layoutX="203.0" layoutY="298.0" mnemonicParsing="false" onAction="#onSubmitButtonClick" styleClass="red-control" text="Confirm">
+   <Button fx:id="confirmButton" layoutX="203.0" layoutY="298.0" mnemonicParsing="false" onAction="#onConfirmButtonClick" styleClass="red-control" text="Confirm">
       <font>
          <Font size="17.0" />
       </font>
