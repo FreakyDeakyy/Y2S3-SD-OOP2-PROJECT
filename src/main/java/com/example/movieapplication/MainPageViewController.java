@@ -215,6 +215,10 @@ public class MainPageViewController {
             loginSignupButton.setVisible(false);
             signOutButton.setVisible(true);
             createNewMovieButton.setVisible(false);
+            deleteMovieButton.setVisible(false);
+            leftMovieEditButton.setVisible(false);
+            middleMovieEditButton.setVisible(false);
+            rightMovieEditButton.setVisible(false);
         } else {
             loginSignupButton.setVisible(true);
             signOutButton.setVisible(false);
@@ -222,6 +226,7 @@ public class MainPageViewController {
             leftMovieEditButton.setVisible(false);
             middleMovieEditButton.setVisible(false);
             rightMovieEditButton.setVisible(false);
+            deleteMovieButton.setVisible(false);
         }
     }
 

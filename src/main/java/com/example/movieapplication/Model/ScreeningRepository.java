@@ -6,7 +6,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class ScreeningRepository {
-    private static final ScreeningRepository INSTANCE = new ScreeningRepository();
+    private static ScreeningRepository screeningRepository = new ScreeningRepository();
 
     /**
      * The total number of screenings created
@@ -22,7 +22,7 @@ public class ScreeningRepository {
     }
 
     public static ScreeningRepository getInstance() {
-        return INSTANCE;
+        return screeningRepository;
     }
 
     int nextScreeningID() {
@@ -40,8 +40,7 @@ public class ScreeningRepository {
                 screenings.add(screening);
             }
         }
-        screenings.sort(Comparator.comparing(
-                screening -> LocalDateTime.of(screening.getDate(), screening.getTime())));
+        screenings.sort(Comparator.comparing(screening -> LocalDateTime.of(screening.getDate(), screening.getTime())));
         return screenings;
     }
 
@@ -54,8 +53,6 @@ public class ScreeningRepository {
                 || (screening.getDate().isEqual(currentDateTime.toLocalDate())
                         && screening.getTime().isBefore(currentDateTime.toLocalTime())));
     }
-
-
 
     /**
      * Sorts the list of screenings by the earliest screening date and time for

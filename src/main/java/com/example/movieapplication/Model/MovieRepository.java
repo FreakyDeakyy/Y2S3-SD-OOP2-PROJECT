@@ -4,7 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class MovieRepository {
-    private static final MovieRepository INSTANCE = new MovieRepository();
+    private static final MovieRepository movieRepository = new MovieRepository();
 
     /**
      * The total number of movies created
@@ -20,7 +20,7 @@ public class MovieRepository {
     }
 
     public static MovieRepository getInstance() {
-        return INSTANCE;
+        return movieRepository;
     }
 
     int nextMovieID() {
