@@ -112,7 +112,7 @@ public class MainPageViewController {
     private int currentMovieIndex = 0;
 
     private boolean isManagerLoggedIn = false; // Track if a manager is
-                                               // logged
+                                              // logged
     // in
 
     private boolean isCustomerLoggedIn = false; // Track if a customer is
@@ -257,7 +257,6 @@ public class MainPageViewController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("EditView.fxml"));
             Parent root = loader.load();
-
             EditViewController editViewController = loader.getController();
             editViewController.setMovie(null, this, this.isManagerLoggedIn, this.isCustomerLoggedIn);
 
@@ -268,6 +267,7 @@ public class MainPageViewController {
         } catch (IOException e) {
             System.err.println("Error loading EditView.fxml: " + e.getMessage());
         }
+
     }
 
     private void movieListMoreThanTwo() {

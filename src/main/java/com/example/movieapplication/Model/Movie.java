@@ -74,6 +74,9 @@ public class Movie {
         this.aTitle = pTitle;
     }
 
+    /**
+     * @param pTitle
+     */
     public void setUpdatedTitle(String pTitle) {
         if (pTitle == null || pTitle.isBlank()) {
             throw new IllegalArgumentException("Title cannot be null or empty");
@@ -83,6 +86,8 @@ public class Movie {
 
     /**
      * Sets the subtitles of the movie
+     * 
+     * @param pSubtitle the subtitles to set
      */
     public void setSubtitle(String pSubtitle) {
         if (pSubtitle == null || pSubtitle.isBlank()) {
@@ -152,7 +157,7 @@ public class Movie {
     }
 
     /**
-     * Sets the ID for this movie
+     * Sets the ID for this movie by incrementing it
      */
     private void setMovieID() {
 
@@ -177,28 +182,64 @@ public class Movie {
         return totalMovies;
     }
 
+    /**
+     * Adds a movie to the list of possible movies to be adding showtimes to
+     * 
+     * @param pMovie
+     */
     public static void addMovieToList(Movie pMovie) {
         movieList.add(pMovie);
     }
 
+    /**
+     * sets the pictures path so when editing it can be changed
+     * 
+     * @param pMoviePicturePath
+     * @return String
+     */
     public String setMoviePicturePath(String pMoviePicturePath) {
         this.aMoviePicturePath = pMoviePicturePath;
         return this.aMoviePicturePath;
     }
 
+    /**
+     * Gets the pictures path so the the places that need it for the movie can
+     * access it
+     * 
+     * @return String
+     */
     public String getMoviePicturePath() {
         return this.aMoviePicturePath;
     }
 
+    /**
+     * gets a list of all the movies currently existing in the application, used
+     * for showtimes along with the display of main page
+     * 
+     * @return List<Movie>
+     */
     public static List<Movie> getMovieList() {
-        List<Movie> duplicatedMovieList = new LinkedList<>(movieList);
-        return duplicatedMovieList;
+        return movieList;
     }
 
+    /**
+     * Gets a list of all the screenings for this movie, in the screening class
+     * it has a for each loop that checks the movie ID of the screening and
+     * compares it to this movie's ID and if they match it adds it to a list and
+     * returns that list
+     * 
+     * @return List<Screening>
+     */
     public List<Screening> getScreenings() {
         return Screening.getScreeningsForMovie(this.aMovieID);
     }
 
+    /**
+     * Sorts the list of screenings got from getScreenings() by time and returns
+     * the first one in the list
+     * 
+     * @return String
+     */
     public String getChronologicallyFirstScreening() {
         List<Screening> screenings = this.getScreenings();
 
@@ -208,6 +249,13 @@ public class Movie {
         return screenings.get(0).getTime().toString();
     }
 
+    /**
+     * Gets a movie by its title, used for the edit movie page to get the movie
+     * that is being edited
+     * 
+     * @param pTitle
+     * @return Movie
+     */
     public static Movie getMovieByTitle(String pTitle) {
         for (Movie movie : movieList) {
             if (movie.getTitle().equalsIgnoreCase(pTitle)) {
@@ -217,6 +265,13 @@ public class Movie {
         return null;
     }
 
+    /**
+     * Removes a movie from the list of possible movies from the delete menu,
+     * used for the delete movie page to remove a movie from the list of
+     * possible movies.
+     * 
+     * @param pMovie
+     */
     public static void removeMovie(Movie pMovie) {
         movieList.remove(pMovie);
         totalMovies--;
