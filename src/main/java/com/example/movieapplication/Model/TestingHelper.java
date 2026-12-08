@@ -33,8 +33,12 @@ public class TestingHelper {
         new Screening(movie3.getMovieID(), "2026-12-08", "18:30", BigDecimal.valueOf(16.00));
         new Screening(movie4.getMovieID(), "2026-12-08", "22:00", BigDecimal.valueOf(14.00));
 
-        System.out.println("Movies created successfully.");
+        movie1.setSubtitle("Mankind was born on Earth. It was never meant to die here.");
+        movie2.setSubtitle("One ring to rule them all.");
+        movie3.setSubtitle("The world forever changes.");
+        movie4.setSubtitle("An extinction-level threat. A lone astronaut.");
 
+        System.out.println("Movies created successfully.");
     }
 
     /**

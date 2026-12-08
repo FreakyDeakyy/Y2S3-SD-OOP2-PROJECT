@@ -19,6 +19,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
+import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -29,6 +30,9 @@ public class EditViewController {
 
     @FXML
     private TextField titleTextField;
+
+    @FXML
+    private Text editMovieText;
 
     @FXML
     private ListView<Screening> showTimeListView;
@@ -42,6 +46,10 @@ public class EditViewController {
     private MainPageViewController mainController;
     private boolean isManager;
     private boolean isCustomer;
+
+    public void setCustomText(String text) {
+        editMovieText.setText(text);
+    }
 
     public void setMovie(Movie pMovie, MainPageViewController mainController, boolean isManager, boolean isCustomer) {
         this.currentMovie = pMovie;
@@ -70,16 +78,15 @@ public class EditViewController {
                                 MovieApplication.class.getResource("EditShowtimeView.fxml"));
                         Parent root = fxmlLoader.load();
 
-                        // Pass the selected Screening to
-                        // EditShowtimeViewController
+                        // Pass the selected Screening and Movie to EditShowtimeViewController
                         EditShowtimeViewController controller = fxmlLoader.getController();
-                        controller.setScreening(selectedScreening);
+                        controller.setCustomText("Edit Showtime");
+                        controller.setScreening(selectedScreening, currentMovie);
 
                         Stage newStage = new Stage();
                         newStage.setScene(new Scene(root));
 
-                        // Wait for EditShowtimeView to close, then refresh the
-                        // ListView
+                        // Wait for EditShowtimeView to close, then refresh the ListView
                         newStage.showAndWait();
                         showTimeListView.refresh();
 
@@ -93,15 +100,25 @@ public class EditViewController {
 
     @FXML
     public void onAddShowTimeButtonClick() throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("AddView.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("EditShowtimeView.fxml"));
         Parent root = fxmlLoader.load();
+
+        EditShowtimeViewController controller = fxmlLoader.getController();
+        controller.setCustomText("Add Showtime");
+        controller.setScreening(null, currentMovie);
+
         Stage newStage = new Stage();
+        newStage.setTitle("Add Showtime");
         newStage.setScene(new Scene(root));
         newStage.showAndWait();
 
-        // Refresh the ListView from Screening.screeningList
-        showTimeList.setAll(currentMovie.getScreenings());
+        // Refresh the ListView from Screening's static list (or currentMovie.getScreenings())
+        if (currentMovie != null) {
+            showTimeList.setAll(Screening.getScreeningsForMovie(currentMovie.getMovieID()));
+        }
     }
+
+
 
 
     @FXML
