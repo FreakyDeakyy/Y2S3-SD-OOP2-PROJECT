@@ -111,7 +111,7 @@ public class EditViewController {
         String titleString = titleTextField.getText();
 
         if (titleString != null && !titleString.trim().isEmpty()) {
-            currentMovie.setTitle(titleString);
+            currentMovie.setUpdatedTitle(titleString);
             currentMovie.setSubtitle(subtitleString);
         }
 

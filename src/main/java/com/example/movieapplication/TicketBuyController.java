@@ -51,10 +51,14 @@ public class TicketBuyController {
 
     private Movie aSelectedMovie;
     private Screening aSelectedScreening;
+    private MainPageViewController aMainPageController;
+
+    public void setMainPageController(MainPageViewController mainPageController) {
+        this.aMainPageController = mainPageController;
+    }
 
     @FXML
     public void initialize() {
-        movieScreeingDatePicker.setValue(LocalDate.now());
         totalTicketsLabel.setText("1");
 
         movieScreeningListView.getSelectionModel().selectedItemProperty()
@@ -74,7 +78,15 @@ public class TicketBuyController {
 
         moviePosterImageView.setImage(new Image(getClass().getResource(picturePath).toExternalForm()));
         movieTitleTextField.setText(movie.getTitle());
-        setShowtimes(movie, LocalDate.now());
+
+        if (!movie.getScreenings().isEmpty()) {
+            LocalDate screeningDate = movie.getScreenings().get(0).getDate();
+            movieScreeingDatePicker.setValue(screeningDate);
+            setShowtimes(movie, screeningDate);
+        } else {
+            movieScreeingDatePicker.setValue(null);
+            setShowtimes(movie, null);
+        }
     }
 
     @FXML
@@ -139,8 +151,7 @@ public class TicketBuyController {
     @FXML
     public void onBuyTicketButtonClick() {
         try {
-            if (MainPageViewController.getCustomerTypeStatus() == 0
-                    || MainPageViewController.getCustomerTypeStatus() == 1) {
+            if (aMainPageController.getCustomerTypeStatus() == 0 || aMainPageController.getCustomerTypeStatus() == 1) {
                 Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Do you want to save your changes?");
                 ButtonType loginButton = new ButtonType("Login");
                 alert.getButtonTypes().setAll(ButtonType.CANCEL, loginButton);
@@ -156,7 +167,7 @@ public class TicketBuyController {
                 alert.showAndWait();
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            System.err.println("Error occurred while processing the ticket purchase: " + e.getMessage());
         }
     }
 
@@ -165,8 +176,6 @@ public class TicketBuyController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("LoginView.fxml"));
             Parent root = loader.load();
-
-            LoginViewController loginViewController = loader.getController();
 
             Stage stage = new Stage();
             stage.setTitle("Login!");

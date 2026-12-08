@@ -10,9 +10,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="719.0" prefWidth="408.0" styleClass="app-background" stylesheets="@css/application.css"
-   xmlns="http://javafx.com/javafx/26"
-   xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.EditViewController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="719.0" prefWidth="408.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.EditViewController">
 
    <Text fill="WHITE" layoutX="191.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Edit">
       <font>
@@ -51,4 +49,6 @@
    </VBox>
    <Text fill="WHITE" layoutX="283.0" layoutY="221.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Poster" />
    <Button layoutX="147.0" layoutY="344.0" mnemonicParsing="false" onAction="#onEditPosterButtonClick" styleClass="red-control" text="Edit Poster" />
+   <Text fill="WHITE" layoutX="43.0" layoutY="298.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Genre" />
+   <TextField fx:id="genreTextField" layoutX="35.0" layoutY="302.0" styleClass="red-text-field" />
 </AnchorPane>

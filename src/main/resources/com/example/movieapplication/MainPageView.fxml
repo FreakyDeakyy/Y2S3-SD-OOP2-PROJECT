@@ -21,6 +21,7 @@
       </VBox>
       <VBox fx:id="leftMovieVBox" alignment="CENTER" onMouseClicked="#onMovieCardClick" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
          <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
+            <Label fx:id="leftGenreLabel" alignment="CENTER" prefHeight="36.0" prefWidth="118.0" text="Genre" />
             <Button fx:id="leftMovieEditButton" alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" onAction="#onMovieEditButtonClick" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" visible="false" />
          </HBox>
          <HBox alignment="CENTER" maxHeight="170.0" maxWidth="134.0" minHeight="170.0" minWidth="134.0" prefHeight="170.0" prefWidth="134.0" styleClass="black-border">
@@ -41,6 +42,7 @@
       </VBox>
       <VBox fx:id="middleMovieVBox" alignment="CENTER" layoutX="35.0" layoutY="10.0" onMouseClicked="#onMovieCardClick" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
          <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
+            <Label fx:id="middleGenreLabel" alignment="CENTER" prefHeight="36.0" prefWidth="118.0" text="Genre" />
             <Button fx:id="middleMovieEditButton" alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" onAction="#onMovieEditButtonClick" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" visible="false" />
          </HBox>
          <HBox alignment="CENTER" maxHeight="170.0" maxWidth="134.0" minHeight="170.0" minWidth="134.0" prefHeight="170.0" prefWidth="134.0" styleClass="black-border">
@@ -61,6 +63,7 @@
       </VBox>
       <VBox fx:id="rightMovieVBox" alignment="CENTER" layoutX="193.0" layoutY="10.0" onMouseClicked="#onMovieCardClick" prefHeight="200.0" prefWidth="134.0" styleClass="slate-panel">
          <HBox alignment="TOP_RIGHT" prefHeight="22.0" prefWidth="134.0">
+            <Label fx:id="rightGenreLabel" alignment="CENTER" prefHeight="36.0" prefWidth="118.0" text="Genre" />
             <Button fx:id="rightMovieEditButton" alignment="CENTER" graphicTextGap="0.0" mnemonicParsing="false" onAction="#onMovieEditButtonClick" prefWidth="46.0" styleClass="transparent-icon,menu-icon" text="⋮" visible="false" />
          </HBox>
          <HBox alignment="CENTER" maxHeight="170.0" maxWidth="134.0" minHeight="170.0" minWidth="134.0" prefHeight="170.0" prefWidth="134.0" styleClass="black-border">
@@ -85,32 +88,46 @@
    </HBox>
    <Label layoutX="95.0" layoutY="102.0" styleClass="section-title" text="New and Upcoming Movies" />
    <Label layoutX="109.0" layoutY="19.0" styleClass="page-title" text="GrandView Movie Theatre" />
-   <VBox alignment="TOP_CENTER" layoutX="409.0" layoutY="14.0" prefHeight="200.0" prefWidth="177.0">
+   <VBox alignment="TOP_CENTER" layoutX="238.0" layoutY="14.0" prefHeight="200.0" prefWidth="348.0">
       <children>
-         <Button fx:id="loginSignupButton" mnemonicParsing="false" onAction="#loginSignupButtonClick" prefHeight="36.0" prefWidth="135.0" text="Login/Sign Up">
-            <styleClass>
-               <String fx:value="login-button" />
-               <String fx:value="red-control" />
-            </styleClass>
-            <cursor>
-               <Cursor fx:constant="HAND" />
-            </cursor>
-         </Button>
-         <Button fx:id="signOutButton" mnemonicParsing="false" onAction="#onSignOutButtonClick" prefHeight="36.0" prefWidth="135.0" text="Sign Out">
-            <styleClass>
-               <String fx:value="login-button" />
-               <String fx:value="red-control" />
-            </styleClass>
-         </Button>
-         <Button fx:id="createNewMovieButton" mnemonicParsing="false" onAction="#onCreateNewMovieButtonClick" prefHeight="41.0" prefWidth="175.0" text="Create New Movie">
-            <styleClass>
-               <String fx:value="login-button" />
-               <String fx:value="red-control" />
-            </styleClass>
-            <cursor>
-               <Cursor fx:constant="HAND" />
-            </cursor>
-         </Button>
+         <HBox alignment="CENTER" prefHeight="48.0" prefWidth="348.0" spacing="10.0">
+            <children>
+               <Button fx:id="loginSignupButton" mnemonicParsing="false" onAction="#loginSignupButtonClick" prefHeight="41.0" prefWidth="203.0" text="Login/Sign Up">
+                  <styleClass>
+                     <String fx:value="login-button" />
+                     <String fx:value="red-control" />
+                  </styleClass>
+                  <cursor>
+                     <Cursor fx:constant="HAND" />
+                  </cursor>
+               </Button>
+               <Button fx:id="signOutButton" mnemonicParsing="false" onAction="#onSignOutButtonClick" prefHeight="41.0" prefWidth="199.0" text="Sign Out">
+                  <styleClass>
+                     <String fx:value="login-button" />
+                     <String fx:value="red-control" />
+                  </styleClass>
+               </Button>
+            </children>
+         </HBox>
+         <HBox alignment="CENTER" prefHeight="42.0" prefWidth="348.0" spacing="10.0">
+            <children>
+               <Button fx:id="createNewMovieButton" mnemonicParsing="false" onAction="#onCreateNewMovieButtonClick" prefHeight="41.0" prefWidth="183.0" text="Create New Movie">
+                  <styleClass>
+                     <String fx:value="login-button" />
+                     <String fx:value="red-control" />
+                  </styleClass>
+                  <cursor>
+                     <Cursor fx:constant="HAND" />
+                  </cursor>
+               </Button>
+               <Button fx:id="deleteMovieButton" mnemonicParsing="false" onAction="#onDeleteMovieButtonClick" prefHeight="32.0" prefWidth="176.0" text="Delete Movie">
+                  <styleClass>
+                     <String fx:value="login-button" />
+                     <String fx:value="red-control" />
+                  </styleClass>
+               </Button>
+            </children>
+         </HBox>
       </children>
    </VBox>
 </AnchorPane>

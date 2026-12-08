@@ -10,7 +10,7 @@ import java.util.List;
  */
 public class Customer extends AbstractUser {
     private static int totalCustomers = 0;
-    private static List<Customer> customerList = new LinkedList<>();
+    private static final List<Customer> customerList = new LinkedList<>();
 
     /***
      * Constructor of Customer, just used to call a super constructor
@@ -26,6 +26,15 @@ public class Customer extends AbstractUser {
      */
     public Customer(String pEmail, String pFirstName, String pLastName, String pPassword) {
         super(pEmail, pFirstName, pLastName, pPassword);
+    }
+
+    public static boolean isEmailAlreadyRegistered(String pEmail) {
+        for (Customer customer : customerList) {
+            if (customer.getEmail().equalsIgnoreCase(pEmail)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static List<Customer> getCustomerList() {

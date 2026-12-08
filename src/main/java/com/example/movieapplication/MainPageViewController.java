@@ -1,9 +1,11 @@
 package com.example.movieapplication;
 
 import java.io.IOException;
+import java.util.LinkedList;
 import java.util.List;
 
 import com.example.movieapplication.Model.Movie;
+import com.example.movieapplication.Model.Screening;
 import com.example.movieapplication.Model.TestingHelper;
 
 import javafx.event.ActionEvent;
@@ -53,30 +55,25 @@ public class MainPageViewController {
 
     @FXML
     private Button leftMovieArrowButton;
-    @FXML
-    private Button rightMovieArrowButton;
-    @FXML
-    private Button leftMovieEditButton;
-    @FXML
-    private Button middleMovieEditButton;
-    @FXML
-    private Button rightMovieEditButton;
 
     @FXML
     private Button signOutButton;
 
     @FXML
+    private Button rightMovieArrowButton;
+
+    @FXML
+
+    private Button leftMovieEditButton;
+
+    @FXML
     private Button createNewMovieButton;
 
     @FXML
-    private Button leftEditMovieButton;
+    private Button middleMovieEditButton;
 
     @FXML
-
-    private Button middleEditMovieButton;
-
-    @FXML
-    private Button rightEditMovieButton;
+    private Button rightMovieEditButton;
 
     @FXML
     private VBox leftMovieVBox;
@@ -87,27 +84,72 @@ public class MainPageViewController {
     @FXML
     private VBox rightMovieVBox;
 
-    private List<Movie> movieList = Movie.getMovieList();
+    @FXML
+    private Label leftGenreLabel;
+
+    @FXML
+    private Label middleGenreLabel;
+
+    @FXML
+    private Label rightGenreLabel;
+
+    @FXML
+    private Button deleteMovieButton;
+
+    private final List<Movie> movieList = new LinkedList<>();
 
     private int currentMovieIndex = 0;
 
-    private static boolean isManagerLoggedIn = false; // Track if a manager is
-                                                      // logged
+    private boolean isManagerLoggedIn = false; // Track if a manager is
+                                               // logged
     // in
 
-    private static boolean isCustomerLoggedIn = false; // Track if a customer is
-                                                       // logged
+    private boolean isCustomerLoggedIn = false; // Track if a customer is
+                                                // logged
     // in
+
+    private static boolean mainPageOpened = false;
 
     @FXML
     public void initialize() {
-        TestingHelper.testAll();
+        if (!mainPageOpened) {
+            mainPageOpened = true;
+            TestingHelper.testAll();
+        }
+        loadMoviesByEarliestScreening();
         showAppropriateButtons();
         displayMovieList();
     }
 
+    private void loadMoviesByEarliestScreening() {
+        movieList.clear();
+        for (Screening screening : Screening.getSortedScreenings()) {
+            for (Movie movie : Movie.getMovieList()) {
+                if (movie.getMovieID() == screening.getMovieID() && !movieList.contains(movie)) {
+                    movieList.add(movie);
+                    break;
+                }
+            }
+        }
+    }
+
     @FXML
-    void onMovieCardClick(MouseEvent event) {
+    public void onDeleteMovieButtonClick(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("DeleteMovieView.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Delete Movie");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            System.err.println("Error loading DeleteMovieView.fxml: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    public void onMovieCardClick(MouseEvent event) {
         VBox clickedMovieCard = (VBox) event.getSource();
 
         int clickedIndex = -1;
@@ -121,7 +163,7 @@ public class MainPageViewController {
 
         if (clickedIndex != -1 && clickedIndex < movieList.size()) {
             Movie selectedMovie = movieList.get(clickedIndex);
-            openBuyTicketMenu(movieList.get(selectedMovie.getMovieID() - 1));
+            openBuyTicketMenu(selectedMovie);
         }
     }
 
@@ -131,15 +173,16 @@ public class MainPageViewController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("TicketBuyView.fxml"));
             Parent root = loader.load();
 
-            TicketBuyController TicketBuyController = loader.getController();
-            TicketBuyController.setMovie(movie);
+            TicketBuyController ticketBuyController = loader.getController();
+            ticketBuyController.setMovie(movie);
+            ticketBuyController.setMainPageController(this);
 
             Stage stage = new Stage();
             stage.setTitle("Buy Ticket");
             stage.setScene(new Scene(root));
             stage.show();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error loading TicketBuyView.fxml: " + e.getMessage());
         }
     }
 
@@ -148,9 +191,9 @@ public class MainPageViewController {
             loginSignupButton.setVisible(false);
             signOutButton.setVisible(true);
             createNewMovieButton.setVisible(true);
-            leftEditMovieButton.setVisible(true);
-            middleEditMovieButton.setVisible(true);
-            rightEditMovieButton.setVisible(true);
+            leftMovieEditButton.setVisible(true);
+            middleMovieEditButton.setVisible(true);
+            rightMovieEditButton.setVisible(true);
         } else if (isCustomerLoggedIn) {
             loginSignupButton.setVisible(false);
             signOutButton.setVisible(true);
@@ -159,6 +202,9 @@ public class MainPageViewController {
             loginSignupButton.setVisible(true);
             signOutButton.setVisible(false);
             createNewMovieButton.setVisible(false);
+            leftMovieEditButton.setVisible(false);
+            middleMovieEditButton.setVisible(false);
+            rightMovieEditButton.setVisible(false);
         }
     }
 
@@ -183,30 +229,32 @@ public class MainPageViewController {
     }
 
     @FXML
-    private void onSignOutButtonClick(ActionEvent event) {
+    public void onSignOutButtonClick(ActionEvent event) {
         isManagerLoggedIn = false;
         isCustomerLoggedIn = false;
         showAppropriateButtons();
     }
 
     @FXML
-    private void onCreateNewMovieButtonClick(ActionEvent event) {
+    public void onCreateNewMovieButtonClick(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("AddMovieView.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("EditView.fxml"));
             Parent root = loader.load();
+            EditViewController editViewController = loader.getController();
+            editViewController.setMovie(null); // Pass null to indicate a new
+                                               // movie creation
 
             Stage stage = new Stage();
             stage.setTitle("Create New Movie");
             stage.setScene(new Scene(root));
             stage.show();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error loading EditView.fxml: " + e.getMessage());
         }
 
     }
 
-    private void displayMovieList() {
-        changeArrowButtonVisibility();
+    private void movieListMoreThanTwo() {
         leftMovieImageView.setImage(new Image(
                 getClass().getResource(movieList.get(currentMovieIndex).getMoviePicturePath()).toExternalForm()));
         middleMovieImageView.setImage(new Image(
@@ -218,20 +266,59 @@ public class MainPageViewController {
         middleMovieTitleLabel.setText(movieList.get(currentMovieIndex + 1).getTitle());
         rightMovieTitleLabel.setText(movieList.get(currentMovieIndex + 2).getTitle());
 
-        leftMovieShowtimeLabel.setText(movieList.get(currentMovieIndex).getMostRecentScreening());
-        middleMovieShowtimeLabel.setText(movieList.get(currentMovieIndex + 1).getMostRecentScreening());
-        rightMovieShowtimeLabel.setText(movieList.get(currentMovieIndex + 2).getMostRecentScreening());
+        leftMovieShowtimeLabel.setText(movieList.get(currentMovieIndex).getChronologicallyFirstScreening());
+        middleMovieShowtimeLabel.setText(movieList.get(currentMovieIndex + 1).getChronologicallyFirstScreening());
+        rightMovieShowtimeLabel.setText(movieList.get(currentMovieIndex + 2).getChronologicallyFirstScreening());
+
+        leftGenreLabel.setText(movieList.get(currentMovieIndex).getGenre());
+        middleGenreLabel.setText(movieList.get(currentMovieIndex + 1).getGenre());
+        rightGenreLabel.setText(movieList.get(currentMovieIndex + 2).getGenre());
 
     }
 
+    private void displayMovieList() {
+        changeArrowButtonVisibility();
+        if (movieList.size() >= 3) {
+            movieListMoreThanTwo();
+        } else if (movieList.size() == 2) {
+            leftMovieImageView.setImage(new Image(
+                    getClass().getResource(movieList.get(currentMovieIndex).getMoviePicturePath()).toExternalForm()));
+            middleMovieImageView.setImage(new Image(getClass()
+                    .getResource(movieList.get(currentMovieIndex + 1).getMoviePicturePath()).toExternalForm()));
+            rightMovieImageView.setImage(null);
+
+            leftMovieTitleLabel.setText(movieList.get(currentMovieIndex).getTitle());
+            middleMovieTitleLabel.setText(movieList.get(currentMovieIndex + 1).getTitle());
+            rightMovieTitleLabel.setText("");
+
+            leftMovieShowtimeLabel.setText(movieList.get(currentMovieIndex).getChronologicallyFirstScreening());
+            middleMovieShowtimeLabel.setText(movieList.get(currentMovieIndex + 1).getChronologicallyFirstScreening());
+            rightMovieShowtimeLabel.setText("");
+
+        } else if (movieList.size() == 1) {
+            leftMovieImageView.setImage(new Image(
+                    getClass().getResource(movieList.get(currentMovieIndex).getMoviePicturePath()).toExternalForm()));
+            middleMovieImageView.setImage(null);
+            rightMovieImageView.setImage(null);
+
+            leftMovieTitleLabel.setText(movieList.get(currentMovieIndex).getTitle());
+            middleMovieTitleLabel.setText("");
+            rightMovieTitleLabel.setText("");
+
+            leftMovieShowtimeLabel.setText(movieList.get(currentMovieIndex).getChronologicallyFirstScreening());
+            middleMovieShowtimeLabel.setText("");
+            rightMovieShowtimeLabel.setText("");
+        }
+    }
+
     @FXML
-    private void onRightMovieArrowButtonClick(ActionEvent event) {
+    public void onRightMovieArrowButtonClick(ActionEvent event) {
         currentMovieIndex += 1;
         displayMovieList();
     }
 
     @FXML
-    private void onMovieEditButtonClick(ActionEvent event) {
+    public void onMovieEditButtonClick(ActionEvent event) {
         Button clickedButton = (Button) event.getSource();
         int movieIndexToEdit = -1;
 
@@ -262,12 +349,12 @@ public class MainPageViewController {
             stage.setScene(new Scene(root));
             stage.show();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error loading EditView.fxml: " + e.getMessage());
         }
     }
 
     @FXML
-    private void onLeftMovieArrowButtonClick(ActionEvent event) {
+    public void onLeftMovieArrowButtonClick(ActionEvent event) {
         if (currentMovieIndex == 0) {
             return;
         }
@@ -295,11 +382,11 @@ public class MainPageViewController {
             stage.setScene(new Scene(root));
             stage.show();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error loading LoginView.fxml: " + e.getMessage());
         }
     }
 
-    public static int getCustomerTypeStatus() {
+    public int getCustomerTypeStatus() {
         if (getIsManagerLoggedIn()) {
             return 1; // Manager
         } else if (getIsCustomerLoggedIn()) {
@@ -309,11 +396,11 @@ public class MainPageViewController {
         }
     }
 
-    private static boolean getIsManagerLoggedIn() {
+    private boolean getIsManagerLoggedIn() {
         return isManagerLoggedIn;
     }
 
-    private static boolean getIsCustomerLoggedIn() {
+    private boolean getIsCustomerLoggedIn() {
         return isCustomerLoggedIn;
     }
 
