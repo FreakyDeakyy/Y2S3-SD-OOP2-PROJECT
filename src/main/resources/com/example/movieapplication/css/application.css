@@ -35,6 +35,29 @@
   -fx-text-fill: white;
 }
 
+.date-picker-control {
+  -fx-background-color: #b10404;
+  -fx-background-radius: 5;
+  -fx-border-color: black;
+  -fx-border-radius: 4;
+  -fx-border-width: 2;
+}
+
+.date-picker-control .text-field {
+  -fx-background-color: #b10404;
+  -fx-background-insets: 0;
+  -fx-text-fill: white;
+}
+
+.date-picker-control .arrow-button {
+  -fx-background-color: #b10404;
+  -fx-background-insets: 0;
+}
+
+.date-picker-control .arrow {
+  -fx-background-color: white;
+}
+
 .slate-panel {
   -fx-background-color: #94a3b8;
   -fx-background-radius: 5;

@@ -12,8 +12,12 @@
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
-<HBox prefHeight="456.0" prefWidth="572.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.TicketBuyController">
-   <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="436.0" prefWidth="248.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<HBox prefHeight="456.0" prefWidth="572.0" styleClass="app-background" stylesheets="@css/application.css"
+   xmlns="http://javafx.com/javafx/26"
+   xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.TicketBuyController">
+   <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="436.0" prefWidth="248.0"
+      xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1">
       <children>
          <VBox alignment="CENTER" prefHeight="174.0" prefWidth="210.0" styleClass="slate-panel">
             <children>
@@ -47,7 +51,7 @@
                      <Insets right="10.0" />
                   </HBox.margin>
                </Label>
-               <DatePicker fx:id="movieScreeingDatePicker" onAction="#onDatePickerDateChange" />
+               <DatePicker fx:id="movieScreeingDatePicker" onAction="#onDatePickerDateChange" styleClass="date-picker-control" />
             </children>
             <VBox.margin>
                <Insets />

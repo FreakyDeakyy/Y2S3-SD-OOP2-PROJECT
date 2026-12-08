@@ -11,10 +11,15 @@
 <?import javafx.scene.text.Text?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="719.0" prefWidth="408.0" styleClass="app-background" stylesheets="@css/application.css"
-   xmlns="http://javafx.com/javafx/25"
+   xmlns="http://javafx.com/javafx/26"
    xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.EditViewController">
 
    <Text fill="WHITE" layoutX="191.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Edit">
+      <font>
+         <Font size="24.0" />
+      </font>
+   </Text>
+   <Text fill="WHITE" layoutX="170.0" layoutY="39.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Create">
       <font>
          <Font size="24.0" />
       </font>
@@ -42,7 +47,7 @@
       </font>
    </Button>
    <VBox layoutX="229.0" layoutY="224.0" prefHeight="153.0" prefWidth="141.0" styleClass="slate-panel">
-      <ImageView fx:id="posterImageView" fitHeight="152.0" fitWidth="141.0" pickOnBounds="true" preserveRatio="true" styleClass="slate-panel"/>
+      <ImageView fx:id="posterImageView" fitHeight="152.0" fitWidth="141.0" pickOnBounds="true" preserveRatio="true" styleClass="slate-panel" />
    </VBox>
    <Text fill="WHITE" layoutX="283.0" layoutY="221.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Poster" />
    <Button layoutX="147.0" layoutY="344.0" mnemonicParsing="false" onAction="#onEditPosterButtonClick" styleClass="red-control" text="Edit Poster" />
