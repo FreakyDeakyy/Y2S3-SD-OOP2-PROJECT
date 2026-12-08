@@ -1,6 +1,7 @@
 package com.example.movieapplication;
 
 import com.example.movieapplication.Model.Movie;
+import com.example.movieapplication.Model.MovieRepository;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -31,7 +32,7 @@ public class DeleteMovieController {
 
     private void displayMovies() {
         movieListView.getItems().clear();
-        for (Movie movie : Movie.getMovieList()) {
+        for (Movie movie : MovieRepository.getInstance().getMovieList()) {
             movieListView.getItems().add(movie.getTitle());
         }
     }
@@ -50,9 +51,9 @@ public class DeleteMovieController {
     public void onConfirmButtonClick(ActionEvent event) {
         String selectedMovieTitle = movieListView.getSelectionModel().getSelectedItem();
         if (selectedMovieTitle != null) {
-            Movie movieToDelete = Movie.getMovieByTitle(selectedMovieTitle);
+            Movie movieToDelete = MovieRepository.getInstance().getMovieByTitle(selectedMovieTitle);
             if (movieToDelete != null) {
-                Movie.removeMovie(movieToDelete);
+                MovieRepository.getInstance().removeMovie(movieToDelete);
                 displayMovies(); // Refresh the list after deletion
             }
         }

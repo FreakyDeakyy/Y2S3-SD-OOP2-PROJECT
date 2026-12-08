@@ -22,17 +22,23 @@ public class TestingHelper {
         movie3.setMoviePicturePath("/com/images/oppenheimer.jpg");
         movie4.setMoviePicturePath("/com/images/phm.jpg");
 
-        Movie.addMovieToList(movie1);
-        Movie.addMovieToList(movie2);
-        Movie.addMovieToList(movie3);
-        Movie.addMovieToList(movie4);
+        MovieRepository.getInstance().addMovieToList(movie1);
+        MovieRepository.getInstance().addMovieToList(movie2);
+        MovieRepository.getInstance().addMovieToList(movie3);
+        MovieRepository.getInstance().addMovieToList(movie4);
 
-        new Screening(movie1.getMovieID(), "2026-12-08", "19:00", BigDecimal.valueOf(15.00));
-        new Screening(movie1.getMovieID(), "2026-12-08", "21:30", BigDecimal.valueOf(15.00));
-        new Screening(movie2.getMovieID(), "2026-12-08", "20:00", BigDecimal.valueOf(17.00));
-        new Screening(movie3.getMovieID(), "2026-12-08", "18:30", BigDecimal.valueOf(16.00));
-        new Screening(movie4.getMovieID(), "2026-12-08", "22:00", BigDecimal.valueOf(14.00));
+        Screening newScreening1 = new Screening(movie1.getMovieID(), "2026-12-08", "19:00", BigDecimal.valueOf(15.00));
+        Screening newScreening2 = new Screening(movie1.getMovieID(), "2026-12-08", "21:30", BigDecimal.valueOf(15.00));
+        Screening newScreening3 = new Screening(movie2.getMovieID(), "2026-12-08", "20:00", BigDecimal.valueOf(17.00));
+        Screening newScreening4 = new Screening(movie3.getMovieID(), "2026-12-08", "18:30", BigDecimal.valueOf(16.00));
+        Screening newScreening5 = new Screening(movie4.getMovieID(), "2026-12-08", "22:00", BigDecimal.valueOf(14.00));
 
+        ScreeningRepository.getInstance().addScreeningToList(newScreening1);
+        ScreeningRepository.getInstance().addScreeningToList(newScreening2);
+        ScreeningRepository.getInstance().addScreeningToList(newScreening3);
+        ScreeningRepository.getInstance().addScreeningToList(newScreening4);
+        ScreeningRepository.getInstance().addScreeningToList(newScreening5);
+        
         System.out.println("Movies created successfully.");
 
     }

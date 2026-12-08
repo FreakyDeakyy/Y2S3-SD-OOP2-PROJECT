@@ -1,6 +1,5 @@
 package com.example.movieapplication.Model;
 
-import java.util.LinkedList;
 import java.util.List;
 
 /**
@@ -10,10 +9,6 @@ import java.util.List;
  */
 public class Movie {
 
-    /**
-     * The total number of movies created
-     */
-    private static int totalMovies = 0;
     /**
      * The unique ID of the movie
      */
@@ -36,14 +31,11 @@ public class Movie {
     private float aDuration;
 
     /**
-     * A list of all movies created
-     */
-    private final static List<Movie> movieList = new LinkedList<>();
-
-    /**
      * The path to the movie's picture
      */
     private String aMoviePicturePath;
+
+    
 
     /**
      * Constructs a new Movie instance with the specified title, genre, and
@@ -158,8 +150,7 @@ public class Movie {
      * Sets the ID for this movie by incrementing it
      */
     private void setMovieID() {
-
-        this.aMovieID = ++totalMovies;
+        this.aMovieID = MovieRepository.getInstance().nextMovieID();
     }
 
     /**
@@ -169,24 +160,6 @@ public class Movie {
      */
     public int getMovieID() {
         return this.aMovieID;
-    }
-
-    /**
-     * Gets the total number of movies created
-     * 
-     * @return int
-     */
-    public static int getTotalMovies() {
-        return totalMovies;
-    }
-
-    /**
-     * Adds a movie to the list of possible movies to be adding showtimes to
-     * 
-     * @param pMovie
-     */
-    public static void addMovieToList(Movie pMovie) {
-        movieList.add(pMovie);
     }
 
     /**
@@ -211,16 +184,6 @@ public class Movie {
     }
 
     /**
-     * gets a list of all the movies currently existing in the application, used
-     * for showtimes along with the display of main page
-     * 
-     * @return List<Movie>
-     */
-    public static List<Movie> getMovieList() {
-        return movieList;
-    }
-
-    /**
      * Gets a list of all the screenings for this movie, in the screening class
      * it has a for each loop that checks the movie ID of the screening and
      * compares it to this movie's ID and if they match it adds it to a list and
@@ -229,7 +192,7 @@ public class Movie {
      * @return List<Screening>
      */
     public List<Screening> getScreenings() {
-        return Screening.getScreeningsForMovie(this.aMovieID);
+        return ScreeningRepository.getInstance().getScreeningsForMovie(this.aMovieID);
     }
 
     /**
@@ -247,31 +210,4 @@ public class Movie {
         return screenings.get(0).getTime().toString();
     }
 
-    /**
-     * Gets a movie by its title, used for the edit movie page to get the movie
-     * that is being edited
-     * 
-     * @param pTitle
-     * @return Movie
-     */
-    public static Movie getMovieByTitle(String pTitle) {
-        for (Movie movie : movieList) {
-            if (movie.getTitle().equalsIgnoreCase(pTitle)) {
-                return movie;
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Removes a movie from the list of possible movies from the delete menu,
-     * used for the delete movie page to remove a movie from the list of
-     * possible movies.
-     * 
-     * @param pMovie
-     */
-    public static void removeMovie(Movie pMovie) {
-        movieList.remove(pMovie);
-        totalMovies--;
-    }
 }
