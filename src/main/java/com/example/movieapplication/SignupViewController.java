@@ -40,20 +40,20 @@ public class SignupViewController {
     }
 
     @FXML
-    private void onBackButtonClick(ActionEvent event) throws IOException {
+    public void onBackButtonClick(ActionEvent event) throws IOException {
         switchToLoginView(event);
 
     }
 
-    private void createAccount(String pEmail, String pPassword, String pFirstName, String pLastName) {
+    public void createAccount(String pEmail, String pPassword, String pFirstName, String pLastName) {
         Customer newCustomer = new Customer(pEmail, pFirstName, pLastName, pPassword);
         Customer.addCustomer(newCustomer);
 
     }
 
     @FXML
-    private void onCreateAccountButtonClick(ActionEvent event) throws IOException {
-        if (!checkForEmptyFields(event)) {
+    public void onCreateAccountButtonClick(ActionEvent event) throws IOException {
+        if (!checkForEmptyFields()) {
             return;
         } else if (!isValidEmail(emailTextField.getText())) {
             return;
@@ -86,7 +86,7 @@ public class SignupViewController {
 
     private boolean isValidEmail(String pEmailAddress) {
         Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
-        if (EMAIL_PATTERN.matcher(pEmailAddress).matches()) {
+        if (EMAIL_PATTERN.matcher(pEmailAddress).matches() && !Customer.isEmailAlreadyRegistered(pEmailAddress)) {
             return true;
         } else {
             Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -98,7 +98,7 @@ public class SignupViewController {
         }
     }
 
-    private boolean checkForEmptyFields(ActionEvent event) {
+    private boolean checkForEmptyFields() {
         if (emailTextField.getText().isBlank() || passwordTextField.getText().isBlank()
                 || firstNameTextField.getText().isBlank() || lastNameTextField.getText().isBlank()) {
             Alert alert = new Alert(Alert.AlertType.ERROR);

@@ -2,7 +2,9 @@ package com.example.movieapplication.Model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -38,7 +40,7 @@ public class Screening {
      */
     private BigDecimal aPrice;
 
-    private static List<Screening> screeningList = new LinkedList<>();
+    private final static List<Screening> screeningList = new LinkedList<>();
 
     /**
      * Constructs a new Screening instance with the specified movie ID, date,
@@ -56,7 +58,44 @@ public class Screening {
         this.setTime(pTime);
         this.setPrice(pPrice);
         this.setScreeningID();
+        this.addToScreeningList();
+    }
+
+    private void addToScreeningList() {
         screeningList.add(this);
+    }
+
+    private static void removeOldScreening() {
+        LocalDateTime currentDateTime = LocalDateTime.now();
+        screeningList.removeIf(screening -> screening.getDate().isBefore(currentDateTime.toLocalDate())
+                || (screening.getDate().isEqual(currentDateTime.toLocalDate())
+                        && screening.getTime().isBefore(currentDateTime.toLocalTime())));
+    }
+
+    private static void sortMoviesByEarliestScreening() {
+        screeningList.sort(
+                Comparator.comparing((Screening screening) -> getEarliestScreeningDateTime(screening.getMovieID()))
+                        .thenComparing(screening -> LocalDateTime.of(screening.getDate(), screening.getTime())));
+    }
+
+    private static LocalDateTime getEarliestScreeningDateTime(int pMovieID) {
+        LocalDateTime earliestDateTime = null;
+        for (Screening screening : screeningList) {
+            if (screening.getMovieID() == pMovieID) {
+                LocalDateTime dateTime = LocalDateTime.of(screening.getDate(), screening.getTime());
+                if (earliestDateTime == null || dateTime.isBefore(earliestDateTime)) {
+                    earliestDateTime = dateTime;
+                }
+            }
+        }
+        return earliestDateTime;
+    }
+
+    public static List<Screening> getSortedScreenings() {
+        removeOldScreening();
+        sortMoviesByEarliestScreening();
+        List<Screening> duplicatedScreeningList = new LinkedList<>(screeningList);
+        return duplicatedScreeningList;
     }
 
     /**
@@ -102,7 +141,14 @@ public class Screening {
      * 
      * @param pDate
      */
-    public void setDate(String pDate) {
+    private void setDate(String pDate) {
+        if (pDate == null || pDate.isBlank()) {
+            throw new IllegalArgumentException("Date cannot be null or empty");
+        }
+        this.aDate = LocalDate.parse(pDate);
+    }
+
+    public void setUpdatedDate(String pDate) {
         if (pDate == null || pDate.isBlank()) {
             throw new IllegalArgumentException("Date cannot be null or empty");
         }
@@ -123,7 +169,14 @@ public class Screening {
      * 
      * @param pTime
      */
-    public void setTime(String pTime) {
+    private void setTime(String pTime) {
+        if (pTime == null || pTime.isBlank()) {
+            throw new IllegalArgumentException("Time cannot be null or empty");
+        }
+        this.aTime = LocalTime.parse(pTime);
+    }
+
+    public void setUpdatedTime(String pTime) {
         if (pTime == null || pTime.isBlank()) {
             throw new IllegalArgumentException("Time cannot be null or empty");
         }
@@ -181,6 +234,7 @@ public class Screening {
             }
         }
 
+        screenings.sort(Comparator.comparing(screening -> LocalDateTime.of(screening.getDate(), screening.getTime())));
         return screenings;
     }
 

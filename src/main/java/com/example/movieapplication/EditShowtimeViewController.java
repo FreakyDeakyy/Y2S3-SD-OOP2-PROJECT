@@ -97,11 +97,11 @@ public class EditShowtimeViewController {
 
         if (currentScreening != null) {
             // Update existing Screening instance
-            currentScreening.setTime(hourString + ":" + minuteString);
+            currentScreening.setUpdatedTime(hourString + ":" + minuteString);
 
             if (showTimeDatePicker != null && showTimeDatePicker.getValue() != null) {
                 // Screening.setDate expects a String in "YYYY-MM-DD" format
-                currentScreening.setDate(showTimeDatePicker.getValue().toString());
+                currentScreening.setUpdatedDate(showTimeDatePicker.getValue().toString());
             }
 
             if (selectedRoom != null) {

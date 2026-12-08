@@ -51,6 +51,7 @@ public abstract class AbstractUser implements User {
      *
      * @return the user's password
      */
+    @Override
     public String getPassword() {
         return aPassword;
     }

@@ -38,7 +38,7 @@ public class Movie {
     /**
      * A list of all movies created
      */
-    private static List<Movie> movieList = new LinkedList<>();
+    private final static List<Movie> movieList = new LinkedList<>();
 
     /**
      * The path to the movie's picture
@@ -65,7 +65,14 @@ public class Movie {
      * 
      * @param pTitle the title to set
      */
-    public void setTitle(String pTitle) {
+    private void setTitle(String pTitle) {
+        if (pTitle == null || pTitle.isBlank()) {
+            throw new IllegalArgumentException("Title cannot be null or empty");
+        }
+        this.aTitle = pTitle;
+    }
+
+    public void setUpdatedTitle(String pTitle) {
         if (pTitle == null || pTitle.isBlank()) {
             throw new IllegalArgumentException("Title cannot be null or empty");
         }
@@ -164,7 +171,7 @@ public class Movie {
      * 
      * @return int
      */
-    public int getTotalMovies() {
+    public static int getTotalMovies() {
         return totalMovies;
     }
 
@@ -182,16 +189,20 @@ public class Movie {
     }
 
     public static List<Movie> getMovieList() {
-        return movieList;
+        List<Movie> duplicatedMovieList = new LinkedList<>(movieList);
+        return duplicatedMovieList;
     }
 
     public List<Screening> getScreenings() {
         return Screening.getScreeningsForMovie(this.aMovieID);
     }
 
-    public String getMostRecentScreening() {
+    public String getChronologicallyFirstScreening() {
         List<Screening> screenings = this.getScreenings();
 
+        if (screenings.isEmpty()) {
+            return null;
+        }
         return screenings.get(0).getTime().toString();
     }
 }

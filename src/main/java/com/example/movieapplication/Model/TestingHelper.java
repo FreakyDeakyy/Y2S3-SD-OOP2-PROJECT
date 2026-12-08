@@ -12,10 +12,10 @@ import java.math.BigDecimal;
  */
 public class TestingHelper {
     private static void movieCreationTest() {
-        Movie movie1 = new Movie("Inception", "Sci-Fi", 148);
-        Movie movie2 = new Movie("The Dark Knight", "Action", 152);
-        Movie movie3 = new Movie("Interstellar", "Sci-Fi", 169);
-        Movie movie4 = new Movie("The Matrix", "Sci-Fi", 136);
+        Movie movie1 = new Movie("Interstellar", "Sci-Fi", 148);
+        Movie movie2 = new Movie("The Lord of the Rings", "Action", 152);
+        Movie movie3 = new Movie("Oppenheimer", "Sci-Fi", 169);
+        Movie movie4 = new Movie("Project Hail Mary", "Sci-Fi", 136);
 
         movie1.setMoviePicturePath("/com/images/interstellar.jpg");
         movie2.setMoviePicturePath("/com/images/lotr.jpg");
@@ -27,11 +27,11 @@ public class TestingHelper {
         Movie.addMovieToList(movie3);
         Movie.addMovieToList(movie4);
 
-        Screening newScreening1 = new Screening(movie1.getMovieID(), "2026-12-04", "19:00", BigDecimal.valueOf(15.00));
-        Screening newScreening2 = new Screening(movie1.getMovieID(), "2026-12-04", "21:30", BigDecimal.valueOf(15.00));
-        Screening newScreening3 = new Screening(movie2.getMovieID(), "2026-12-04", "20:00", BigDecimal.valueOf(17.00));
-        Screening newScreening4 = new Screening(movie3.getMovieID(), "2026-12-04", "18:30", BigDecimal.valueOf(16.00));
-        Screening newScreening5 = new Screening(movie4.getMovieID(), "2026-12-04", "22:00", BigDecimal.valueOf(14.00));
+        new Screening(movie1.getMovieID(), "2026-12-08", "19:00", BigDecimal.valueOf(15.00));
+        new Screening(movie1.getMovieID(), "2026-12-08", "21:30", BigDecimal.valueOf(15.00));
+        new Screening(movie2.getMovieID(), "2026-12-08", "20:00", BigDecimal.valueOf(17.00));
+        new Screening(movie3.getMovieID(), "2026-12-08", "18:30", BigDecimal.valueOf(16.00));
+        new Screening(movie4.getMovieID(), "2026-12-08", "22:00", BigDecimal.valueOf(14.00));
 
         System.out.println("Movies created successfully.");
 
