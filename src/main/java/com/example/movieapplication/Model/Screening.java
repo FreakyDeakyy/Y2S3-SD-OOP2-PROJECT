@@ -40,6 +40,16 @@ public class Screening {
      */
     private BigDecimal aPrice;
 
+    /**
+     * Returns the screening room for this screening.
+     *
+     * @return ScreeningRoom
+     */
+    private ScreeningRoom aScreeningRoom;
+
+    /**
+     * A list of all screenings created
+     */
     private final static List<Screening> screeningList = new LinkedList<>();
 
     /**
@@ -61,10 +71,16 @@ public class Screening {
         this.addToScreeningList();
     }
 
+    /**
+     * Adds this screening to the list of screenings
+     */
     private void addToScreeningList() {
         screeningList.add(this);
     }
 
+    /**
+     * Removes screenings that are in the past from the list of screenings
+     */
     private static void removeOldScreening() {
         LocalDateTime currentDateTime = LocalDateTime.now();
         screeningList.removeIf(screening -> screening.getDate().isBefore(currentDateTime.toLocalDate())
@@ -72,12 +88,23 @@ public class Screening {
                         && screening.getTime().isBefore(currentDateTime.toLocalTime())));
     }
 
+    /**
+     * Sorts the list of screenings by the earliest screening date and time for
+     * each movie, and then by the screening date and time within each movie
+     */
     private static void sortMoviesByEarliestScreening() {
         screeningList.sort(
                 Comparator.comparing((Screening screening) -> getEarliestScreeningDateTime(screening.getMovieID()))
                         .thenComparing(screening -> LocalDateTime.of(screening.getDate(), screening.getTime())));
     }
 
+    /**
+     * Gets the earliest screening date and time for a given movie ID
+     *
+     * @param pMovieID the ID of the movie
+     * @return the earliest screening date and time, or null if no screenings
+     * exist for the movie
+     */
     private static LocalDateTime getEarliestScreeningDateTime(int pMovieID) {
         LocalDateTime earliestDateTime = null;
         for (Screening screening : screeningList) {
@@ -91,6 +118,12 @@ public class Screening {
         return earliestDateTime;
     }
 
+    /**
+     * Returns a sorted list of screenings, removing old screenings and sorting
+     * by the earliest screening date and time for each movie
+     *
+     * @return a list of sorted screenings
+     */
     public static List<Screening> getSortedScreenings() {
         removeOldScreening();
         sortMoviesByEarliestScreening();
@@ -99,7 +132,8 @@ public class Screening {
     }
 
     /**
-     * Sets the ID for this screening
+     * Sets the ID for a single instace of screening, increments the total
+     * number of screenings, and assigns the new ID to the screening instance
      */
     private void setScreeningID() {
 
@@ -148,11 +182,13 @@ public class Screening {
         this.aDate = LocalDate.parse(pDate);
     }
 
+    /**
+     * sets the date for this screening
+     * 
+     * @param pDate
+     */
     public void setUpdatedDate(String pDate) {
-        if (pDate == null || pDate.isBlank()) {
-            throw new IllegalArgumentException("Date cannot be null or empty");
-        }
-        this.aDate = LocalDate.parse(pDate);
+        setDate(pDate);
     }
 
     /**
@@ -176,11 +212,13 @@ public class Screening {
         this.aTime = LocalTime.parse(pTime);
     }
 
+    /**
+     * public Setter for updating the time of a screening
+     * 
+     * @param pTime
+     */
     public void setUpdatedTime(String pTime) {
-        if (pTime == null || pTime.isBlank()) {
-            throw new IllegalArgumentException("Time cannot be null or empty");
-        }
-        this.aTime = LocalTime.parse(pTime);
+        setTime(pTime);
     }
 
     /**
@@ -193,7 +231,8 @@ public class Screening {
     }
 
     /**
-     * sets the price for this screening
+     * sets the price for this screening using BigDecimal for floating point
+     * precision
      * 
      * @param pPrice
      */
@@ -210,7 +249,7 @@ public class Screening {
     /**
      * gets the price for this screening
      * 
-     * @return long
+     * @return BigDecimal
      */
     public BigDecimal getPrice() {
         return this.aPrice;
@@ -225,6 +264,13 @@ public class Screening {
         return totalScreenings;
     }
 
+    /**
+     * Returns a list of screenings for a specific movie ID, sorted by date and
+     * time
+     *
+     * @param pMovieID the ID of the movie
+     * @return a list of screenings for the specified movie ID
+     */
     public static List<Screening> getScreeningsForMovie(int pMovieID) {
         List<Screening> screenings = new LinkedList<>();
 
@@ -238,13 +284,20 @@ public class Screening {
         return screenings;
     }
 
-    // 1. Add field + getter/setter in Screening.java
-    private ScreeningRoom aScreeningRoom;
-
+    /**
+     * Sets the screening room for this screening.
+     *
+     * @param pScreeningRoom the screening room to assign
+     */
     public void setScreeningRoom(ScreeningRoom pScreeningRoom) {
         this.aScreeningRoom = pScreeningRoom;
     }
 
+    /**
+     * Returns the screening room for this screening.
+     *
+     * @return ScreeningRoom
+     */
     public ScreeningRoom getScreeningRoom() {
         return this.aScreeningRoom;
     }

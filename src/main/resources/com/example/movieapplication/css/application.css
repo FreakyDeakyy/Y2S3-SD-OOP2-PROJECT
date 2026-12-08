@@ -18,6 +18,12 @@
   -fx-text-fill: white;
 }
 
+.menu-button .context-menu {
+  -fx-background-color: #b10404;
+  -fx-background-radius: 4px;
+  -fx-padding: 4px;
+}
+
 .red-control .label {
   -fx-text-fill: white;
 }
