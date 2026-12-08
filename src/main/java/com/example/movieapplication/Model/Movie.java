@@ -205,4 +205,18 @@ public class Movie {
         }
         return screenings.get(0).getTime().toString();
     }
+
+    public static Movie getMovieByTitle(String pTitle) {
+        for (Movie movie : movieList) {
+            if (movie.getTitle().equalsIgnoreCase(pTitle)) {
+                return movie;
+            }
+        }
+        return null;
+    }
+
+    public static void removeMovie(Movie pMovie) {
+        movieList.remove(pMovie);
+        totalMovies--;
+    }
 }

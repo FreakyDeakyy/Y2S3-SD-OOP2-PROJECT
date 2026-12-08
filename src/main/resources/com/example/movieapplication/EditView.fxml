@@ -12,12 +12,12 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="719.0" prefWidth="408.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.EditViewController">
 
-   <Text fill="WHITE" layoutX="191.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Edit">
+   <Text fill="WHITE" layoutX="184.0" layoutY="38.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Edit">
       <font>
          <Font size="24.0" />
       </font>
    </Text>
-   <Text fill="WHITE" layoutX="170.0" layoutY="39.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Create">
+   <Text fill="WHITE" layoutX="170.0" layoutY="39.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Create" visible="false">
       <font>
          <Font size="24.0" />
       </font>
