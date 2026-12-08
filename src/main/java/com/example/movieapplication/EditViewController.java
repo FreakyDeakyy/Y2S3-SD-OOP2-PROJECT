@@ -2,6 +2,9 @@ package com.example.movieapplication;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.example.movieapplication.Model.Movie;
 import com.example.movieapplication.Model.MovieRepository;
 import com.example.movieapplication.Model.Screening;
@@ -26,7 +29,7 @@ import javafx.stage.Window;
 
 /**
  * Controller for the Edit Movie view in the movie application.
- * Handles creating new movies, editing existing movie details (title, subtitle, poster),
+ * Handles creating new movies, editing existing movie details (title, genre, subtitle, poster),
  * and managing associated showtimes.
  *
  * @author Nathan Cliche
@@ -78,6 +81,9 @@ public class EditViewController {
     /** Flag indicating whether the active user has customer permissions. */
     private boolean isCustomer;
 
+    /** Snapshot of the movie's original screenings used to roll back changes if canceled. */
+    private final List<Screening> originalScreenings = new ArrayList<>();
+
     /**
      * Sets the header text displayed at the top of the edit view.
      *
@@ -107,7 +113,16 @@ public class EditViewController {
             titleTextField.setText(currentMovie.getTitle());
             if (currentMovie.getGenre() != null) {
                 genreTextField.setText(currentMovie.getGenre());
+            } if (currentMovie.getSubtitle() != null) {
+                subtitleTextArea.setText(currentMovie.getSubtitle());
             }
+
+            // Clone the original screenings before any edits occur
+            originalScreenings.clear();
+            for (Screening s : currentMovie.getScreenings()) {
+                originalScreenings.add(new Screening(s));
+            }
+
             showTimeList.setAll(currentMovie.getScreenings());
         }
     }
@@ -136,6 +151,7 @@ public class EditViewController {
 
                         Stage newStage = new Stage();
                         newStage.setScene(new Scene(root));
+                        newStage.setTitle("Edit Showtime");
                         newStage.showAndWait();
                         showTimeListView.refresh();
                     } catch (IOException e) {
@@ -149,22 +165,21 @@ public class EditViewController {
     /**
      * Opens the Add Showtime modal window to attach a new {@link Screening} to the current movie.
      * If no movie exists yet, a draft {@link Movie} is created and registered in {@link MovieRepository}
-     * to generate a valid movie ID.
+     * to generate a valid movie ID. Otherwise, syncs pending UI removals to {@link ScreeningRepository}
+     * before opening the modal.
      *
      * @throws IOException If the {@code EditShowtimeView.fxml} file cannot be loaded.
      */
     @FXML
     public void onAddShowTimeButtonClick() throws IOException {
-        // Create a draft movie early so it gets a valid MovieID from MovieRepository
         if (currentMovie == null) {
-            String title = (titleTextField.getText() == null || titleTextField.getText().isBlank())
-                    ? "Untitled"
-                    : titleTextField.getText().trim();
-            String genre = (genreTextField.getText() == null || genreTextField.getText().isBlank())
-                    ? "Untitled"
-                    : genreTextField.getText().trim();
+            String title = (titleTextField.getText() == null || titleTextField.getText().isBlank()) ? "Untitled" : titleTextField.getText().trim();
+            String genre = (genreTextField.getText() == null || genreTextField.getText().isBlank()) ? "Untitled" : genreTextField.getText().trim();
             currentMovie = new Movie(title, genre, 120.0f);
             MovieRepository.getInstance().addMovieToList(currentMovie);
+        } else {
+            // Sync any UI removals before the child modal queries/adds to ScreeningRepository
+            ScreeningRepository.getInstance().replaceScreeningsForMovie(currentMovie.getMovieID(), showTimeList);
         }
 
         FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("EditShowtimeView.fxml"));
@@ -213,6 +228,9 @@ public class EditViewController {
                 MovieRepository.getInstance().addMovieToList(currentMovie);
             } else {
                 currentMovie.setUpdatedTitle(titleString.trim());
+                if (genreString != null && !genreString.isBlank()) {
+                    currentMovie.setGenre(genreString.trim()); // Or currentMovie.setGenre(...)
+                }
             }
 
             // Only set subtitle if non-blank to avoid IllegalArgumentException
@@ -221,8 +239,9 @@ public class EditViewController {
             }
 
             // Set poster path (uses a fallback path if none selected so MainPageView doesn't crash)
-            if (selectedPosterPath != null) { currentMovie.setMoviePicturePath(selectedPosterPath); }
-            else if (currentMovie.getMoviePicturePath() == null) {
+            if (selectedPosterPath != null) {
+                currentMovie.setMoviePicturePath(selectedPosterPath);
+            } else if (currentMovie.getMoviePicturePath() == null) {
                 currentMovie.setMoviePicturePath("/com/images/default.png");
             }
 
@@ -238,17 +257,24 @@ public class EditViewController {
         stage.close();
     }
 
+
+
     /**
-     * Discards unsaved changes and closes the edit window.
-     * If a draft movie was created during a "new movie" session, it is removed from {@link MovieRepository}.
+     * Discards unsaved changes, restores original screenings in {@link ScreeningRepository},
+     * and closes the edit window. If a draft movie was created during a "new movie" session,
+     * its screenings are cleared and the movie is removed from {@link MovieRepository}.
      *
      * @param actionEvent The event triggered by clicking the Cancel button.
      */
     @FXML
     public void onCancelButtonClick(ActionEvent actionEvent) {
-        // Remove the draft movie if the user added showtimes and then clicked Cancel
-        if (isNewMovie && currentMovie != null) {
-            MovieRepository.getInstance().removeMovie(currentMovie);
+        if (currentMovie != null) {
+            if (isNewMovie) {
+                ScreeningRepository.getInstance().replaceScreeningsForMovie(currentMovie.getMovieID(), new ArrayList<>());
+                MovieRepository.getInstance().removeMovie(currentMovie);
+            } else {
+                ScreeningRepository.getInstance().replaceScreeningsForMovie(currentMovie.getMovieID(), originalScreenings);
+            }
         }
 
         Node source = (Node) actionEvent.getSource();

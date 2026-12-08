@@ -104,7 +104,7 @@ public class Movie {
      * 
      * @param pGenre
      */
-    private void setGenre(String pGenre) {
+    public void setGenre(String pGenre) {
         if (pGenre == null || pGenre.isBlank()) {
             throw new IllegalArgumentException("Genre cannot be null or empty");
         }

@@ -58,6 +58,24 @@ public class Screening {
     }
 
     /**
+     * Copy constructor for creating a snapshot of an existing Screening
+     * without incrementing the repository ID counter.
+     *
+     * @param other The Screening instance to copy
+     */
+    public Screening(Screening other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Screening to copy cannot be null");
+        }
+        this.aScreeningID = other.aScreeningID;
+        this.aMovieID = other.aMovieID;
+        this.aDate = other.aDate; // LocalDate is immutable
+        this.aTime = other.aTime; // LocalTime is immutable
+        this.aPrice = other.aPrice; // BigDecimal is immutable
+        this.aScreeningRoom = other.aScreeningRoom;
+    }
+
+    /**
      * Sets the ID for a single instace of screening, increments the total
      * number of screenings, and assigns the new ID to the screening instance
      */
