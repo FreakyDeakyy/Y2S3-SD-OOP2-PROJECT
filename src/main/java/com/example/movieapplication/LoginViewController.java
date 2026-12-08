@@ -106,6 +106,7 @@ public class LoginViewController {
         FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("SignUpView.fxml"));
         Parent root = fxmlLoader.load();
         Stage stage = (Stage) emailTextField.getScene().getWindow();
+        stage.setTitle("Sign Up");
         stage.setScene(new Scene(root));
         stage.show();
     }
