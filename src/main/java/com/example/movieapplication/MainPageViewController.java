@@ -3,6 +3,7 @@ package com.example.movieapplication;
 import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 
 import com.example.movieapplication.Model.Movie;
 import com.example.movieapplication.Model.MovieRepository;
@@ -277,12 +278,9 @@ public class MainPageViewController {
     }
 
     private void movieListMoreThanTwo() {
-        leftMovieImageView.setImage(new Image(
-                getClass().getResource(movieList.get(currentMovieIndex).getMoviePicturePath()).toExternalForm()));
-        middleMovieImageView.setImage(new Image(
-                getClass().getResource(movieList.get(currentMovieIndex + 1).getMoviePicturePath()).toExternalForm()));
-        rightMovieImageView.setImage(new Image(
-                getClass().getResource(movieList.get(currentMovieIndex + 2).getMoviePicturePath()).toExternalForm()));
+        leftMovieImageView.setImage(loadImage(movieList.get(currentMovieIndex).getMoviePicturePath()));
+        middleMovieImageView.setImage(loadImage(movieList.get(currentMovieIndex + 1).getMoviePicturePath()));
+        rightMovieImageView.setImage(loadImage(movieList.get(currentMovieIndex + 2).getMoviePicturePath()));
 
         leftMovieTitleLabel.setText(movieList.get(currentMovieIndex).getTitle());
         middleMovieTitleLabel.setText(movieList.get(currentMovieIndex + 1).getTitle());
@@ -295,7 +293,6 @@ public class MainPageViewController {
         leftGenreLabel.setText(movieList.get(currentMovieIndex).getGenre());
         middleGenreLabel.setText(movieList.get(currentMovieIndex + 1).getGenre());
         rightGenreLabel.setText(movieList.get(currentMovieIndex + 2).getGenre());
-
     }
 
     public void refreshMovieList() {
@@ -335,38 +332,30 @@ public class MainPageViewController {
             movieListMoreThanTwo();
         } else if (movieList.size() == 2) {
             rightGenereLabel.setText("");
-            leftMovieImageView.setImage(new Image(
-                    getClass().getResource(movieList.get(currentMovieIndex).getMoviePicturePath()).toExternalForm()));
-            middleMovieImageView.setImage(new Image(getClass()
-                    .getResource(movieList.get(currentMovieIndex + 1).getMoviePicturePath()).toExternalForm()));
+            leftMovieImageView.setImage(loadImage(movieList.get(currentMovieIndex).getMoviePicturePath()));
+            middleMovieImageView.setImage(loadImage(movieList.get(currentMovieIndex + 1).getMoviePicturePath()));
             rightMovieImageView.setImage(null);
-
             leftMovieTitleLabel.setText(movieList.get(currentMovieIndex).getTitle());
             middleMovieTitleLabel.setText(movieList.get(currentMovieIndex + 1).getTitle());
             rightMovieTitleLabel.setText("");
-
             leftMovieShowtimeLabel.setText(movieList.get(currentMovieIndex).getChronologicallyFirstScreening());
             middleMovieShowtimeLabel.setText(movieList.get(currentMovieIndex + 1).getChronologicallyFirstScreening());
             rightMovieShowtimeLabel.setText("");
-
         } else if (movieList.size() == 1) {
-
             rightGenereLabel.setText("");
             middleGenereLabel.setText("");
-            leftMovieImageView.setImage(new Image(
-                    getClass().getResource(movieList.get(currentMovieIndex).getMoviePicturePath()).toExternalForm()));
+            leftMovieImageView.setImage(loadImage(movieList.get(currentMovieIndex).getMoviePicturePath()));
             middleMovieImageView.setImage(null);
             rightMovieImageView.setImage(null);
-
             leftMovieTitleLabel.setText(movieList.get(currentMovieIndex).getTitle());
             middleMovieTitleLabel.setText("");
             rightMovieTitleLabel.setText("");
-
             leftMovieShowtimeLabel.setText(movieList.get(currentMovieIndex).getChronologicallyFirstScreening());
             middleMovieShowtimeLabel.setText("");
             rightMovieShowtimeLabel.setText("");
         }
     }
+
 
     @FXML
     public void onRightMovieArrowButtonClick(ActionEvent event) {
@@ -409,6 +398,18 @@ public class MainPageViewController {
             System.err.println("Error loading EditView.fxml: " + e.getMessage());
         }
     }
+
+    private Image loadImage(String path) {
+        if (path == null || path.isBlank()) {
+            return null;
+        }
+        if (path.startsWith("file:") || path.startsWith("http:") || path.startsWith("https:")) {
+            return new Image(path);
+        }
+        java.net.URL resourceUrl = getClass().getResource(path);
+        return (resourceUrl != null) ? new Image(resourceUrl.toExternalForm()) : null;
+    }
+
 
     @FXML
     public void onLeftMovieArrowButtonClick(ActionEvent event) {
