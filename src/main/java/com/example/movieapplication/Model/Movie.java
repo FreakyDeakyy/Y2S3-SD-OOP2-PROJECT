@@ -1,5 +1,7 @@
 package com.example.movieapplication.Model;
 
+import javafx.collections.ObservableList;
+
 import java.util.LinkedList;
 import java.util.List;
 
@@ -219,4 +221,13 @@ public class Movie {
         movieList.remove(pMovie);
         totalMovies--;
     }
+
+    public void setScreenings(ObservableList<Screening> showTimeList) {
+        for (Screening existing : this.getScreenings()) {
+            if (!showTimeList.contains(existing)) {
+                Screening.removeScreening(existing);
+            }
+        }
+    }
+
 }

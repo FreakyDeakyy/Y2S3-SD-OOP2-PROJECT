@@ -39,21 +39,24 @@ public class EditViewController {
     private ObservableList<Screening> showTimeList;
     private Movie currentMovie;
 
-    public void setMovie(Movie pMovie) {
+    private MainPageViewController mainController;
+    private boolean isManager;
+    private boolean isCustomer;
+
+    public void setMovie(Movie pMovie, MainPageViewController mainController, boolean isManager, boolean isCustomer) {
         this.currentMovie = pMovie;
+        this.mainController = mainController;
+        this.isManager = isManager;
+        this.isCustomer = isCustomer;
 
         if (currentMovie != null) {
             titleTextField.setText(currentMovie.getTitle());
-
             if (currentMovie.getSubtitle() != null) {
                 subtitleTextArea.setText(currentMovie.getSubtitle());
             }
-
-            // Populate showtime
             showTimeList.setAll(currentMovie.getScreenings());
         }
     }
-
     @FXML
     public void initialize() {
         showTimeList = showTimeListView.getItems();
@@ -94,8 +97,12 @@ public class EditViewController {
         Parent root = fxmlLoader.load();
         Stage newStage = new Stage();
         newStage.setScene(new Scene(root));
-        newStage.show();
+        newStage.showAndWait();
+
+        // Refresh the ListView from Screening.screeningList
+        showTimeList.setAll(currentMovie.getScreenings());
     }
+
 
     @FXML
     public void onRemoveShowTimeButtonClick() {
@@ -106,23 +113,25 @@ public class EditViewController {
     }
 
     @FXML
-    public void onSaveButtonClick() {
+    public void onSaveButtonClick(ActionEvent actionEvent) {
         String subtitleString = subtitleTextArea.getText();
         String titleString = titleTextField.getText();
 
         if (titleString != null && !titleString.trim().isEmpty()) {
             currentMovie.setUpdatedTitle(titleString);
             currentMovie.setSubtitle(subtitleString);
+            // Also ensure screening changes are saved back to currentMovie if needed
+            currentMovie.setScreenings(showTimeList);
         }
 
-        // TODO: Change which type of customer is logged in to determine which
-        // page gets shown. I need it to return a value to my
-        // MainPageViewController when it closes, it should just be calling
-        // MainPageViewController's method to refresh the list of movies, i
-        // think it will look like
-        // "MainPageViewController.setCustomerType(boolean isManager, boolean
-        // isCustomer)" and then it will refresh the list of movies based on
-        // that value.
+        // Notify the MainPageViewController instance and refresh its UI
+        if (mainController != null) {
+            mainController.setCustomerType(isManager, isCustomer);
+        }
+
+        // Close the Edit window
+        Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+        stage.close();
     }
 
     @FXML

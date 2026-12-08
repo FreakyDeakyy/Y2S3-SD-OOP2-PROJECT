@@ -20,7 +20,7 @@
    <Text fill="WHITE" layoutX="90.0" layoutY="154.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Hour" />
    <Text fill="WHITE" layoutX="239.0" layoutY="154.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Minute" />
    <Text fill="WHITE" layoutX="149.0" layoutY="252.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Show Room" />
-   <MenuButton fx:id="showRoomMenuButton" layoutX="99.0" layoutY="264.0" mnemonicParsing="false" styleClass="red-control" text="MenuButton">
+   <MenuButton fx:id="showRoomMenuButton" layoutX="99.0" layoutY="264.0" mnemonicParsing="false" style="-fx-text-fill: black;" styleClass="red-control" text="MenuButton">
       <items>
          <MenuItem mnemonicParsing="false" text="Action 1" />
          <MenuItem mnemonicParsing="false" text="Action 2" />

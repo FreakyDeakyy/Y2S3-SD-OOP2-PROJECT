@@ -248,15 +248,14 @@ public class MainPageViewController {
         isCustomerLoggedIn = false;
         showAppropriateButtons();
     }
-
     @FXML
     public void onCreateNewMovieButtonClick(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("EditView.fxml"));
             Parent root = loader.load();
+
             EditViewController editViewController = loader.getController();
-            editViewController.setMovie(null); // Pass null to indicate a new
-                                               // movie creation
+            editViewController.setMovie(null, this, this.isManagerLoggedIn, this.isCustomerLoggedIn);
 
             Stage stage = new Stage();
             stage.setTitle("Create New Movie");
@@ -265,7 +264,6 @@ public class MainPageViewController {
         } catch (IOException e) {
             System.err.println("Error loading EditView.fxml: " + e.getMessage());
         }
-
     }
 
     private void movieListMoreThanTwo() {
@@ -387,11 +385,11 @@ public class MainPageViewController {
 
     private void openEditMovieWindow(Movie movie) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("EditView.fxml"));
-            Parent root = loader.load();
+            FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("EditView.fxml"));
+            Parent root = fxmlLoader.load();
 
-            EditViewController editViewController = loader.getController();
-            editViewController.setMovie(movie);
+            EditViewController editController = fxmlLoader.getController();
+            editController.setMovie(movie, this, this.isManagerLoggedIn, this.isCustomerLoggedIn);
 
             Stage stage = new Stage();
             stage.setTitle("Edit Movie");
@@ -401,6 +399,7 @@ public class MainPageViewController {
             System.err.println("Error loading EditView.fxml: " + e.getMessage());
         }
     }
+
 
     @FXML
     public void onLeftMovieArrowButtonClick(ActionEvent event) {

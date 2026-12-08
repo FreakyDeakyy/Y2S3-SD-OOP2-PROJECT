@@ -47,7 +47,7 @@ public class LoginViewController {
 
         // Check Manager
         if (emailString.equalsIgnoreCase(testManager.getEmail()) && passwordString.equals(testManager.getPassword())) {
-            switchMainStage("MainPageView.fxml");
+            switchMainStage(true, false); // Manager = true, Customer = false
             return;
         }
 
@@ -55,7 +55,7 @@ public class LoginViewController {
         Customer loggedInCustomer = findMatchingCustomer(emailString, passwordString);
 
         if (loggedInCustomer != null) {
-            switchMainStage("MainPageView.fxml");
+            switchMainStage(false, true);
         } else {
             showErrorAlert("Invalid Credentials", "Please enter valid credentials.");
         }
@@ -77,27 +77,27 @@ public class LoginViewController {
         return null;
     }
 
-    private void switchMainStage(String fxmlFile) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource(fxmlFile));
+    // Update switchMainStage to accept the booleans and pass them to MainPageViewController:
+    private void switchMainStage(boolean isManager, boolean isCustomer) throws IOException {
+        FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("MainPageView.fxml"));
         Parent root = fxmlLoader.load();
 
-        // Get the current login window stage
+        // Tell the new MainPageViewController who logged in!
+        MainPageViewController mainController = fxmlLoader.getController();
+        mainController.setCustomerType(isManager, isCustomer);
+
         Stage loginStage = (Stage) emailTextField.getScene().getWindow();
 
         if (mainStage != null) {
-            // Replace the normal main page's content with the new
-            // Manager/Customer view
             mainStage.setScene(new Scene(root));
             mainStage.show();
-            // Close the login popup window
             loginStage.close();
         } else {
-            // Fallback: If login wasn't a popup, just replace the current
-            // window's scene
             loginStage.setScene(new Scene(root));
             loginStage.show();
         }
     }
+
 
     @FXML
     public void onSignUpButtonClick() throws IOException {

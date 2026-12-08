@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="390.0" prefWidth="600.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.MainPageViewController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" styleClass="app-background" stylesheets="@css/application.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.movieapplication.MainPageViewController">
    <ImageView fitHeight="68.0" fitWidth="95.0" layoutX="14.0" layoutY="17.0" opacity="0.35" pickOnBounds="true" preserveRatio="true">
       <Image url="@../../images/image.png" />
    </ImageView>
@@ -88,46 +88,34 @@
    </HBox>
    <Label layoutX="95.0" layoutY="102.0" styleClass="section-title" text="New and Upcoming Movies" />
    <Label layoutX="109.0" layoutY="19.0" styleClass="page-title" text="GrandView Movie Theatre" />
-   <VBox alignment="TOP_CENTER" layoutX="238.0" layoutY="14.0" prefHeight="200.0" prefWidth="348.0">
-      <children>
-         <HBox alignment="CENTER" prefHeight="48.0" prefWidth="348.0" spacing="10.0">
-            <children>
-               <Button fx:id="loginSignupButton" mnemonicParsing="false" onAction="#loginSignupButtonClick" prefHeight="41.0" prefWidth="203.0" text="Login/Sign Up">
-                  <styleClass>
-                     <String fx:value="login-button" />
-                     <String fx:value="red-control" />
-                  </styleClass>
-                  <cursor>
-                     <Cursor fx:constant="HAND" />
-                  </cursor>
-               </Button>
-               <Button fx:id="signOutButton" mnemonicParsing="false" onAction="#onSignOutButtonClick" prefHeight="41.0" prefWidth="199.0" text="Sign Out">
-                  <styleClass>
-                     <String fx:value="login-button" />
-                     <String fx:value="red-control" />
-                  </styleClass>
-               </Button>
-            </children>
-         </HBox>
-         <HBox alignment="CENTER" prefHeight="42.0" prefWidth="348.0" spacing="10.0">
-            <children>
-               <Button fx:id="createNewMovieButton" mnemonicParsing="false" onAction="#onCreateNewMovieButtonClick" prefHeight="41.0" prefWidth="183.0" text="Create New Movie">
-                  <styleClass>
-                     <String fx:value="login-button" />
-                     <String fx:value="red-control" />
-                  </styleClass>
-                  <cursor>
-                     <Cursor fx:constant="HAND" />
-                  </cursor>
-               </Button>
-               <Button fx:id="deleteMovieButton" mnemonicParsing="false" onAction="#onDeleteMovieButtonClick" prefHeight="32.0" prefWidth="176.0" text="Delete Movie">
-                  <styleClass>
-                     <String fx:value="login-button" />
-                     <String fx:value="red-control" />
-                  </styleClass>
-               </Button>
-            </children>
-         </HBox>
-      </children>
-   </VBox>
+   <Button fx:id="signOutButton" layoutX="384.0" layoutY="12.0" mnemonicParsing="false" onAction="#onSignOutButtonClick" prefHeight="41.0" prefWidth="199.0" text="Sign Out">
+      <styleClass>
+         <String fx:value="login-button" />
+         <String fx:value="red-control" />
+      </styleClass>
+   </Button>
+   <Button fx:id="loginSignupButton" layoutX="382.0" layoutY="12.0" mnemonicParsing="false" onAction="#loginSignupButtonClick" prefHeight="41.0" prefWidth="203.0" text="Login/Sign Up">
+      <styleClass>
+         <String fx:value="login-button" />
+         <String fx:value="red-control" />
+      </styleClass>
+      <cursor>
+         <Cursor fx:constant="HAND" />
+      </cursor>
+   </Button>
+   <Button fx:id="deleteMovieButton" layoutX="384.0" layoutY="62.0" mnemonicParsing="false" onAction="#onDeleteMovieButtonClick" prefHeight="42.0" prefWidth="199.0" text="Delete Movie">
+      <styleClass>
+         <String fx:value="login-button" />
+         <String fx:value="red-control" />
+      </styleClass>
+   </Button>
+   <Button fx:id="createNewMovieButton" layoutX="178.0" layoutY="62.0" mnemonicParsing="false" onAction="#onCreateNewMovieButtonClick" prefHeight="42.0" prefWidth="203.0" text="Create New Movie">
+      <styleClass>
+         <String fx:value="login-button" />
+         <String fx:value="red-control" />
+      </styleClass>
+      <cursor>
+         <Cursor fx:constant="HAND" />
+      </cursor>
+   </Button>
 </AnchorPane>
