@@ -256,6 +256,7 @@ public class MainPageViewController {
 
             EditViewController editViewController = loader.getController();
             editViewController.setMovie(null, this, this.isManagerLoggedIn, this.isCustomerLoggedIn);
+            editViewController.setCustomText("Create Movie");
 
             Stage stage = new Stage();
             stage.setTitle("Create New Movie");

@@ -13,12 +13,14 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseButton;
+import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -29,6 +31,9 @@ public class EditViewController {
 
     @FXML
     private TextField titleTextField;
+
+    @FXML
+    private Text editMovieText;
 
     @FXML
     private ListView<Screening> showTimeListView;
@@ -42,6 +47,10 @@ public class EditViewController {
     private MainPageViewController mainController;
     private boolean isManager;
     private boolean isCustomer;
+
+    public void setCustomText(String text) {
+        editMovieText.setText(text);
+    }
 
     public void setMovie(Movie pMovie, MainPageViewController mainController, boolean isManager, boolean isCustomer) {
         this.currentMovie = pMovie;
