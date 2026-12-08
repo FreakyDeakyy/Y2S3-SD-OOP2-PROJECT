@@ -5,6 +5,7 @@ import java.io.IOException;
 
 import com.example.movieapplication.Model.Movie;
 import com.example.movieapplication.Model.Screening;
+import com.example.movieapplication.Model.ScreeningRepository;
 
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -65,6 +66,7 @@ public class EditViewController {
             showTimeList.setAll(currentMovie.getScreenings());
         }
     }
+
     @FXML
     public void initialize() {
         showTimeList = showTimeListView.getItems();
@@ -78,7 +80,8 @@ public class EditViewController {
                                 MovieApplication.class.getResource("EditShowtimeView.fxml"));
                         Parent root = fxmlLoader.load();
 
-                        // Pass the selected Screening and Movie to EditShowtimeViewController
+                        // Pass the selected Screening and Movie to
+                        // EditShowtimeViewController
                         EditShowtimeViewController controller = fxmlLoader.getController();
                         controller.setCustomText("Edit Showtime");
                         controller.setScreening(selectedScreening, currentMovie);
@@ -86,7 +89,8 @@ public class EditViewController {
                         Stage newStage = new Stage();
                         newStage.setScene(new Scene(root));
 
-                        // Wait for EditShowtimeView to close, then refresh the ListView
+                        // Wait for EditShowtimeView to close, then refresh the
+                        // ListView
                         newStage.showAndWait();
                         showTimeListView.refresh();
 
@@ -112,20 +116,18 @@ public class EditViewController {
         newStage.setScene(new Scene(root));
         newStage.showAndWait();
 
-        // Refresh the ListView from Screening's static list (or currentMovie.getScreenings())
+        // Refresh the ListView from Screening's static list (or
+        // currentMovie.getScreenings())
         if (currentMovie != null) {
-            showTimeList.setAll(Screening.getScreeningsForMovie(currentMovie.getMovieID()));
+            showTimeList.setAll(ScreeningRepository.getInstance().getScreeningsForMovie(currentMovie.getMovieID()));
         }
     }
 
-
-
-
     @FXML
     public void onRemoveShowTimeButtonClick() {
-        Object item = showTimeListView.getSelectionModel().getSelectedItem();
-        if (item != null) {
-            showTimeList.remove(item);
+        Screening screening = showTimeListView.getSelectionModel().getSelectedItem();
+        if (screening != null) {
+            showTimeList.remove(screening);
         }
     }
 
@@ -137,8 +139,7 @@ public class EditViewController {
         if (titleString != null && !titleString.trim().isEmpty()) {
             currentMovie.setUpdatedTitle(titleString);
             currentMovie.setSubtitle(subtitleString);
-            // Also ensure screening changes are saved back to currentMovie if needed
-            currentMovie.setScreenings(showTimeList);
+            ScreeningRepository.getInstance().replaceScreeningsForMovie(currentMovie.getMovieID(), showTimeList);
         }
 
         // Notify the MainPageViewController instance and refresh its UI

@@ -198,9 +198,7 @@ public class Screening {
         return this.aScreeningRoom;
     }
 
-    public static void removeScreening(Screening pScreening) {
-        screeningList.remove(pScreening);
-    }
+   
 
     // 2. Add toString() so ListView<Screening> renders readable text
     @Override

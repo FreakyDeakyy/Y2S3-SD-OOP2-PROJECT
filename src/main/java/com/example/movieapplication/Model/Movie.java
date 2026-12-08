@@ -1,8 +1,5 @@
 package com.example.movieapplication.Model;
 
-import javafx.collections.ObservableList;
-
-import java.util.LinkedList;
 import java.util.List;
 
 /**

@@ -5,7 +5,9 @@ import java.util.LinkedList;
 import java.util.List;
 
 import com.example.movieapplication.Model.Movie;
+import com.example.movieapplication.Model.MovieRepository;
 import com.example.movieapplication.Model.Screening;
+import com.example.movieapplication.Model.ScreeningRepository;
 import com.example.movieapplication.Model.TestingHelper;
 
 import javafx.event.ActionEvent;
@@ -134,8 +136,8 @@ public class MainPageViewController {
 
     private void loadMoviesByEarliestScreening() {
         movieList.clear();
-        for (Screening screening : Screening.getSortedScreenings()) {
-            for (Movie movie : Movie.getMovieList()) {
+        for (Screening screening : ScreeningRepository.getInstance().getSortedScreenings()) {
+            for (Movie movie : MovieRepository.getInstance().getMovieList()) {
                 if (movie.getMovieID() == screening.getMovieID() && !movieList.contains(movie)) {
                     movieList.add(movie);
                     break;

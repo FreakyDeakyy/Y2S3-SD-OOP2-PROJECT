@@ -33,6 +33,21 @@ public class ScreeningRepository {
         screeningList.add(pScreening);
     }
 
+    public void replaceScreeningsForMovie(int pMovieID, List<Screening> pScreenings) {
+        for (Screening screening : pScreenings) {
+            if (screening == null || screening.getMovieID() != pMovieID) {
+                throw new IllegalArgumentException("All screenings must belong to the specified movie");
+            }
+        }
+
+        screeningList.removeIf(screening -> screening.getMovieID() == pMovieID);
+        for (Screening screening : pScreenings) {
+            if (!screeningList.contains(screening)) {
+                screeningList.add(screening);
+            }
+        }
+    }
+
     public List<Screening> getScreeningsForMovie(int pMovieID) {
         List<Screening> screenings = new LinkedList<>();
         for (Screening screening : screeningList) {

@@ -5,6 +5,7 @@ import java.time.LocalTime;
 
 import com.example.movieapplication.Model.Movie;
 import com.example.movieapplication.Model.Screening;
+import com.example.movieapplication.Model.ScreeningRepository;
 import com.example.movieapplication.Model.ScreeningRoom;
 
 import javafx.event.ActionEvent;
@@ -117,15 +118,11 @@ public class EditShowtimeViewController {
             currentScreening.setUpdatedDate(formattedDate);
             currentScreening.setScreeningRoom(selectedRoom);
         } else if (currentMovie != null) {
-            // ADD MODE: Screening constructor automatically adds itself to Screening.screeningList
-            // Adjust BigDecimal.valueOf(12.50) if you have a price input field
-            Screening newScreening = new Screening(
-                    currentMovie.getMovieID(),
-                    formattedDate,
-                    formattedTime,
-                    BigDecimal.valueOf(12.50)
-            );
+            // ADD MODE: register the new screening in the shared repository.
+            Screening newScreening = new Screening(currentMovie.getMovieID(), formattedDate, formattedTime,
+                    BigDecimal.valueOf(12.50));
             newScreening.setScreeningRoom(selectedRoom);
+            ScreeningRepository.getInstance().addScreeningToList(newScreening);
         } else {
             showErrorAlert("No Movie Selected", "Please save the movie before adding showtimes.");
             return;
