@@ -111,8 +111,8 @@ public class MainPageViewController {
 
     private int currentMovieIndex = 0;
 
-    private boolean isManagerLoggedIn = true; // Track if a manager is
-                                              // logged
+    private boolean isManagerLoggedIn = false; // Track if a manager is
+                                               // logged
     // in
 
     private boolean isCustomerLoggedIn = false; // Track if a customer is
@@ -208,10 +208,12 @@ public class MainPageViewController {
             leftMovieEditButton.setVisible(true);
             middleMovieEditButton.setVisible(true);
             rightMovieEditButton.setVisible(true);
+            deleteMovieButton.setVisible(true);
         } else if (isCustomerLoggedIn) {
             loginSignupButton.setVisible(false);
             signOutButton.setVisible(true);
             createNewMovieButton.setVisible(false);
+            deleteMovieButton.setVisible(false);
         } else {
             loginSignupButton.setVisible(true);
             signOutButton.setVisible(false);
@@ -219,6 +221,7 @@ public class MainPageViewController {
             leftMovieEditButton.setVisible(false);
             middleMovieEditButton.setVisible(false);
             rightMovieEditButton.setVisible(false);
+            deleteMovieButton.setVisible(false);
         }
     }
 
@@ -248,6 +251,7 @@ public class MainPageViewController {
         isCustomerLoggedIn = false;
         showAppropriateButtons();
     }
+
     @FXML
     public void onCreateNewMovieButtonClick(ActionEvent event) {
         try {
@@ -399,7 +403,6 @@ public class MainPageViewController {
             System.err.println("Error loading EditView.fxml: " + e.getMessage());
         }
     }
-
 
     @FXML
     public void onLeftMovieArrowButtonClick(ActionEvent event) {
