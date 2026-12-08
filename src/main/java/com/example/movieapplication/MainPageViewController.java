@@ -435,7 +435,7 @@ public class MainPageViewController {
             loginViewController.setMainStage((Stage) loginSignupButton.getScene().getWindow());
 
             Stage stage = new Stage();
-            stage.setTitle("Login!");
+            stage.setTitle("Login");
             stage.setScene(new Scene(root));
             stage.show();
         } catch (IOException e) {
