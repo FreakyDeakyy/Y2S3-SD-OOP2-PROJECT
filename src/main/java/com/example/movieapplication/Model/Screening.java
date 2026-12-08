@@ -2,11 +2,7 @@ package com.example.movieapplication.Model;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.Comparator;
-import java.util.LinkedList;
-import java.util.List;
 
 /**
  * Represents a screening in the movie application
@@ -15,10 +11,6 @@ import java.util.List;
  */
 public class Screening {
 
-    /**
-     * The total number of screenings created
-     */
-    private static int totalScreenings = 0;
     /**
      * The unique ID of the screening
      */
@@ -48,11 +40,6 @@ public class Screening {
     private ScreeningRoom aScreeningRoom;
 
     /**
-     * A list of all screenings created
-     */
-    private final static List<Screening> screeningList = new LinkedList<>();
-
-    /**
      * Constructs a new Screening instance with the specified movie ID, date,
      * time, and price
      *
@@ -68,67 +55,6 @@ public class Screening {
         this.setTime(pTime);
         this.setPrice(pPrice);
         this.setScreeningID();
-        this.addToScreeningList();
-    }
-
-    /**
-     * Adds this screening to the list of screenings
-     */
-    private void addToScreeningList() {
-        screeningList.add(this);
-    }
-
-    /**
-     * Removes screenings that are in the past from the list of screenings
-     */
-    private static void removeOldScreening() {
-        LocalDateTime currentDateTime = LocalDateTime.now();
-        screeningList.removeIf(screening -> screening.getDate().isBefore(currentDateTime.toLocalDate())
-                || (screening.getDate().isEqual(currentDateTime.toLocalDate())
-                        && screening.getTime().isBefore(currentDateTime.toLocalTime())));
-    }
-
-    /**
-     * Sorts the list of screenings by the earliest screening date and time for
-     * each movie, and then by the screening date and time within each movie
-     */
-    private static void sortMoviesByEarliestScreening() {
-        screeningList.sort(
-                Comparator.comparing((Screening screening) -> getEarliestScreeningDateTime(screening.getMovieID()))
-                        .thenComparing(screening -> LocalDateTime.of(screening.getDate(), screening.getTime())));
-    }
-
-    /**
-     * Gets the earliest screening date and time for a given movie ID
-     *
-     * @param pMovieID the ID of the movie
-     * @return the earliest screening date and time, or null if no screenings
-     * exist for the movie
-     */
-    private static LocalDateTime getEarliestScreeningDateTime(int pMovieID) {
-        LocalDateTime earliestDateTime = null;
-        for (Screening screening : screeningList) {
-            if (screening.getMovieID() == pMovieID) {
-                LocalDateTime dateTime = LocalDateTime.of(screening.getDate(), screening.getTime());
-                if (earliestDateTime == null || dateTime.isBefore(earliestDateTime)) {
-                    earliestDateTime = dateTime;
-                }
-            }
-        }
-        return earliestDateTime;
-    }
-
-    /**
-     * Returns a sorted list of screenings, removing old screenings and sorting
-     * by the earliest screening date and time for each movie
-     *
-     * @return a list of sorted screenings
-     */
-    public static List<Screening> getSortedScreenings() {
-        removeOldScreening();
-        sortMoviesByEarliestScreening();
-        List<Screening> duplicatedScreeningList = new LinkedList<>(screeningList);
-        return duplicatedScreeningList;
     }
 
     /**
@@ -136,8 +62,7 @@ public class Screening {
      * number of screenings, and assigns the new ID to the screening instance
      */
     private void setScreeningID() {
-
-        this.aScreeningID = ++totalScreenings;
+        this.aScreeningID = ScreeningRepository.getInstance().nextScreeningID();
     }
 
     /**
@@ -253,35 +178,6 @@ public class Screening {
      */
     public BigDecimal getPrice() {
         return this.aPrice;
-    }
-
-    /**
-     * gets the total number of screenings created
-     * 
-     * @return int
-     */
-    public int getTotalScreenings() {
-        return totalScreenings;
-    }
-
-    /**
-     * Returns a list of screenings for a specific movie ID, sorted by date and
-     * time
-     *
-     * @param pMovieID the ID of the movie
-     * @return a list of screenings for the specified movie ID
-     */
-    public static List<Screening> getScreeningsForMovie(int pMovieID) {
-        List<Screening> screenings = new LinkedList<>();
-
-        for (Screening screening : screeningList) {
-            if (screening.getMovieID() == pMovieID) {
-                screenings.add(screening);
-            }
-        }
-
-        screenings.sort(Comparator.comparing(screening -> LocalDateTime.of(screening.getDate(), screening.getTime())));
-        return screenings;
     }
 
     /**
