@@ -111,8 +111,8 @@ public class MainPageViewController {
 
     private int currentMovieIndex = 0;
 
-    private boolean isManagerLoggedIn = true; // Track if a manager is
-                                              // logged
+    private boolean isManagerLoggedIn = false; // Track if a manager is
+                                               // logged
     // in
 
     private boolean isCustomerLoggedIn = false; // Track if a customer is
@@ -208,6 +208,7 @@ public class MainPageViewController {
             leftMovieEditButton.setVisible(true);
             middleMovieEditButton.setVisible(true);
             rightMovieEditButton.setVisible(true);
+
         } else if (isCustomerLoggedIn) {
             loginSignupButton.setVisible(false);
             signOutButton.setVisible(true);

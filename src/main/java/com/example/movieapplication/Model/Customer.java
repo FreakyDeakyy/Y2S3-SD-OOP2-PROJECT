@@ -28,6 +28,10 @@ public class Customer extends AbstractUser {
         super(pEmail, pFirstName, pLastName, pPassword);
     }
 
+    /**
+     * @param pEmail
+     * @return boolean
+     */
     public static boolean isEmailAlreadyRegistered(String pEmail) {
         for (Customer customer : customerList) {
             if (customer.getEmail().equalsIgnoreCase(pEmail)) {
@@ -37,10 +41,23 @@ public class Customer extends AbstractUser {
         return false;
     }
 
+    /**
+     * Returns the list of all customers created during the one instance of the
+     * application.
+     * 
+     * @return List<Customer>
+     */
     public static List<Customer> getCustomerList() {
         return customerList;
     }
 
+    /**
+     * takes a newly constructed customer and adds it to the list of customers,
+     * increments the total number of customers, and prints out a message
+     * indicating that a new customer has been added.
+     * 
+     * @param customer
+     */
     public static void addCustomer(Customer customer) {
         customerList.add(customer);
         totalCustomers++;
