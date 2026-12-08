@@ -77,8 +77,11 @@ public class LoginViewController {
         return null;
     }
 
-    // Update switchMainStage to accept the booleans and pass them to MainPageViewController:
+    // Update switchMainStage to accept the booleans and pass them to
+    // MainPageViewController:
     private void switchMainStage(boolean isManager, boolean isCustomer) throws IOException {
+        // TODO: Switch back to main page with the original view window, not a
+        // new one.
         FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("MainPageView.fxml"));
         Parent root = fxmlLoader.load();
 
@@ -97,7 +100,6 @@ public class LoginViewController {
             loginStage.show();
         }
     }
-
 
     @FXML
     public void onSignUpButtonClick() throws IOException {
