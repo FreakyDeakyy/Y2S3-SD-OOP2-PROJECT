@@ -39,5 +39,5 @@
          <Font size="17.0" />
       </font>
    </Button>
-   <DatePicker layoutX="61.0" layoutY="85.0" prefHeight="29.0" prefWidth="237.0" styleClass="date-picker-control" />
+   <DatePicker fx:id="showTimeDatePicker" layoutX="61.0" layoutY="85.0" prefHeight="29.0" prefWidth="237.0" styleClass="date-picker-control" />
 </AnchorPane>
