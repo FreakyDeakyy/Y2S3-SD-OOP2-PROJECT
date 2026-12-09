@@ -4,6 +4,8 @@ import java.io.IOException;
 
 import com.example.movieapplication.Model.Customer;
 import com.example.movieapplication.Model.Manager;
+import com.example.movieapplication.Model.MovieRepository;
+import com.example.movieapplication.Model.ScreeningRepository;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -17,9 +19,9 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 /**
- * Controller for the Login view in the movie application.
- * Handles user authentication for both managers and customers, navigation to the
- * sign-up screen, and transitioning back to the main catalog view with the
+ * Controller for the Login view in the movie application. Handles user
+ * authentication for both managers and customers, navigation to the sign-up
+ * screen, and transitioning back to the main catalog view with the
  * authenticated user's role.
  *
  * @author Nathan Cliche
@@ -34,19 +36,31 @@ public class LoginViewController {
     @FXML
     private PasswordField passwordTextField;
 
-    /** Hardcoded test {@link Manager} account for demonstration and authentication. */
+    /**
+     * Hardcoded test {@link Manager} account for demonstration and
+     * authentication.
+     */
     private final Manager testManager = new Manager("manager@movie.com", "Jane", "Doe", "admin123", 1);
 
-    /** Hardcoded test {@link Customer} account for demonstration and authentication. */
+    /**
+     * Hardcoded test {@link Customer} account for demonstration and
+     * authentication.
+     */
     private final Customer testCustomer = new Customer("customer@movie.com", "John", "Doe", "user123");
 
-    /** Reference to the primary application {@link Stage} hosting the main page view. */
+    /**
+     * Reference to the primary application {@link Stage} hosting the main page
+     * view.
+     */
     private Stage mainStage;
 
+    /** Main page that owns the repositories used before login. */
+    private MainPageViewController mainPageController;
+
     /**
-     * Sets the reference to the primary application {@link Stage} so it can be updated
-     * upon successful login. Should be called by the main page controller when opening
-     * the login window.
+     * Sets the reference to the primary application {@link Stage} so it can be
+     * updated upon successful login. Should be called by the main page
+     * controller when opening the login window.
      *
      * @param mainStage The main application {@link Stage}.
      */
@@ -54,11 +68,17 @@ public class LoginViewController {
         this.mainStage = mainStage;
     }
 
+    public void setMainPageController(MainPageViewController mainPageController) {
+        this.mainPageController = mainPageController;
+    }
+
     /**
-     * Validates the entered credentials and authenticates the user as either a manager
-     * or a customer. Displays an error alert if fields are empty or credentials do not match.
+     * Validates the entered credentials and authenticates the user as either a
+     * manager or a customer. Displays an error alert if fields are empty or
+     * credentials do not match.
      *
-     * @throws IOException If {@code MainPageView.fxml} cannot be loaded upon successful login.
+     * @throws IOException If {@code MainPageView.fxml} cannot be loaded upon
+     * successful login.
      */
     @FXML
     public void onSignInButtonClick() throws IOException {
@@ -87,12 +107,14 @@ public class LoginViewController {
     }
 
     /**
-     * Searches for a {@link Customer} matching the provided email and password, checking
-     * both the default test customer and all customers registered via the sign-up view.
+     * Searches for a {@link Customer} matching the provided email and password,
+     * checking both the default test customer and all customers registered via
+     * the sign-up view.
      *
-     * @param email    The email address to match (case-insensitive).
+     * @param email The email address to match (case-insensitive).
      * @param password The exact password to match.
-     * @return The matching {@link Customer} instance, or {@code null} if no match is found.
+     * @return The matching {@link Customer} instance, or {@code null} if no
+     * match is found.
      */
     private Customer findMatchingCustomer(String email, String password) {
         // Check default test customer
@@ -111,11 +133,11 @@ public class LoginViewController {
     }
 
     /**
-     * Loads {@code MainPageView.fxml}, passes the authenticated user's role flags to
-     * {@link MainPageViewController}, updates the main application stage, and closes
-     * the login window.
+     * Loads {@code MainPageView.fxml}, passes the authenticated user's role
+     * flags to {@link MainPageViewController}, updates the main application
+     * stage, and closes the login window.
      *
-     * @param isManager  {@code true} if the authenticated user is a manager.
+     * @param isManager {@code true} if the authenticated user is a manager.
      * @param isCustomer {@code true} if the authenticated user is a customer.
      * @throws IOException If {@code MainPageView.fxml} cannot be loaded.
      */
@@ -123,8 +145,13 @@ public class LoginViewController {
         FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("MainPageView.fxml"));
         Parent root = fxmlLoader.load();
 
-        // Tell the new MainPageViewController who logged in!
+        // Transfer application state before setting the authenticated role.
         MainPageViewController mainController = fxmlLoader.getController();
+        if (mainPageController != null) {
+            MovieRepository movieRepository = mainPageController.getMovieRepository();
+            ScreeningRepository screeningRepository = mainPageController.getScreeningRepository();
+            mainController.setRepositories(movieRepository, screeningRepository);
+        }
         mainController.setCustomerType(isManager, isCustomer);
 
         Stage loginStage = (Stage) emailTextField.getScene().getWindow();
@@ -140,8 +167,8 @@ public class LoginViewController {
     }
 
     /**
-     * Navigates from the login view to the user registration screen ({@code SignUpView.fxml})
-     * within the current stage.
+     * Navigates from the login view to the user registration screen
+     * ({@code SignUpView.fxml}) within the current stage.
      *
      * @throws IOException If {@code SignUpView.fxml} cannot be loaded.
      */
@@ -156,7 +183,8 @@ public class LoginViewController {
     }
 
     /**
-     * Closes the login window without authenticating and returns to the previous view.
+     * Closes the login window without authenticating and returns to the
+     * previous view.
      *
      * @param actionEvent The event triggered by clicking the Back button.
      */
@@ -170,8 +198,9 @@ public class LoginViewController {
     /**
      * Displays a blocking error dialog with the specified title and message.
      *
-     * @param title   The title text shown in the alert window header bar.
-     * @param content The descriptive error message displayed inside the alert body.
+     * @param title The title text shown in the alert window header bar.
+     * @param content The descriptive error message displayed inside the alert
+     * body.
      */
     private void showErrorAlert(String title, String content) {
         Alert alert = new Alert(Alert.AlertType.ERROR);

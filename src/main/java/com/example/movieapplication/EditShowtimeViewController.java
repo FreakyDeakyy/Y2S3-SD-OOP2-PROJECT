@@ -36,7 +36,10 @@ public class EditShowtimeViewController {
     @FXML
     private TextField minuteTextField;
 
-    /** Header text element displaying the current action (e.g., "Add Showtime" or "Edit Showtime"). */
+    /**
+     * Header text element displaying the current action (e.g., "Add Showtime"
+     * or "Edit Showtime").
+     */
     @FXML
     private Text editShowtimeText;
 
@@ -48,35 +51,48 @@ public class EditShowtimeViewController {
     @FXML
     private DatePicker showTimeDatePicker;
 
-    /** The {@link Movie} associated with the screening being added or edited. */
+    /**
+     * The {@link Movie} associated with the screening being added or edited.
+     */
     private Movie currentMovie;
 
-    /** The {@link Screening} being modified, or {@code null} if creating a new showtime. */
+    /**
+     * The {@link Screening} being modified, or {@code null} if creating a new
+     * showtime.
+     */
     private Screening currentScreening;
 
-    /** The {@link ScreeningRoom} currently selected from {@link #showRoomMenuButton}. */
+    /**
+     * The {@link ScreeningRoom} currently selected from
+     * {@link #showRoomMenuButton}.
+     */
     private ScreeningRoom selectedRoom;
+    private ScreeningRepository screeningRepository;
 
     /**
      * Sets the header text displayed at the top of the showtime modal.
      *
-     * @param text The title or header text to display (e.g., "Add Showtime" or "Edit Showtime").
+     * @param text The title or header text to display (e.g., "Add Showtime" or
+     * "Edit Showtime").
      */
     public void setCustomText(String text) {
         editShowtimeText.setText(text);
     }
 
     /**
-     * Populates the controller with the target screening and parent movie context.
-     * Should be called from {@link EditViewController} immediately after loading the FXML.
-     * If {@code pScreening} is non-null, pre-fills the time, date, and room fields for editing.
+     * Populates the controller with the target screening and parent movie
+     * context. Should be called from {@link EditViewController} immediately
+     * after loading the FXML. If {@code pScreening} is non-null, pre-fills the
+     * time, date, and room fields for editing.
      *
-     * @param pScreening The {@link Screening} to edit, or {@code null} when adding a new showtime.
-     * @param pMovie     The parent {@link Movie} associated with this showtime.
+     * @param pScreening The {@link Screening} to edit, or {@code null} when
+     * adding a new showtime.
+     * @param pMovie The parent {@link Movie} associated with this showtime.
      */
-    public void setScreening(Screening pScreening, Movie pMovie) {
+    public void setScreening(Screening pScreening, Movie pMovie, ScreeningRepository pScreeningRepository) {
         this.currentScreening = pScreening;
         this.currentMovie = pMovie;
+        this.screeningRepository = pScreeningRepository;
 
         if (currentScreening != null) {
             LocalTime time = currentScreening.getTime();
@@ -97,9 +113,10 @@ public class EditShowtimeViewController {
     }
 
     /**
-     * Initializes the controller after its root element has been completely processed.
-     * Populates {@link #showRoomMenuButton} with 10 default screening rooms ("Room 01" through "Room 10"),
-     * each configured with a capacity of 100 seats.
+     * Initializes the controller after its root element has been completely
+     * processed. Populates {@link #showRoomMenuButton} with 10 default
+     * screening rooms ("Room 01" through "Room 10"), each configured with a
+     * capacity of 100 seats.
      */
     @FXML
     public void initialize() {
@@ -107,7 +124,9 @@ public class EditShowtimeViewController {
 
         for (int i = 1; i <= 10; i++) {
             String roomName = String.format("Room %02d", i);
-            ScreeningRoom room = new ScreeningRoom(roomName, 100); // Default capacity 100
+            ScreeningRoom room = new ScreeningRoom(roomName, 100); // Default
+                                                                   // capacity
+                                                                   // 100
             MenuItem item = new MenuItem(roomName);
 
             item.setOnAction(_ -> {
@@ -120,10 +139,11 @@ public class EditShowtimeViewController {
     }
 
     /**
-     * Validates user input for time, date, and room selection, then saves the showtime.
-     * Updates {@link #currentScreening} in-place when in edit mode, or registers a new
-     * {@link Screening} (with a default ticket price of $12.50) in {@link ScreeningRepository}
-     * when in add mode, before closing the modal window.
+     * Validates user input for time, date, and room selection, then saves the
+     * showtime. Updates {@link #currentScreening} in-place when in edit mode,
+     * or registers a new {@link Screening} (with a default ticket price of
+     * $12.50) in {@link ScreeningRepository} when in add mode, before closing
+     * the modal window.
      *
      * @param actionEvent The event triggered by clicking the Submit button.
      */
@@ -158,10 +178,9 @@ public class EditShowtimeViewController {
             currentScreening.setScreeningRoom(selectedRoom);
         } else if (currentMovie != null) {
             // ADD MODE: register the new screening in the shared repository.
-            Screening newScreening = new Screening(currentMovie.getMovieID(), formattedDate, formattedTime,
-                    BigDecimal.valueOf(12.50));
+            Screening newScreening = screeningRepository.createScreening(currentMovie.getMovieID(), formattedDate,
+                    formattedTime, BigDecimal.valueOf(12.50));
             newScreening.setScreeningRoom(selectedRoom);
-            ScreeningRepository.getInstance().addScreeningToList(newScreening);
         } else {
             showErrorAlert("No Movie Selected", "Please save the movie before adding showtimes.");
             return;
@@ -186,8 +205,9 @@ public class EditShowtimeViewController {
     /**
      * Displays a blocking error dialog with the specified title and message.
      *
-     * @param title   The title text shown in the alert window header bar.
-     * @param content The descriptive error message displayed inside the alert body.
+     * @param title The title text shown in the alert window header bar.
+     * @param content The descriptive error message displayed inside the alert
+     * body.
      */
     private void showErrorAlert(String title, String content) {
         Alert alert = new Alert(Alert.AlertType.ERROR);

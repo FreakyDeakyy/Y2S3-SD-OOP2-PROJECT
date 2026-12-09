@@ -3,6 +3,8 @@ package com.example.movieapplication.Model;
 /**
  * Represents an abstract user in the movie application. Provides shared fields,
  * validation, and default implementations for user attributes.
+ * 
+ * @author 
  */
 public abstract class AbstractUser implements User {
 

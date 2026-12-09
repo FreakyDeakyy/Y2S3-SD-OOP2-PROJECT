@@ -94,17 +94,4 @@ public class ScreeningRoom {
     public int getScreeningRoomCapacity() {
         return this.aScreeningRoomCapacity;
     }
-
-    /**
-     * Returns a string representation of the ScreeningRoom object, including
-     * its ID, name, and capacity
-     * 
-     * @return String
-     */
-    @Override
-    public String toString() {
-        return "Room ID: " + getScreeningRoomID() + ", Room Name: " + getScreeningRoomName() + ", Room Capacity: "
-                + getScreeningRoomCapacity();
-    }
-
 }

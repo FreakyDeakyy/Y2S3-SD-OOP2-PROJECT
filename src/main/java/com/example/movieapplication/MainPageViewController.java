@@ -3,7 +3,6 @@ package com.example.movieapplication;
 import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Objects;
 
 import com.example.movieapplication.Model.Movie;
 import com.example.movieapplication.Model.MovieRepository;
@@ -25,10 +24,11 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
- * Controller for the main page view in the movie application.
- * Displays a three-card carousel of movies ordered by their earliest upcoming screening,
- * manages role-based UI controls for guests, customers, and managers, and coordinates
- * navigation to ticket purchasing, authentication, and movie management modals.
+ * Controller for the main page view in the movie application. Displays a
+ * three-card carousel of movies ordered by their earliest upcoming screening,
+ * manages role-based UI controls for guests, customers, and managers, and
+ * coordinates navigation to ticket purchasing, authentication, and movie
+ * management modals.
  *
  * @author Owen Huxter
  */
@@ -130,27 +130,19 @@ public class MainPageViewController {
     /** Manager-only button to open the movie deletion modal. */
     @FXML
     private Button deleteMovieButton;
-
-    /** Button used to cancel or close the current action. */
-    @FXML
-    private Button cancelButton;
-
-    /** Secondary FXML label reference for the right movie card's genre. */
-    @FXML
-    private Label rightGenereLabel;
-
-    /** Secondary FXML label reference for the center movie card's genre. */
-    @FXML
-    private Label middleGenereLabel;
-
-    /** Secondary FXML label reference for the left movie card's genre. */
-    @FXML
-    private Label leftGenereLabel;
-
-    /** Ordered list of {@link Movie} objects currently displayed in the carousel. */
+    
+    /**
+     * Ordered list of {@link Movie} objects currently displayed in the
+     * carousel.
+     */
     private final List<Movie> movieList = new LinkedList<>();
+    private MovieRepository movieRepository = new MovieRepository();
+    private ScreeningRepository screeningRepository = new ScreeningRepository();
 
-    /** Index in {@link #movieList} corresponding to the leftmost visible movie card. */
+    /**
+     * Index in {@link #movieList} corresponding to the leftmost visible movie
+     * card.
+     */
     private int currentMovieIndex = 0;
 
     /** Flag tracking whether a manager is currently logged in. */
@@ -159,19 +151,23 @@ public class MainPageViewController {
     /** Flag tracking whether a customer is currently logged in. */
     private boolean isCustomerLoggedIn = false;
 
-    /** Static guard ensuring {@link TestingHelper#testAll()} runs only on initial page load. */
+    /**
+     * Static guard ensuring {@link TestingHelper#testAll()} runs only on
+     * initial page load.
+     */
     private static boolean mainPageOpened = false;
 
     /**
-     * Initializes the controller after its root element has been completely processed.
-     * Populates initial test data on first launch, loads movies ordered by their earliest
-     * screening, configures role-based button visibility, and renders the movie carousel.
+     * Initializes the controller after its root element has been completely
+     * processed. Populates initial test data on first launch, loads movies
+     * ordered by their earliest screening, configures role-based button
+     * visibility, and renders the movie carousel.
      */
     @FXML
     public void initialize() {
         if (!mainPageOpened) {
             mainPageOpened = true;
-            TestingHelper.testAll();
+            TestingHelper.testAll(movieRepository, screeningRepository);
         }
         loadMoviesByEarliestScreening();
         showAppropriateButtons();
@@ -179,24 +175,31 @@ public class MainPageViewController {
     }
 
     /**
-     * Clears and repopulates {@link #movieList} with unique movies ordered chronologically
-     * by their earliest scheduled {@link Screening} in {@link ScreeningRepository}.
+     * Clears and repopulates {@link #movieList} with unique movies ordered
+     * chronologically by their earliest scheduled {@link Screening} in
+     * {@link ScreeningRepository}.
      */
     private void loadMoviesByEarliestScreening() {
         movieList.clear();
-        for (Screening screening : ScreeningRepository.getInstance().getSortedScreenings()) {
-            for (Movie movie : MovieRepository.getInstance().getMovieList()) {
+        for (Screening screening : screeningRepository.getSortedScreenings()) {
+            for (Movie movie : movieRepository.getMovieList()) {
                 if (movie.getMovieID() == screening.getMovieID() && !movieList.contains(movie)) {
                     movieList.add(movie);
                     break;
                 }
             }
         }
+
+        int maximumIndex = Math.max(0, movieList.size() - 3);
+        if (currentMovieIndex > maximumIndex) {
+            currentMovieIndex = maximumIndex;
+        }
     }
 
     /**
-     * Opens the Delete Movie modal window ({@code DeleteMovieView.fxml}) and passes a reference
-     * to this controller so the movie catalog can be refreshed afterward.
+     * Opens the Delete Movie modal window ({@code DeleteMovieView.fxml}) and
+     * passes a reference to this controller so the movie catalog can be
+     * refreshed afterward.
      *
      * @param event The event triggered by clicking the Delete Movie button.
      */
@@ -219,10 +222,12 @@ public class MainPageViewController {
     }
 
     /**
-     * Handles mouse clicks on any of the three visible movie cards, resolves the corresponding
-     * {@link Movie} from {@link #movieList}, and opens the ticket purchasing window.
+     * Handles mouse clicks on any of the three visible movie cards, resolves
+     * the corresponding {@link Movie} from {@link #movieList}, and opens the
+     * ticket purchasing window.
      *
-     * @param event The {@link MouseEvent} triggered by clicking a movie card {@link VBox}.
+     * @param event The {@link MouseEvent} triggered by clicking a movie card
+     * {@link VBox}.
      */
     @FXML
     public void onMovieCardClick(MouseEvent event) {
@@ -244,8 +249,8 @@ public class MainPageViewController {
     }
 
     /**
-     * Loads and displays the ticket purchasing modal ({@code TicketBuyView.fxml})
-     * initialized with the selected {@link Movie}.
+     * Loads and displays the ticket purchasing modal
+     * ({@code TicketBuyView.fxml}) initialized with the selected {@link Movie}.
      *
      * @param movie The {@link Movie} for which tickets are being purchased.
      */
@@ -256,8 +261,8 @@ public class MainPageViewController {
             Parent root = loader.load();
 
             TicketBuyController ticketBuyController = loader.getController();
-            ticketBuyController.setMovie(movie);
             ticketBuyController.setMainPageController(this);
+            ticketBuyController.setMovie(movie);
 
             Stage stage = new Stage();
             stage.setTitle("Buy Ticket");
@@ -269,8 +274,9 @@ public class MainPageViewController {
     }
 
     /**
-     * Updates the visibility of navigation and administrative action buttons based on
-     * whether a manager, customer, or unauthenticated guest is currently active.
+     * Updates the visibility of navigation and administrative action buttons
+     * based on whether a manager, customer, or unauthenticated guest is
+     * currently active.
      */
     private void showAppropriateButtons() {
         if (isManagerLoggedIn) {
@@ -301,8 +307,9 @@ public class MainPageViewController {
     }
 
     /**
-     * Enables or disables the left and right carousel navigation arrows depending on
-     * whether there are additional movies available before or after the visible window.
+     * Enables or disables the left and right carousel navigation arrows
+     * depending on whether there are additional movies available before or
+     * after the visible window.
      */
     private void changeArrowButtonVisibility() {
         if (currentMovieIndex == 0) {
@@ -319,9 +326,10 @@ public class MainPageViewController {
     }
 
     /**
-     * Sets the active user's role flags and refreshes the UI buttons accordingly.
+     * Sets the active user's role flags and refreshes the UI buttons
+     * accordingly.
      *
-     * @param isManager  {@code true} if the active user is a manager.
+     * @param isManager {@code true} if the active user is a manager.
      * @param isCustomer {@code true} if the active user is a customer.
      */
     public void setCustomerType(boolean isManager, boolean isCustomer) {
@@ -331,8 +339,8 @@ public class MainPageViewController {
     }
 
     /**
-     * Logs out the current user by resetting role flags to guest state and updating
-     * button visibility.
+     * Logs out the current user by resetting role flags to guest state and
+     * updating button visibility.
      *
      */
     @FXML
@@ -343,7 +351,8 @@ public class MainPageViewController {
     }
 
     /**
-     * Opens the movie creation modal ({@code EditView.fxml}) in "Create Movie" mode.
+     * Opens the movie creation modal ({@code EditView.fxml}) in "Create Movie"
+     * mode.
      *
      */
     @FXML
@@ -366,8 +375,9 @@ public class MainPageViewController {
     }
 
     /**
-     * Populates all three movie cards (left, middle, and right) with posters, titles,
-     * earliest screening times, and genres when {@link #movieList} contains three or more movies.
+     * Populates all three movie cards (left, middle, and right) with posters,
+     * titles, earliest screening times, and genres when {@link #movieList}
+     * contains three or more movies.
      */
     private void movieListMoreThanTwo() {
         leftMovieImageView.setImage(loadImage(movieList.get(currentMovieIndex).getMoviePicturePath()));
@@ -378,9 +388,12 @@ public class MainPageViewController {
         middleMovieTitleLabel.setText(movieList.get(currentMovieIndex + 1).getTitle());
         rightMovieTitleLabel.setText(movieList.get(currentMovieIndex + 2).getTitle());
 
-        leftMovieShowtimeLabel.setText(movieList.get(currentMovieIndex).getChronologicallyFirstScreening());
-        middleMovieShowtimeLabel.setText(movieList.get(currentMovieIndex + 1).getChronologicallyFirstScreening());
-        rightMovieShowtimeLabel.setText(movieList.get(currentMovieIndex + 2).getChronologicallyFirstScreening());
+        leftMovieShowtimeLabel
+                .setText(movieList.get(currentMovieIndex).getChronologicallyFirstScreening(screeningRepository));
+        middleMovieShowtimeLabel
+                .setText(movieList.get(currentMovieIndex + 1).getChronologicallyFirstScreening(screeningRepository));
+        rightMovieShowtimeLabel
+                .setText(movieList.get(currentMovieIndex + 2).getChronologicallyFirstScreening(screeningRepository));
 
         leftGenreLabel.setText(movieList.get(currentMovieIndex).getGenre());
         middleGenreLabel.setText(movieList.get(currentMovieIndex + 1).getGenre());
@@ -388,19 +401,34 @@ public class MainPageViewController {
     }
 
     /**
-     * Reloads movies ordered by their earliest upcoming screening and refreshes the
-     * carousel display on the main page.
+     * Reloads movies ordered by their earliest upcoming screening and refreshes
+     * the carousel display on the main page.
      */
+    public MovieRepository getMovieRepository() {
+        return movieRepository;
+    }
+
+    public ScreeningRepository getScreeningRepository() {
+        return screeningRepository;
+    }
+
+    public void setRepositories(MovieRepository movieRepository, ScreeningRepository screeningRepository) {
+        this.movieRepository = movieRepository;
+        this.screeningRepository = screeningRepository;
+        refreshMovieList();
+    }
+
     public void refreshMovieList() {
         loadMoviesByEarliestScreening();
         displayMovieList();
     }
 
     /**
-     * Checks whether {@link #movieList} is empty and clears all poster images and labels
-     * across the three movie cards if no movies are available.
+     * Checks whether {@link #movieList} is empty and clears all poster images
+     * and labels across the three movie cards if no movies are available.
      *
-     * @return {@code true} if {@link #movieList} is empty; {@code false} otherwise.
+     * @return {@code true} if {@link #movieList} is empty; {@code false}
+     * otherwise.
      */
     private boolean listEmpty() {
         if (movieList.isEmpty()) {
@@ -426,8 +454,9 @@ public class MainPageViewController {
     }
 
     /**
-     * Updates the navigation arrow states and renders the visible movie cards based on
-     * the total number of movies currently in {@link #movieList} (0, 1, 2, or 3+).
+     * Updates the navigation arrow states and renders the visible movie cards
+     * based on the total number of movies currently in {@link #movieList} (0,
+     * 1, 2, or 3+).
      */
     private void displayMovieList() {
         changeArrowButtonVisibility();
@@ -437,33 +466,40 @@ public class MainPageViewController {
         if (movieList.size() >= 3) {
             movieListMoreThanTwo();
         } else if (movieList.size() == 2) {
-            rightGenereLabel.setText("");
+            leftGenreLabel.setText(movieList.get(currentMovieIndex).getGenre());
+            middleGenreLabel.setText(movieList.get(currentMovieIndex + 1).getGenre());
+            rightGenreLabel.setText("");
             leftMovieImageView.setImage(loadImage(movieList.get(currentMovieIndex).getMoviePicturePath()));
             middleMovieImageView.setImage(loadImage(movieList.get(currentMovieIndex + 1).getMoviePicturePath()));
             rightMovieImageView.setImage(null);
             leftMovieTitleLabel.setText(movieList.get(currentMovieIndex).getTitle());
             middleMovieTitleLabel.setText(movieList.get(currentMovieIndex + 1).getTitle());
             rightMovieTitleLabel.setText("");
-            leftMovieShowtimeLabel.setText(movieList.get(currentMovieIndex).getChronologicallyFirstScreening());
-            middleMovieShowtimeLabel.setText(movieList.get(currentMovieIndex + 1).getChronologicallyFirstScreening());
+            leftMovieShowtimeLabel
+                    .setText(movieList.get(currentMovieIndex).getChronologicallyFirstScreening(screeningRepository));
+            middleMovieShowtimeLabel.setText(
+                    movieList.get(currentMovieIndex + 1).getChronologicallyFirstScreening(screeningRepository));
             rightMovieShowtimeLabel.setText("");
         } else if (movieList.size() == 1) {
-            rightGenereLabel.setText("");
-            middleGenereLabel.setText("");
+            leftGenreLabel.setText(movieList.get(currentMovieIndex).getGenre());
+            middleGenreLabel.setText("");
+            rightGenreLabel.setText("");
             leftMovieImageView.setImage(loadImage(movieList.get(currentMovieIndex).getMoviePicturePath()));
             middleMovieImageView.setImage(null);
             rightMovieImageView.setImage(null);
             leftMovieTitleLabel.setText(movieList.get(currentMovieIndex).getTitle());
             middleMovieTitleLabel.setText("");
             rightMovieTitleLabel.setText("");
-            leftMovieShowtimeLabel.setText(movieList.get(currentMovieIndex).getChronologicallyFirstScreening());
+            leftMovieShowtimeLabel
+                    .setText(movieList.get(currentMovieIndex).getChronologicallyFirstScreening(screeningRepository));
             middleMovieShowtimeLabel.setText("");
             rightMovieShowtimeLabel.setText("");
         }
     }
 
     /**
-     * Advances the movie carousel one position to the right and updates the displayed cards.
+     * Advances the movie carousel one position to the right and updates the
+     * displayed cards.
      *
      */
     @FXML
@@ -473,10 +509,11 @@ public class MainPageViewController {
     }
 
     /**
-     * Identifies which movie card's Edit button was clicked and opens the edit modal
-     * for the corresponding {@link Movie}.
+     * Identifies which movie card's Edit button was clicked and opens the edit
+     * modal for the corresponding {@link Movie}.
      *
-     * @param event The event triggered by clicking one of the movie Edit buttons.
+     * @param event The event triggered by clicking one of the movie Edit
+     * buttons.
      */
     @FXML
     public void onMovieEditButtonClick(ActionEvent event) {
@@ -498,8 +535,9 @@ public class MainPageViewController {
     }
 
     /**
-     * Loads and displays the Edit Movie modal ({@code EditView.fxml}) pre-populated
-     * with the specified {@link Movie} and current user role context.
+     * Loads and displays the Edit Movie modal ({@code EditView.fxml})
+     * pre-populated with the specified {@link Movie} and current user role
+     * context.
      *
      * @param movie The {@link Movie} to edit.
      */
@@ -521,11 +559,12 @@ public class MainPageViewController {
     }
 
     /**
-     * Loads an {@link Image} from either an external URI ({@code file:}, {@code http:},
-     * {@code https:}) or an internal classpath resource path.
+     * Loads an {@link Image} from either an external URI ({@code file:},
+     * {@code http:}, {@code https:}) or an internal classpath resource path.
      *
      * @param path The URI string or classpath resource path to the image.
-     * @return The loaded {@link Image}, or {@code null} if the path is invalid or not found.
+     * @return The loaded {@link Image}, or {@code null} if the path is invalid
+     * or not found.
      */
     private Image loadImage(String path) {
         if (path == null || path.isBlank()) {
@@ -539,8 +578,8 @@ public class MainPageViewController {
     }
 
     /**
-     * Shifts the movie carousel one position to the left (if not already at the start)
-     * and updates the displayed cards.
+     * Shifts the movie carousel one position to the left (if not already at the
+     * start) and updates the displayed cards.
      *
      */
     @FXML
@@ -553,7 +592,8 @@ public class MainPageViewController {
     }
 
     /**
-     * Handles clicks on the Login/Sign-Up button by opening the authentication modal window.
+     * Handles clicks on the Login/Sign-Up button by opening the authentication
+     * modal window.
      */
     @FXML
     public void loginSignupButtonClick() {
@@ -562,8 +602,8 @@ public class MainPageViewController {
     }
 
     /**
-     * Loads and displays the Login modal ({@code LoginView.fxml}) and passes the primary
-     * application {@link Stage} to {@link LoginViewController}.
+     * Loads and displays the Login modal ({@code LoginView.fxml}) and passes
+     * the primary application {@link Stage} to {@link LoginViewController}.
      */
     @FXML
     private void openLoginWindow() {
@@ -573,6 +613,7 @@ public class MainPageViewController {
 
             LoginViewController loginViewController = loader.getController();
             loginViewController.setMainStage((Stage) loginSignupButton.getScene().getWindow());
+            loginViewController.setMainPageController(this);
 
             Stage stage = new Stage();
             stage.setTitle("Login");
@@ -584,10 +625,11 @@ public class MainPageViewController {
     }
 
     /**
-     * Returns a numeric status code representing the current user's authentication role.
+     * Returns a numeric status code representing the current user's
+     * authentication role.
      *
-     * @return {@code 1} if a manager is logged in, {@code 2} if a customer is logged in,
-     *         or {@code 0} if no user is logged in.
+     * @return {@code 1} if a manager is logged in, {@code 2} if a customer is
+     * logged in, or {@code 0} if no user is logged in.
      */
     public int getCustomerTypeStatus() {
         if (getIsManagerLoggedIn()) {
@@ -602,7 +644,8 @@ public class MainPageViewController {
     /**
      * Checks whether a manager is currently logged in.
      *
-     * @return {@code true} if a manager session is active; {@code false} otherwise.
+     * @return {@code true} if a manager session is active; {@code false}
+     * otherwise.
      */
     private boolean getIsManagerLoggedIn() {
         return isManagerLoggedIn;
@@ -611,7 +654,8 @@ public class MainPageViewController {
     /**
      * Checks whether a customer is currently logged in.
      *
-     * @return {@code true} if a customer session is active; {@code false} otherwise.
+     * @return {@code true} if a customer session is active; {@code false}
+     * otherwise.
      */
     private boolean getIsCustomerLoggedIn() {
         return isCustomerLoggedIn;

@@ -11,33 +11,34 @@ import java.math.BigDecimal;
  * @author Owen Huxter
  */
 public class TestingHelper {
-    private static void movieCreationTest() {
-        Movie movie1 = new Movie("Interstellar", "Sci-Fi", 148);
-        Movie movie2 = new Movie("The Lord of the Rings", "Action", 152);
-        Movie movie3 = new Movie("Oppenheimer", "Sci-Fi", 169);
-        Movie movie4 = new Movie("Project Hail Mary", "Sci-Fi", 136);
+
+    /**
+     * Creates and displays information about movies and screenings for testing
+     * purposes. This method creates several movies, sets their picture paths,
+     * and creates screenings for each movie with specified dates, times, and
+     * prices.
+     *
+     * @param pMovieRepository the MovieRepository instance to use for creating
+     * movies
+     * @param pScreeningRepository the ScreeningRepository instance to use for
+     * creating screenings
+     */
+    private static void movieCreationTest(MovieRepository pMovieRepository, ScreeningRepository pScreeningRepository) {
+        Movie movie1 = pMovieRepository.createMovie("Interstellar", "Sci-Fi", 148);
+        Movie movie2 = pMovieRepository.createMovie("The Lord of the Rings", "Action", 152);
+        Movie movie3 = pMovieRepository.createMovie("Oppenheimer", "Sci-Fi", 169);
+        Movie movie4 = pMovieRepository.createMovie("Project Hail Mary", "Sci-Fi", 136);
 
         movie1.setMoviePicturePath("/com/images/interstellar.jpg");
         movie2.setMoviePicturePath("/com/images/lotr.jpg");
         movie3.setMoviePicturePath("/com/images/oppenheimer.jpg");
         movie4.setMoviePicturePath("/com/images/phm.jpg");
 
-        MovieRepository.getInstance().addMovieToList(movie1);
-        MovieRepository.getInstance().addMovieToList(movie2);
-        MovieRepository.getInstance().addMovieToList(movie3);
-        MovieRepository.getInstance().addMovieToList(movie4);
-
-        Screening newScreening1 = new Screening(movie1.getMovieID(), "2026-12-08", "19:00", BigDecimal.valueOf(15.00));
-        Screening newScreening2 = new Screening(movie1.getMovieID(), "2026-12-08", "21:30", BigDecimal.valueOf(15.00));
-        Screening newScreening3 = new Screening(movie2.getMovieID(), "2026-12-08", "20:00", BigDecimal.valueOf(17.00));
-        Screening newScreening4 = new Screening(movie3.getMovieID(), "2026-12-08", "18:30", BigDecimal.valueOf(16.00));
-        Screening newScreening5 = new Screening(movie4.getMovieID(), "2026-12-08", "22:00", BigDecimal.valueOf(14.00));
-
-        ScreeningRepository.getInstance().addScreeningToList(newScreening1);
-        ScreeningRepository.getInstance().addScreeningToList(newScreening2);
-        ScreeningRepository.getInstance().addScreeningToList(newScreening3);
-        ScreeningRepository.getInstance().addScreeningToList(newScreening4);
-        ScreeningRepository.getInstance().addScreeningToList(newScreening5);
+        pScreeningRepository.createScreening(movie1.getMovieID(), "2026-12-09", "19:00", BigDecimal.valueOf(15.00));
+        pScreeningRepository.createScreening(movie1.getMovieID(), "2026-12-09", "21:30", BigDecimal.valueOf(15.00));
+        pScreeningRepository.createScreening(movie2.getMovieID(), "2026-12-09", "20:00", BigDecimal.valueOf(17.00));
+        pScreeningRepository.createScreening(movie3.getMovieID(), "2026-12-09", "18:30", BigDecimal.valueOf(16.00));
+        pScreeningRepository.createScreening(movie4.getMovieID(), "2026-12-09", "22:00", BigDecimal.valueOf(14.00));
 
         System.out.println("Movies created successfully.");
 
@@ -47,7 +48,7 @@ public class TestingHelper {
      * Runs all test methods to create and display information about movies,
      * screenings, tickets, screening rooms, users, and managers.
      */
-    public static void testAll() {
-        movieCreationTest();
+    public static void testAll(MovieRepository pMovieRepository, ScreeningRepository pScreeningRepository) {
+        movieCreationTest(pMovieRepository, pScreeningRepository);
     }
 }

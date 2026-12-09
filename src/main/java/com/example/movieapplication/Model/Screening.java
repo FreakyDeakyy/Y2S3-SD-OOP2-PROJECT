@@ -48,18 +48,18 @@ public class Screening {
      * @param pTime the time of the screening
      * @param pPrice the price of the screening
      */
-    public Screening(int pMovieID, String pDate, String pTime, BigDecimal pPrice) {
+    public Screening(int pMovieID, String pDate, String pTime, BigDecimal pPrice, int pScreeningID) {
 
         this.setMovieID(pMovieID);
         this.setDate(pDate);
         this.setTime(pTime);
         this.setPrice(pPrice);
-        this.setScreeningID();
+        this.setScreeningID(pScreeningID);
     }
 
     /**
-     * Copy constructor for creating a snapshot of an existing Screening
-     * without incrementing the repository ID counter.
+     * Copy constructor for creating a snapshot of an existing Screening without
+     * incrementing the repository ID counter.
      *
      * @param other The Screening instance to copy
      */
@@ -79,8 +79,11 @@ public class Screening {
      * Sets the ID for a single instace of screening, increments the total
      * number of screenings, and assigns the new ID to the screening instance
      */
-    private void setScreeningID() {
-        this.aScreeningID = ScreeningRepository.getInstance().nextScreeningID();
+    private void setScreeningID(int pScreeningID) {
+        if (pScreeningID <= 0) {
+            throw new IllegalArgumentException("Screening ID must be greater than 0");
+        }
+        this.aScreeningID = pScreeningID;
     }
 
     /**
@@ -215,14 +218,4 @@ public class Screening {
     public ScreeningRoom getScreeningRoom() {
         return this.aScreeningRoom;
     }
-
-   
-
-    // 2. Add toString() so ListView<Screening> renders readable text
-    @Override
-    public String toString() {
-        String roomInfo = (aScreeningRoom != null) ? " | " + aScreeningRoom.getScreeningRoomName() : "";
-        return aDate + " at " + aTime + roomInfo;
-    }
-
 }

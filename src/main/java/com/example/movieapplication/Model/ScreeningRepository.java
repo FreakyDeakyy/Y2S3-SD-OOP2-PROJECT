@@ -5,8 +5,12 @@ import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
 
+/**
+ * Represents a repository for managing screenings in the movie application
+ * 
+ * @author Owen Huxter
+ */
 public class ScreeningRepository {
-    private static ScreeningRepository screeningRepository = new ScreeningRepository();
 
     /**
      * The total number of screenings created
@@ -18,21 +22,66 @@ public class ScreeningRepository {
      */
     private final List<Screening> screeningList = new LinkedList<>();
 
-    private ScreeningRepository() {
-    }
-
-    public static ScreeningRepository getInstance() {
-        return screeningRepository;
-    }
-
-    int nextScreeningID() {
+    /**
+     * Returns the next screening ID by incrementing the total number of
+     * screenings
+     *
+     * @return the next screening ID
+     */
+    public int nextScreeningID() {
         return ++totalScreenings;
     }
 
+    /**
+     * Adds a screening to the list of screenings
+     *
+     * @param pScreening the screening to add
+     */
     public void addScreeningToList(Screening pScreening) {
         screeningList.add(pScreening);
     }
 
+    /**
+     * Creates a new screening with the specified movie ID, date, time, and
+     * price, adds it to the list of screenings, and returns the created
+     * screening.
+     *
+     * @param pMovieID the ID of the movie
+     * @param pDate the date of the screening
+     * @param pTime the time of the screening
+     * @param pPrice the price of the screening
+     * @return the created Screening instance
+     */
+    public Screening createScreening(int pMovieID, String pDate, String pTime, java.math.BigDecimal pPrice) {
+        Screening screening = new Screening(pMovieID, pDate, pTime, pPrice, nextScreeningID());
+        screeningList.add(screening);
+        return screening;
+    }
+
+    /**
+     * Replaces the screenings for a specific movie with a new list of
+     * screenings. Removes any existing screenings for the specified movie ID
+     * and adds the new screenings to the list.
+     *
+     * @param pMovieID the ID of the movie for which screenings are being
+     * replaced
+     * @param pScreenings the new list of screenings to replace existing
+     * screenings
+     */
+    public void removeScreeningsForMovie(int pMovieID) {
+        screeningList.removeIf(screening -> screening.getMovieID() == pMovieID);
+    }
+
+    /**
+     * Replaces the screenings for a specific movie with a new list of
+     * screenings. Removes any existing screenings for the specified movie ID
+     * and adds the new screenings to the list.
+     *
+     * @param pMovieID the ID of the movie for which screenings are being
+     * replaced
+     * @param pScreenings the new list of screenings to replace existing
+     * screenings
+     */
     public void replaceScreeningsForMovie(int pMovieID, List<Screening> pScreenings) {
         for (Screening screening : pScreenings) {
             if (screening == null || screening.getMovieID() != pMovieID) {
@@ -48,6 +97,15 @@ public class ScreeningRepository {
         }
     }
 
+    /**
+     * Returns a list of screenings for a specific movie, sorted by date and
+     * time.
+     *
+     * @param pMovieID the ID of the movie for which screenings are being
+     * retrieved
+     * @return a list of screenings for the specified movie, sorted by date and
+     * time
+     */
     public List<Screening> getScreeningsForMovie(int pMovieID) {
         List<Screening> screenings = new LinkedList<>();
         for (Screening screening : screeningList) {
@@ -105,10 +163,20 @@ public class ScreeningRepository {
      *
      * @return a list of sorted screenings
      */
+    public void clear() {
+        screeningList.clear();
+        totalScreenings = 0;
+    }
+
+    /**
+     * Returns a sorted list of screenings, removing old screenings and sorting
+     * by the earliest screening date and time for each movie
+     *
+     * @return a list of sorted screenings
+     */
     public List<Screening> getSortedScreenings() {
         removeOldScreening();
         sortMoviesByEarliestScreening();
-        List<Screening> duplicatedScreeningList = new LinkedList<>(screeningList);
-        return duplicatedScreeningList;
+        return new LinkedList<>(screeningList);
     }
 }

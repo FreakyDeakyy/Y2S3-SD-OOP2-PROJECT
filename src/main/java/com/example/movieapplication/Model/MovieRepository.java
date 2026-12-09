@@ -3,8 +3,14 @@ package com.example.movieapplication.Model;
 import java.util.LinkedList;
 import java.util.List;
 
+/**
+ * Represents a repository for managing movies in the movie application.
+ * Provides methods to add, retrieve, and remove movies, as well as track the
+ * total number of movies created.
+ * 
+ * @author Owen Huxter
+ */
 public class MovieRepository {
-    private static final MovieRepository movieRepository = new MovieRepository();
 
     /**
      * The total number of movies created
@@ -16,14 +22,7 @@ public class MovieRepository {
      */
     private final List<Movie> movieList = new LinkedList<>();
 
-    private MovieRepository() {
-    }
-
-    public static MovieRepository getInstance() {
-        return movieRepository;
-    }
-
-    int nextMovieID() {
+    public int nextMovieID() {
         return ++totalMovies;
     }
 
@@ -34,6 +33,22 @@ public class MovieRepository {
      */
     public void addMovieToList(Movie pMovie) {
         movieList.add(pMovie);
+    }
+
+    /**
+     * Creates a new movie with the specified title, genre, and duration, adds
+     * it to the list of movies, and returns the created movie.
+     *
+     * @param pTitle the title of the movie
+     * @param pGenre the genre of the movie
+     * @param pDuration the duration of the movie in minutes
+     * @return the created Movie instance
+     */
+
+    public Movie createMovie(String pTitle, String pGenre, float pDuration) {
+        Movie movie = new Movie(pTitle, pGenre, pDuration, nextMovieID());
+        movieList.add(movie);
+        return movie;
     }
 
     /**
@@ -80,5 +95,14 @@ public class MovieRepository {
      */
     public int getTotalMovies() {
         return totalMovies;
+    }
+
+    /**
+     * Clears the movie list and resets the total number of movies to zero.
+     * Allows tests to reset the class entirely
+     */
+    public void clear() {
+        movieList.clear();
+        totalMovies = 0;
     }
 }

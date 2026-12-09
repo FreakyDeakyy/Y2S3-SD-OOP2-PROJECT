@@ -43,11 +43,11 @@ public class Movie {
      * @param pGenre the genre of the movie
      * @param pDuration the duration of the movie in minutes
      */
-    public Movie(String pTitle, String pGenre, float pDuration) {
+    public Movie(String pTitle, String pGenre, float pDuration, int pMovieID) {
         this.setTitle(pTitle);
         this.setGenre(pGenre);
         this.setDuration(pDuration);
-        this.setMovieID();
+        this.setMovieID(pMovieID);
     }
 
     /**
@@ -144,8 +144,11 @@ public class Movie {
     /**
      * Sets the ID for this movie by incrementing it
      */
-    private void setMovieID() {
-        this.aMovieID = MovieRepository.getInstance().nextMovieID();
+    private void setMovieID(int pMovieID) {
+        if (pMovieID <= 0) {
+            throw new IllegalArgumentException("Movie ID must be greater than 0");
+        }
+        this.aMovieID = pMovieID;
     }
 
     /**
@@ -186,8 +189,8 @@ public class Movie {
      * 
      * @return List<Screening>
      */
-    public List<Screening> getScreenings() {
-        return ScreeningRepository.getInstance().getScreeningsForMovie(this.aMovieID);
+    public List<Screening> getScreenings(ScreeningRepository pScreeningRepository) {
+        return pScreeningRepository.getScreeningsForMovie(this.aMovieID);
     }
 
     /**
@@ -196,8 +199,8 @@ public class Movie {
      * 
      * @return String
      */
-    public String getChronologicallyFirstScreening() {
-        List<Screening> screenings = this.getScreenings();
+    public String getChronologicallyFirstScreening(ScreeningRepository pScreeningRepository) {
+        List<Screening> screenings = this.getScreenings(pScreeningRepository);
 
         if (screenings.isEmpty()) {
             return null;
