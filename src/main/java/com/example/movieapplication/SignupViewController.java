@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.regex.Pattern;
 
 import com.example.movieapplication.Model.Customer;
+import com.example.movieapplication.Model.CustomerRepository;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -25,6 +26,9 @@ import javafx.scene.layout.Region;
  */
 public class SignupViewController {
 
+    private CustomerRepository customerRepository = new CustomerRepository();
+    private MainPageViewController mainPageController;
+
     /** Text field for entering the new user's email address. */
     @FXML
     private TextField emailTextField;
@@ -41,6 +45,14 @@ public class SignupViewController {
     @FXML
     private TextField lastNameTextField;
 
+    public void setCustomerRepository(CustomerRepository customerRepository) {
+        this.customerRepository = customerRepository;
+    }
+
+    public void setMainPageController(MainPageViewController mainPageController) {
+        this.mainPageController = mainPageController;
+    }
+
     /**
      * Loads {@code LoginView.fxml} and replaces the root of the current
      * {@link Scene} to return the user to the login screen.
@@ -50,7 +62,11 @@ public class SignupViewController {
      */
     private void switchToLoginView(ActionEvent event) throws IOException {
         // 1. Load the new FXML view
-        Parent newRoot = FXMLLoader.load(getClass().getResource("LoginView.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("LoginView.fxml"));
+        Parent newRoot = fxmlLoader.load();
+        LoginViewController loginViewController = fxmlLoader.getController();
+        loginViewController.setCustomerRepository(customerRepository);
+        loginViewController.setMainPageController(mainPageController);
 
         // 2. Get the current Scene from the event source and swap its root
         Scene currentScene = ((Node) event.getSource()).getScene();
@@ -79,7 +95,7 @@ public class SignupViewController {
      */
     public void createAccount(String pEmail, String pPassword, String pFirstName, String pLastName) {
         Customer newCustomer = new Customer(pEmail, pFirstName, pLastName, pPassword);
-        Customer.addCustomer(newCustomer);
+        customerRepository.addCustomer(newCustomer);
     }
 
     /**
@@ -102,7 +118,11 @@ public class SignupViewController {
         }
         createAccount(emailTextField.getText(), passwordTextField.getText(), firstNameTextField.getText(),
                 lastNameTextField.getText());
-
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Account Created");
+        alert.setHeaderText(null);
+        alert.setContentText("Your account has been successfully created. You can now log in.");
+        alert.showAndWait();
         switchToLoginView(event);
     }
 
@@ -145,7 +165,8 @@ public class SignupViewController {
      */
     private boolean isValidEmail(String pEmailAddress) {
         Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
-        if (EMAIL_PATTERN.matcher(pEmailAddress).matches() && !Customer.isEmailAlreadyRegistered(pEmailAddress)) {
+        if (EMAIL_PATTERN.matcher(pEmailAddress).matches()
+                && !customerRepository.isEmailAlreadyRegistered(pEmailAddress)) {
             return true;
         } else {
             Alert alert = new Alert(Alert.AlertType.ERROR);

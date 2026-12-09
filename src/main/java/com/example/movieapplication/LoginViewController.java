@@ -3,6 +3,7 @@ package com.example.movieapplication;
 import java.io.IOException;
 
 import com.example.movieapplication.Model.Customer;
+import com.example.movieapplication.Model.CustomerRepository;
 import com.example.movieapplication.Model.Manager;
 import com.example.movieapplication.Model.MovieRepository;
 import com.example.movieapplication.Model.ScreeningRepository;
@@ -56,6 +57,7 @@ public class LoginViewController {
 
     /** Main page that owns the repositories used before login. */
     private MainPageViewController mainPageController;
+    private CustomerRepository customerRepository = new CustomerRepository();
 
     /**
      * Sets the reference to the primary application {@link Stage} so it can be
@@ -70,6 +72,13 @@ public class LoginViewController {
 
     public void setMainPageController(MainPageViewController mainPageController) {
         this.mainPageController = mainPageController;
+        if (mainPageController != null) {
+            customerRepository = mainPageController.getCustomerRepository();
+        }
+    }
+
+    public void setCustomerRepository(CustomerRepository customerRepository) {
+        this.customerRepository = customerRepository;
     }
 
     /**
@@ -123,7 +132,7 @@ public class LoginViewController {
         }
 
         // Check all customers added via SignupViewController
-        for (Customer customer : Customer.getCustomerList()) {
+        for (Customer customer : customerRepository.getCustomerList()) {
             if (customer.getEmail().equalsIgnoreCase(email) && customer.getPassword().equals(password)) {
                 return customer;
             }
@@ -150,7 +159,7 @@ public class LoginViewController {
         if (mainPageController != null) {
             MovieRepository movieRepository = mainPageController.getMovieRepository();
             ScreeningRepository screeningRepository = mainPageController.getScreeningRepository();
-            mainController.setRepositories(movieRepository, screeningRepository);
+            mainController.setRepositories(movieRepository, screeningRepository, customerRepository);
         }
         mainController.setCustomerType(isManager, isCustomer);
 
@@ -176,6 +185,9 @@ public class LoginViewController {
     public void onSignUpButtonClick() throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(MovieApplication.class.getResource("SignUpView.fxml"));
         Parent root = fxmlLoader.load();
+        SignupViewController signupViewController = fxmlLoader.getController();
+        signupViewController.setCustomerRepository(customerRepository);
+        signupViewController.setMainPageController(mainPageController);
         Stage stage = (Stage) emailTextField.getScene().getWindow();
         stage.setTitle("Sign Up");
         stage.setScene(new Scene(root));

@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
 
+import com.example.movieapplication.Model.CustomerRepository;
 import com.example.movieapplication.Model.Movie;
 import com.example.movieapplication.Model.MovieRepository;
 import com.example.movieapplication.Model.Screening;
@@ -130,7 +131,7 @@ public class MainPageViewController {
     /** Manager-only button to open the movie deletion modal. */
     @FXML
     private Button deleteMovieButton;
-    
+
     /**
      * Ordered list of {@link Movie} objects currently displayed in the
      * carousel.
@@ -138,6 +139,7 @@ public class MainPageViewController {
     private final List<Movie> movieList = new LinkedList<>();
     private MovieRepository movieRepository = new MovieRepository();
     private ScreeningRepository screeningRepository = new ScreeningRepository();
+    private CustomerRepository customerRepository = new CustomerRepository();
 
     /**
      * Index in {@link #movieList} corresponding to the leftmost visible movie
@@ -412,9 +414,15 @@ public class MainPageViewController {
         return screeningRepository;
     }
 
-    public void setRepositories(MovieRepository movieRepository, ScreeningRepository screeningRepository) {
+    public CustomerRepository getCustomerRepository() {
+        return customerRepository;
+    }
+
+    public void setRepositories(MovieRepository movieRepository, ScreeningRepository screeningRepository,
+            CustomerRepository customerRepository) {
         this.movieRepository = movieRepository;
         this.screeningRepository = screeningRepository;
+        this.customerRepository = customerRepository;
         refreshMovieList();
     }
 

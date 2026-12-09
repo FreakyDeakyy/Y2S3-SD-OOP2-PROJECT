@@ -59,14 +59,9 @@ public class ScreeningRepository {
     }
 
     /**
-     * Replaces the screenings for a specific movie with a new list of
-     * screenings. Removes any existing screenings for the specified movie ID
-     * and adds the new screenings to the list.
+     * Removes all screenings for a specific movie.
      *
-     * @param pMovieID the ID of the movie for which screenings are being
-     * replaced
-     * @param pScreenings the new list of screenings to replace existing
-     * screenings
+     * @param pMovieID the ID of the movie whose screenings are being removed
      */
     public void removeScreeningsForMovie(int pMovieID) {
         screeningList.removeIf(screening -> screening.getMovieID() == pMovieID);
@@ -158,10 +153,7 @@ public class ScreeningRepository {
     }
 
     /**
-     * Returns a sorted list of screenings, removing old screenings and sorting
-     * by the earliest screening date and time for each movie
-     *
-     * @return a list of sorted screenings
+     * Removes all screenings and resets the total screening count.
      */
     public void clear() {
         screeningList.clear();

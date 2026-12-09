@@ -4,7 +4,7 @@ package com.example.movieapplication.Model;
  * Represents an abstract user in the movie application. Provides shared fields,
  * validation, and default implementations for user attributes.
  * 
- * @author 
+ * @author Nathan Cliche
  */
 public abstract class AbstractUser implements User {
 
@@ -74,7 +74,7 @@ public abstract class AbstractUser implements User {
     private void setEmail(String pEmail) {
         if (pEmail == null || pEmail.isEmpty())
             throw new IllegalArgumentException("Email cannot be empty.");
-        this.aEmail = pEmail;
+        this.aEmail = pEmail.toLowerCase();
     }
 
     /**

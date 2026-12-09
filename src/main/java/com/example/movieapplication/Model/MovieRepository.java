@@ -52,10 +52,10 @@ public class MovieRepository {
     }
 
     /**
-     * gets a list of all the movies currently existing in the application, used
+     * Gets a list of all the movies currently existing in the application, used
      * for showtimes along with the display of main page
-     * 
-     * @return List<Movie>
+     *
+     * @return the list of movies
      */
     public List<Movie> getMovieList() {
         return movieList;

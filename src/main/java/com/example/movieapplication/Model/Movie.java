@@ -186,8 +186,10 @@ public class Movie {
      * it has a for each loop that checks the movie ID of the screening and
      * compares it to this movie's ID and if they match it adds it to a list and
      * returns that list
-     * 
-     * @return List<Screening>
+     *
+     * @param pScreeningRepository the repository containing available
+     * screenings
+     * @return the screenings associated with this movie
      */
     public List<Screening> getScreenings(ScreeningRepository pScreeningRepository) {
         return pScreeningRepository.getScreeningsForMovie(this.aMovieID);
