@@ -154,8 +154,8 @@ public class MainPageViewController {
     private boolean isCustomerLoggedIn = false;
 
     /**
-     * Static guard ensuring {@link TestingHelper#testAll()} runs only on
-     * initial page load.
+     * Static guard ensuring {@link TestingHelper#testAll(MovieRepository, ScreeningRepository)}
+     * runs only on initial page load.
      */
     private static boolean mainPageOpened = false;
 
