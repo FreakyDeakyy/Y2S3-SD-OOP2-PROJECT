@@ -3,7 +3,6 @@ package com.example.movieapplication;
 import java.io.IOException;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Objects;
 
 import com.example.movieapplication.Model.Movie;
 import com.example.movieapplication.Model.MovieRepository;
@@ -22,6 +21,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 public class MainPageViewController {
@@ -356,7 +356,6 @@ public class MainPageViewController {
         }
     }
 
-
     @FXML
     public void onRightMovieArrowButtonClick(ActionEvent event) {
         currentMovieIndex += 1;
@@ -410,7 +409,6 @@ public class MainPageViewController {
         return (resourceUrl != null) ? new Image(resourceUrl.toExternalForm()) : null;
     }
 
-
     @FXML
     public void onLeftMovieArrowButtonClick(ActionEvent event) {
         if (currentMovieIndex == 0) {
@@ -438,6 +436,8 @@ public class MainPageViewController {
             Stage stage = new Stage();
             stage.setTitle("Login");
             stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+
             stage.showAndWait();
         } catch (IOException e) {
             System.err.println("Error loading LoginView.fxml: " + e.getMessage());
