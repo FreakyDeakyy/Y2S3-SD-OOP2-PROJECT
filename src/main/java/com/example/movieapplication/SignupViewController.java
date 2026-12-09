@@ -16,20 +16,38 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Region;
 
+/**
+ * Controller for the Sign-Up view in the movie application.
+ * Handles input validation, new {@link Customer} account registration,
+ * and navigation back to the login screen.
+ *
+ * @author Nathan Cliche
+ */
 public class SignupViewController {
 
+    /** Text field for entering the new user's email address. */
     @FXML
     private TextField emailTextField;
 
+    /** Password field for entering the new user's password. */
     @FXML
     private PasswordField passwordTextField;
 
+    /** Text field for entering the new user's first name. */
     @FXML
     private TextField firstNameTextField;
 
+    /** Text field for entering the new user's last name. */
     @FXML
     private TextField lastNameTextField;
 
+    /**
+     * Loads {@code LoginView.fxml} and replaces the root of the current {@link Scene}
+     * to return the user to the login screen.
+     *
+     * @param event The {@link ActionEvent} used to retrieve the active scene.
+     * @throws IOException If {@code LoginView.fxml} cannot be loaded.
+     */
     private void switchToLoginView(ActionEvent event) throws IOException {
         // 1. Load the new FXML view
         Parent newRoot = FXMLLoader.load(getClass().getResource("LoginView.fxml"));
@@ -39,18 +57,38 @@ public class SignupViewController {
         currentScene.setRoot(newRoot);
     }
 
+    /**
+     * Navigates back to the login screen without creating a new account.
+     *
+     * @param event The event triggered by clicking the Back button.
+     * @throws IOException If {@code LoginView.fxml} cannot be loaded.
+     */
     @FXML
     public void onBackButtonClick(ActionEvent event) throws IOException {
         switchToLoginView(event);
-
     }
 
+    /**
+     * Instantiates a new {@link Customer} and registers them in the application's
+     * customer list.
+     *
+     * @param pEmail     The customer's email address.
+     * @param pPassword  The customer's chosen password.
+     * @param pFirstName The customer's first name.
+     * @param pLastName  The customer's last name.
+     */
     public void createAccount(String pEmail, String pPassword, String pFirstName, String pLastName) {
         Customer newCustomer = new Customer(pEmail, pFirstName, pLastName, pPassword);
         Customer.addCustomer(newCustomer);
-
     }
 
+    /**
+     * Validates all form inputs (non-empty fields, valid/unique email, and strong password),
+     * creates the customer account if valid, and redirects to the login view.
+     *
+     * @param event The event triggered by clicking the Create Account button.
+     * @throws IOException If {@code LoginView.fxml} cannot be loaded after registration.
+     */
     @FXML
     public void onCreateAccountButtonClick(ActionEvent event) throws IOException {
         if (!checkForEmptyFields()) {
@@ -66,6 +104,14 @@ public class SignupViewController {
         switchToLoginView(event);
     }
 
+    /**
+     * Validates that the provided password is at least 8 characters long and contains
+     * at least one uppercase letter, one lowercase letter, one digit, and one special character.
+     * Displays an error alert if the password fails validation.
+     *
+     * @param pPassword The password string to validate.
+     * @return {@code true} if the password meets complexity requirements; {@code false} otherwise.
+     */
     @FXML
     private boolean isValidPassword(String pPassword) {
         Pattern PASSWORD_PATTERN = Pattern
@@ -84,6 +130,14 @@ public class SignupViewController {
         }
     }
 
+    /**
+     * Validates that the provided email address matches standard email formatting and
+     * is not already registered in {@link Customer}.
+     * Displays an error alert if the email is invalid or already in use.
+     *
+     * @param pEmailAddress The email address to validate.
+     * @return {@code true} if the email is properly formatted and unregistered; {@code false} otherwise.
+     */
     private boolean isValidEmail(String pEmailAddress) {
         Pattern EMAIL_PATTERN = Pattern.compile("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
         if (EMAIL_PATTERN.matcher(pEmailAddress).matches() && !Customer.isEmailAlreadyRegistered(pEmailAddress)) {
@@ -98,6 +152,12 @@ public class SignupViewController {
         }
     }
 
+    /**
+     * Checks whether any of the registration input fields are blank.
+     * Displays an error alert if one or more fields are empty.
+     *
+     * @return {@code true} if all fields contain non-whitespace text; {@code false} otherwise.
+     */
     private boolean checkForEmptyFields() {
         if (emailTextField.getText().isBlank() || passwordTextField.getText().isBlank()
                 || firstNameTextField.getText().isBlank() || lastNameTextField.getText().isBlank()) {

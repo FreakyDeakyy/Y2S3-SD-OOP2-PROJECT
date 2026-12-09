@@ -23,40 +23,71 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
+/**
+ * Controller for the Buy Ticket modal view in the movie application.
+ * Displays movie details, filters available {@link Screening} times by date,
+ * calculates ticket totals dynamically, and enforces customer login before purchase.
+ *
+ * @author Nathan Cliche
+ */
 public class TicketBuyController {
 
+    /** Image view displaying the poster of the selected movie. */
     @FXML
     private ImageView moviePosterImageView;
 
+    /** Text field displaying the title of the selected movie. */
     @FXML
     private TextField movieTitleTextField;
 
+    /** List view displaying available {@link Screening} slots for the chosen date. */
     @FXML
     private ListView<Screening> movieScreeningListView;
 
+    /** Date picker used to filter screenings by a specific {@link LocalDate}. */
     @FXML
     private DatePicker movieScreeingDatePicker;
 
+    /** Label displaying the currently selected number of tickets. */
     @FXML
     private Label totalTicketsLabel;
 
+    /** Button used to decrement the ticket count (minimum of 1). */
     @FXML
     private Button subtractButton;
 
+    /** Button used to increment the ticket count. */
     @FXML
     private Button addButton;
 
+    /** Label displaying the formatted total price for the selected screening and ticket quantity. */
     @FXML
     private Label amountLabel;
 
+    /** The {@link Movie} for which tickets are being purchased. */
     private Movie aSelectedMovie;
+
+    /** The currently highlighted {@link Screening} from {@link #movieScreeningListView}. */
     private Screening aSelectedScreening;
+
+    /** Reference to {@link MainPageViewController} used to verify the active user's login status. */
     private MainPageViewController aMainPageController;
 
+    /**
+     * Sets the reference to {@link MainPageViewController} so user authentication
+     * status can be checked during ticket purchase.
+     *
+     * @param mainPageController The active {@link MainPageViewController} instance.
+     */
     public void setMainPageController(MainPageViewController mainPageController) {
         this.aMainPageController = mainPageController;
     }
 
+    /**
+     * Initializes the controller after its root element has been completely processed.
+     * Sets the default ticket quantity to 1 and attaches a selection listener to
+     * {@link #movieScreeningListView} to recalculate the total price when a screening is chosen.
+     */
     @FXML
     public void initialize() {
         totalTicketsLabel.setText("1");
@@ -67,6 +98,13 @@ public class TicketBuyController {
                 });
     }
 
+    /**
+     * Populates the view with the selected {@link Movie}'s poster, title, and initial
+     * screening date and showtimes.
+     *
+     * @param movie The {@link Movie} to display.
+     * @throws IllegalArgumentException If the movie's poster image resource cannot be found on the classpath.
+     */
     @FXML
     public void setMovie(Movie movie) {
         this.aSelectedMovie = movie;
@@ -89,6 +127,9 @@ public class TicketBuyController {
         }
     }
 
+    /**
+     * Decrements the ticket count by 1 (down to a minimum of 1) and updates the total price.
+     */
     @FXML
     public void onSubtractButtonClick() {
         int totalTickets = Integer.parseInt(totalTicketsLabel.getText());
@@ -101,6 +142,9 @@ public class TicketBuyController {
         amountChange();
     }
 
+    /**
+     * Increments the ticket count by 1 and updates the total price.
+     */
     @FXML
     public void onAddButtonClick() {
         int totalTickets = Integer.parseInt(totalTicketsLabel.getText());
@@ -108,11 +152,22 @@ public class TicketBuyController {
         amountChange();
     }
 
+    /**
+     * Updates {@link #aSelectedScreening} when the user selects a screening in the list
+     * and triggers a price recalculation.
+     *
+     * @param screening The newly selected {@link Screening}, or {@code null} if selection was cleared.
+     */
     private void onScreeningHighlighted(Screening screening) {
         aSelectedScreening = screening;
         amountChange();
     }
 
+    /**
+     * Recalculates and formats the total ticket cost based on {@link #aSelectedScreening}'s
+     * unit price and the current quantity in {@link #totalTicketsLabel}.
+     * Clears {@link #amountLabel} if no screening is selected.
+     */
     private void amountChange() {
         if (aSelectedScreening == null) {
             amountLabel.setText("");
@@ -124,17 +179,33 @@ public class TicketBuyController {
         amountLabel.setText(String.format("$%.2f", totalAmount));
     }
 
+    /**
+     * Retrieves and logs the currently selected date from {@link #movieScreeingDatePicker}.
+     *
+     * @return The selected {@link LocalDate}, or {@code null} if no date is chosen.
+     */
     @FXML
     public LocalDate getDateFromDatePicker() {
         System.out.println("Date Picker value changed to: " + movieScreeingDatePicker.getValue());
         return movieScreeingDatePicker.getValue();
     }
 
+    /**
+     * Refreshes {@link #movieScreeningListView} whenever the user selects a new date
+     * in {@link #movieScreeingDatePicker}.
+     */
     @FXML
     public void onDatePickerDateChange() {
         setShowtimes(aSelectedMovie, movieScreeingDatePicker.getValue());
     }
 
+    /**
+     * Clears the current screening selection and populates {@link #movieScreeningListView}
+     * with all {@link Screening} instances for the given {@link Movie} matching {@code date}.
+     *
+     * @param movie The {@link Movie} whose screenings are being filtered.
+     * @param date  The {@link LocalDate} to filter screenings by.
+     */
     private void setShowtimes(Movie movie, LocalDate date) {
         movieScreeningListView.getItems().clear();
         movieScreeningListView.getSelectionModel().clearSelection();
@@ -148,6 +219,10 @@ public class TicketBuyController {
         }
     }
 
+    /**
+     * Handles the Buy Ticket button click. Prompts unauthenticated users or managers
+     * to log in as a customer, or displays an informational alert if a customer is logged in.
+     */
     @FXML
     public void onBuyTicketButtonClick() {
         try {
@@ -171,6 +246,9 @@ public class TicketBuyController {
         }
     }
 
+    /**
+     * Loads and displays the Login modal window ({@code LoginView.fxml}).
+     */
     @FXML
     private void openLoginWindow() {
         try {
