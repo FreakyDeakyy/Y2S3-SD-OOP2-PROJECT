@@ -2,6 +2,7 @@ package com.example.movieapplication;
 
 import java.io.File;
 import java.io.IOException;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,6 +11,7 @@ import com.example.movieapplication.Model.MovieRepository;
 import com.example.movieapplication.Model.Screening;
 import com.example.movieapplication.Model.ScreeningRepository;
 
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -17,6 +19,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -71,7 +74,8 @@ public class EditViewController {
     /**
      * Observable list backing {@link #showTimeListView} for dynamic UI updates.
      */
-    private ObservableList<Screening> showTimeList;
+    private ObservableList<Screening> showTimeList = FXCollections.observableArrayList();
+
 
     /** The {@link Movie} instance currently being created or modified. */
     private Movie currentMovie;
@@ -165,6 +169,7 @@ public class EditViewController {
     @FXML
     public void initialize() {
         showTimeList = showTimeListView.getItems();
+
         showTimeListView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 2 && event.getButton() == MouseButton.PRIMARY) {
                 Screening selectedScreening = showTimeListView.getSelectionModel().getSelectedItem();
@@ -190,6 +195,7 @@ public class EditViewController {
             }
         });
     }
+
 
     /**
      * Opens the Add Showtime modal window to attach a new {@link Screening} to
@@ -262,8 +268,7 @@ public class EditViewController {
             } else {
                 currentMovie.setUpdatedTitle(titleString.trim());
                 if (genreString != null && !genreString.isBlank()) {
-                    currentMovie.setGenre(genreString.trim()); // Or
-                                                               // currentMovie.setGenre(...)
+                    currentMovie.setGenre(genreString.trim());
                 }
             }
 

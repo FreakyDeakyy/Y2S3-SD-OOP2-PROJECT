@@ -94,4 +94,14 @@ public class ScreeningRoom {
     public int getScreeningRoomCapacity() {
         return this.aScreeningRoomCapacity;
     }
+
+    /**
+     * Returns the string representation of the screening room, which is its name.
+     *
+     * @return String the name of the screening room
+     */
+    @Override
+    public String toString() {
+        return this.aScreeningRoomName;
+    }
 }

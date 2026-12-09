@@ -3,6 +3,7 @@ package com.example.movieapplication.Model;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  * Represents a screening in the movie application
@@ -218,4 +219,26 @@ public class Screening {
     public ScreeningRoom getScreeningRoom() {
         return this.aScreeningRoom;
     }
+
+    /**
+     * Returns the string representation of the screening, formatted with its
+     * date, time, and assigned screening room (if present).
+     *
+     * @return String the formatted screening details
+     */
+    @Override
+    public String toString() {
+        DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MMM dd, yyyy");
+        DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("h:mm a");
+        String dateTime = String.format("%s at %s",
+                this.aDate.format(dateFormatter),
+                this.aTime.format(timeFormatter));
+
+        if (this.aScreeningRoom == null) {
+            return dateTime;
+        }
+        return String.format("%s (%s)", dateTime, this.aScreeningRoom);
+    }
+
+
 }
